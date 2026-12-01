@@ -1,0 +1,9 @@
+[
+{"id":"werkwoorden","group":"Woordenschat","title":"Werkwoorden","sub":"Verb trainer with spaced repetition","file":"sections/verb-trainer.html"},
+{"id":"zeg-het-maar","group":"Woordenschat","title":"Zeg het maar","sub":"Everyday phrases for small talk and errands","file":"sections/zeg-het-maar.html"},
+{"id":"perfectum","group":"Grammatica","title":"Perfectum","sub":"Default past tense in everyday Dutch","file":"sections/perfectum.html"},
+{"id":"ontkenning","group":"Grammatica","title":"Geen, niet & wel","sub":"Negation","file":"sections/negation.html"},
+{"id":"aan-het","group":"Grammatica","title":"Zijn + aan het","sub":"Being in the middle of something","file":"sections/aan-het.html"},
+{"id":"zitten-staan-liggen","group":"Grammatica","title":"Zitten, staan, liggen","sub":"Where English just says “is”","file":"sections/zitten-staan-liggen.html"},
+{"id":"inburgering-a2","group":"Examen","title":"Inburgering A2","sub":"Five exam-style practice modules","file":"sections/inburgering-a2.html"}
+]

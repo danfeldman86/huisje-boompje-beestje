@@ -1,0 +1,697 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zeg het maar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column (~760px), segmented tabs, content cards only where an object is interactive */
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --fg:#141a2e; --muted:#5b6584; --line:#dce2ef;
+  --ink:#1f3d91; --ink-soft:#e6ecfa; --accent:#d9520b; --accent-soft:#fdebe0;
+  --good:#1d7f55; --good-soft:#e2f4ea; --bad:#b9352b; --bad-soft:#fbe6e4;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body:"Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1322; --surface:#161d31; --fg:#e7ebf6; --muted:#9aa4c3; --line:#28314d;
+  --ink:#93b1ff; --ink-soft:#1d2948; --accent:#ff8d50; --accent-soft:#3a2418;
+  --good:#52c893; --good-soft:#15301f; --bad:#ff7d72; --bad-soft:#3a1c1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1322; --surface:#161d31; --fg:#e7ebf6; --muted:#9aa4c3; --line:#28314d;
+  --ink:#93b1ff; --ink-soft:#1d2948; --accent:#ff8d50; --accent-soft:#3a2418;
+  --good:#52c893; --good-soft:#15301f; --bad:#ff7d72; --bad-soft:#3a1c1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+h1 .dot{color:var(--accent)}
+.lede{color:var(--muted);margin:6px 0 0;max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink-soft);border-color:var(--ink);color:var(--ink)}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.notice{font-size:.85rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+
+/* Phrasebook */
+.group{display:flex;flex-direction:column;gap:2px}
+.group h3{font-size:1.05rem;color:var(--fg);margin:14px 0 6px}
+.row{display:block;padding:10px 4px;border-bottom:1px solid var(--line)}
+.row > div{min-width:0}
+.nl{font-weight:600;font-size:1.08rem}
+.en{color:var(--muted)}
+.note{font-size:.85rem;color:var(--ink);margin-top:2px}
+.hear{font-size:.7rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+/* Flashcards */
+.deckbar{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.deckbar b{color:var(--fg)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:240px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;box-shadow:0 1px 0 var(--line),0 12px 28px -18px rgba(20,30,70,.35)}
+.card .prompt{font-family:var(--display);font-size:clamp(1.5rem,5vw,2rem);font-weight:500;max-width:22ch;text-wrap:balance}
+.card .answer{font-size:1.15rem;color:var(--ink);font-weight:600}
+.card .cnote{font-size:.85rem;color:var(--muted);max-width:44ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 20px;font-weight:600}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.again{color:var(--bad);border-color:var(--bad)}
+.btn.good{color:var(--good);border-color:var(--good)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);font-weight:500}
+
+/* Dialogues */
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.scene{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.scene:hover{border-color:var(--ink)}
+.scene .t{font-weight:600}
+.scene .d{font-size:.85rem;color:var(--muted)}
+.scene .s{font-size:.75rem;font-weight:600;color:var(--good)}
+.scene[aria-current="true"]{border-color:var(--ink);background:var(--ink-soft)}
+.chat{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.chat header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.chat header h3{font-size:1.15rem}
+.who{font-size:.75rem;color:var(--muted);margin-bottom:2px}
+.msg{max-width:85%;display:flex;gap:8px;align-items:flex-start}
+.msg.them{align-self:flex-start}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.bubble{padding:10px 14px;border-radius:14px;min-width:0}
+.them .bubble{background:var(--bg);border:1px solid var(--line);border-top-left-radius:4px}
+.me .bubble{background:var(--ink);color:var(--surface);border-top-right-radius:4px}
+.bubble .tr{font-size:.85rem;color:var(--muted);margin-top:2px}
+.me .bubble .tr{color:var(--surface);opacity:.75}
+.tr-btn{border:0;background:none;padding:0;font-size:.78rem;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.options{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--ink);background:var(--ink-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt:disabled{cursor:default}
+.feedback{font-size:.9rem;border-radius:10px;padding:10px 14px}
+.feedback.ok{background:var(--good-soft);color:var(--good)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.feedback span{color:var(--fg)}
+.done{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:10px 0}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s}
+@media (prefers-reduced-motion: reduce){.shake{animation:none}.meter i{transition:none}}
+@media (max-width:480px){.msg{max-width:95%}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Zeg het maar<span class="dot">.</span></h1>
+    <p class="lede">Everyday Dutch for small talk, errands, and keeping a conversation going when you're lost.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-phrases" data-tab="phrases">Phrases</button>
+    <button role="tab" id="tab-cards" data-tab="cards">Flashcards</button>
+    <button role="tab" id="tab-talk" data-tab="talk">Dialogues</button>
+  </nav>
+
+  <div id="errNote" class="notice" hidden></div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
+
+  <section id="panel-phrases" role="tabpanel"></section>
+
+  <section id="panel-cards" role="tabpanel" hidden>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="deckbar" id="deckbar"></div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="card" id="card"></div>
+      <div class="actions" id="cardActions"></div>
+      <div class="actions">
+        <button class="btn ghost" id="dirBtn"></button>
+        <button class="btn ghost" id="resetBtn">Reset progress</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-talk" role="tabpanel" hidden>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="scenes" id="scenes"></div>
+      <div class="chat" id="chat"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ---------- Data ----------
+// hear:true = a line you'll mostly hear from others, rather than say.
+const P = [
+ // SOCIAL
+ ['social','Greetings & goodbyes','Hoi! / Hallo!','Hi! / Hello!'],
+ ['social','Greetings & goodbyes','Goedemorgen!','Good morning!','Then goedemiddag (afternoon) and goedenavond (evening).'],
+ ['social','Greetings & goodbyes','Hoe gaat het?','How’s it going?'],
+ ['social','Greetings & goodbyes','Goed, dank je. En met jou?','Good, thanks. And you?'],
+ ['social','Greetings & goodbyes','Prima!','Great / fine!'],
+ ['social','Greetings & goodbyes','Het gaat wel.','It’s okay. / So-so.'],
+ ['social','Greetings & goodbyes','Tot straks!','See you later (today)!'],
+ ['social','Greetings & goodbyes','Tot morgen!','See you tomorrow!'],
+ ['social','Greetings & goodbyes','Doei!','Bye!','Casual and very common. Tot ziens is the neutral, polite version.'],
+ ['social','Greetings & goodbyes','Fijne dag!','Have a nice day!'],
+ ['social','Greetings & goodbyes','Fijn weekend!','Have a nice weekend!'],
+ ['social','Greetings & goodbyes','Jij ook!','You too!','Formal: U ook!'],
+ ['social','Getting to know someone','Ik heet Dan.','My name is Dan.'],
+ ['social','Getting to know someone','Hoe heet je?','What’s your name?'],
+ ['social','Getting to know someone','Leuk je te ontmoeten.','Nice to meet you.'],
+ ['social','Getting to know someone','Waar kom je vandaan?','Where are you from?'],
+ ['social','Getting to know someone','Ik kom uit …','I’m from …'],
+ ['social','Getting to know someone','Ik woon in Amsterdam.','I live in Amsterdam.'],
+ ['social','Getting to know someone','Hoe lang woon je al in Nederland?','How long have you lived in the Netherlands?'],
+ ['social','Getting to know someone','Ik woon hier al twee jaar.','I’ve lived here for two years.','Dutch uses the present tense + al for “have been … for”.'],
+ ['social','Getting to know someone','Wat voor werk doe je?','What kind of work do you do?'],
+ ['social','Getting to know someone','Ik werk bij een energiebedrijf.','I work at an energy company.'],
+ ['social','Chatting','Hoe was je weekend?','How was your weekend?'],
+ ['social','Chatting','Wat ga je dit weekend doen?','What are you doing this weekend?'],
+ ['social','Chatting','Lekker weertje, hè?','Nice weather, huh?'],
+ ['social','Chatting','Wat een rotweer!','What awful weather!'],
+ ['social','Chatting','Wat leuk!','How nice! / Cool!'],
+ ['social','Chatting','Jammer!','Too bad! / Shame!'],
+ ['social','Chatting','Gezellig!','Cosy / fun / nice to be together.','The famous one: a warm, sociable atmosphere. Use it for evenings, cafés, people.'],
+ ['social','Chatting','Zullen we een keer koffie drinken?','Shall we grab a coffee sometime?'],
+ ['social','Chatting','Proost!','Cheers!'],
+ ['social','Chatting','Succes!','Good luck!','Not “success”. Said before exams, moves, presentations.'],
+ ['social','Chatting','Gefeliciteerd!','Congratulations! / Happy birthday!','At Dutch birthdays you also congratulate the family: “Gefeliciteerd met je zus!”'],
+ // ERRANDS
+ ['errands','Café & restaurant','Wat mag het zijn?','What can I get you?','',1],
+ ['errands','Café & restaurant','Ik wil graag een koffie.','I’d like a coffee.'],
+ ['errands','Café & restaurant','Mag ik een cappuccino?','Can I have a cappuccino?'],
+ ['errands','Café & restaurant','Voor hier of om mee te nemen?','For here or to take away?','',1],
+ ['errands','Café & restaurant','Om mee te nemen, graag.','To take away, please.'],
+ ['errands','Café & restaurant','Een tafel voor twee, alstublieft.','A table for two, please.'],
+ ['errands','Café & restaurant','Wat raadt u aan?','What do you recommend?'],
+ ['errands','Café & restaurant','Ik ben allergisch voor noten.','I’m allergic to nuts.'],
+ ['errands','Café & restaurant','Mag ik afrekenen?','Can I pay, please?','Also common: Mag ik de rekening?'],
+ ['errands','Café & restaurant','Heeft het gesmaakt?','Did you enjoy your meal?','',1],
+ ['errands','Café & restaurant','Samen of apart?','Together or separate?','Splitting the bill is common.',1],
+ ['errands','Shops & supermarket','Zegt u het maar.','Go ahead. / What can I get you?','',1],
+ ['errands','Shops & supermarket','Kan ik u ergens mee helpen?','Can I help you with anything?','',1],
+ ['errands','Shops & supermarket','Ik zoek …','I’m looking for …'],
+ ['errands','Shops & supermarket','Waar kan ik … vinden?','Where can I find …?'],
+ ['errands','Shops & supermarket','Wat kost dit?','How much is this?'],
+ ['errands','Shops & supermarket','Anders nog iets?','Anything else?','',1],
+ ['errands','Shops & supermarket','Nee, dat was het.','No, that’s everything.'],
+ ['errands','Shops & supermarket','Heeft u een bonuskaart?','Do you have a loyalty card?','',1],
+ ['errands','Shops & supermarket','Wilt u een tasje?','Would you like a bag?','',1],
+ ['errands','Shops & supermarket','Pinnen of contant?','Card or cash?','Pinnen = pay by card (from PIN).',1],
+ ['errands','Shops & supermarket','Kan ik pinnen?','Can I pay by card?'],
+ ['errands','Shops & supermarket','Wilt u het bonnetje?','Would you like the receipt?','',1],
+ ['errands','Shops & supermarket','Nee, hoeft niet.','No, no need.'],
+ ['errands','Bakery & pharmacy','Heel of half?','Whole or half?','',1],
+ ['errands','Bakery & pharmacy','Een volkorenbrood, gesneden graag.','A wholemeal loaf, sliced please.'],
+ ['errands','Bakery & pharmacy','Heeft u iets tegen hoofdpijn?','Do you have something for a headache?'],
+ ['errands','Bakery & pharmacy','Hoe vaak moet ik dit innemen?','How often do I need to take this?'],
+ ['errands','Politeness','Alsjeblieft. / Alstublieft.','Please. / Here you go.','Alsjeblieft is informal (je), alstublieft is formal (u). Both are also said when handing something over.'],
+ ['errands','Politeness','Dank je wel. / Dank u wel.','Thank you very much.'],
+ ['errands','Politeness','Graag gedaan.','You’re welcome.'],
+ ['errands','Politeness','Sorry. / Pardon.','Sorry. / Excuse me.'],
+ // SURVIVAL
+ ['survival','When you’re lost','Sorry, ik spreek nog niet zo goed Nederlands.','Sorry, I don’t speak Dutch very well yet.'],
+ ['survival','When you’re lost','Ik ben Nederlands aan het leren.','I’m learning Dutch.'],
+ ['survival','When you’re lost','Kun je dat herhalen?','Can you repeat that?','Formal: Kunt u dat herhalen?'],
+ ['survival','When you’re lost','Kun je wat langzamer praten?','Can you speak a bit slower?'],
+ ['survival','When you’re lost','Ik begrijp het niet.','I don’t understand.'],
+ ['survival','When you’re lost','Wat betekent …?','What does … mean?'],
+ ['survival','When you’re lost','Hoe zeg je … in het Nederlands?','How do you say … in Dutch?'],
+ ['survival','When you’re lost','Hoe spel je dat?','How do you spell that?'],
+ ['survival','When you’re lost','Bedoel je …?','Do you mean …?'],
+ ['survival','Keeping it in Dutch','Mag het in het Nederlands? Ik wil oefenen.','Can we do it in Dutch? I want to practise.','Dutch people often switch to English to be helpful. This politely keeps it in Dutch.'],
+ ['survival','Keeping it in Dutch','Klopt dat?','Is that right?'],
+ ['survival','Keeping it in Dutch','Zeg ik het goed?','Am I saying it right?'],
+ ['survival','Buying time & reacting','Momentje.','Just a moment.'],
+ ['survival','Buying time & reacting','Even denken …','Let me think …'],
+ ['survival','Buying time & reacting','Ja, ik snap het.','Yes, I get it.'],
+ ['survival','Buying time & reacting','Echt?','Really?'],
+ ['survival','Buying time & reacting','Precies!','Exactly!'],
+ ['survival','Buying time & reacting','Natuurlijk.','Of course.'],
+ ['survival','Buying time & reacting','Ik weet het niet.','I don’t know.'],
+ ['survival','Buying time & reacting','Geen idee.','No idea.'],
+ ['survival','Buying time & reacting','Geen probleem.','No problem.'],
+ ['survival','Buying time & reacting','Dat maakt niet uit.','It doesn’t matter.'],
+ ['survival','Buying time & reacting','Nou …','Well …','A hugely common opener and filler. Great for buying a second.'],
+].map((r,i)=>({id:i,cat:r[0],group:r[1],nl:r[2],en:r[3],note:r[4]||'',hear:!!r[5]}));
+
+// Dialogues: each step = their line + options [text, correct, why]
+const D = [
+ {id:'buren',groups:['Greetings & goodbyes', 'Getting to know someone'],cat:'social',title:'The new neighbour',who:'Sanne',desc:'Meet your neighbour on the stairs.',steps:[
+  {nl:'Hoi! Jij bent de nieuwe buurman, toch?',en:'Hi! You’re the new neighbour, right?',opts:[
+   ['Ja, klopt! Ik ben Dan.',1,'Klopt = that’s right. A natural way to confirm.'],
+   ['Nee, dank je.',0,'That means “No, thank you”, as if declining an offer.'],
+   ['Tot ziens!',0,'That’s a goodbye, and you’ve only just met.']]},
+  {nl:'Leuk! Ik ben Sanne. Waar kom je vandaan?',en:'Nice! I’m Sanne. Where are you from?',opts:[
+   ['Ik kom uit Engeland. En jij?',1,'Ik kom uit + country. Swap in your own country. En jij? bounces the question back.'],
+   ['Ik heet Engeland.',0,'Ik heet = my name is.'],
+   ['Ik ga naar Engeland.',0,'That means “I’m going to England”.']]},
+  {nl:'Ik ben hier geboren. Hoe lang woon je al in Nederland?',en:'I was born here. How long have you lived in the Netherlands?',opts:[
+   ['Ik woon hier al een jaar.',1,'Present tense + al = “have lived … for”.'],
+   ['Ik ben een jaar.',0,'That says “I am one year (old)”.'],
+   ['Ik woonde een jaar.',0,'Past tense implies you no longer live here.']]},
+  {nl:'Wat leuk! Nou, als je iets nodig hebt, zeg het maar.',en:'How nice! Well, if you need anything, just say so.',opts:[
+   ['Dank je wel, heel aardig!',1,'Aardig = kind, nice (about a person or gesture).'],
+   ['Graag gedaan.',0,'That’s “you’re welcome”, the reply to a thank-you.'],
+   ['Geen idee.',0,'“No idea” doesn’t answer a kind offer.']]},
+  {nl:'Fijne avond nog!',en:'Have a nice evening!',opts:[
+   ['Jij ook! Doei!',1,'Jij ook = you too. Doei is a friendly bye.'],
+   ['Goedemorgen!',0,'Good morning is a greeting, not a goodbye.'],
+   ['Proost!',0,'Save it for when you’re holding a drink.']]},
+ ]},
+ {id:'cafe',groups:['Café & restaurant', 'Politeness'],cat:'errands',title:'Coffee to go',who:'Barista',desc:'Order a cappuccino at the café.',steps:[
+  {nl:'Goedemorgen! Wat mag het zijn?',en:'Good morning! What can I get you?',opts:[
+   ['Ik wil graag een cappuccino.',1,'Ik wil graag … is the polite, standard way to order.'],
+   ['Het gaat wel.',0,'That answers “how are you?” with “so-so”.'],
+   ['Ik ben een cappuccino.',0,'That says “I am a cappuccino”.']]},
+  {nl:'Komt eraan. Voor hier of om mee te nemen?',en:'Coming up. For here or to take away?',opts:[
+   ['Om mee te nemen, graag.',1,'Graag at the end works like “please”.'],
+   ['Voor jou.',0,'“For you” doesn’t answer the question.'],
+   ['Ik kom uit hier.',0,'Not a real sentence, and not what was asked.']]},
+  {nl:'Anders nog iets?',en:'Anything else?',opts:[
+   ['Nee, dat was het.',1,'The classic “no, that’s all”.'],
+   ['Ik begrijp het.',0,'That means “I understand”.'],
+   ['Tot morgen.',0,'You haven’t paid yet!']]},
+  {nl:'Dat is dan drie euro vijftig. Pinnen of contant?',en:'That’s €3.50 then. Card or cash?',opts:[
+   ['Pinnen, graag.',1,'Pinnen = pay by card. (Contant, graag would also be fine.)'],
+   ['Drie croissants.',0,'You’re being asked how you’ll pay.'],
+   ['Hoe heet je?',0,'That asks the barista’s name.']]},
+  {nl:'Alsjeblieft. Fijne dag!',en:'Here you go. Have a nice day!',opts:[
+   ['Dank je, jij ook!',1,'Thanks + “you too”.'],
+   ['Graag gedaan!',0,'That’s the barista’s line after you thank them.'],
+   ['Goedenacht!',0,'Good night, in the morning.']]},
+ ]},
+ {id:'ah',groups:['Shops & supermarket', 'Politeness'],cat:'errands',title:'Supermarket checkout',who:'Cashier',desc:'Pay for groceries at the till.',steps:[
+  {nl:'Hallo! Heeft u een bonuskaart?',en:'Hello! Do you have a loyalty card?',opts:[
+   ['Nee, die heb ik niet.',1,'Die refers back to the card. “No, I don’t have one.”'],
+   ['Ik ben bonuskaart.',0,'That says “I am loyalty card”.'],
+   ['Ja, een tafel voor twee.',0,'That’s a restaurant line.']]},
+  {nl:'Wilt u een tasje?',en:'Would you like a bag?',opts:[
+   ['Nee, dank u. Ik heb er zelf een.',1,'Er … een = one (of them). Dank u matches the cashier’s formal u.'],
+   ['Ja, ik ben een tasje.',0,'Again, “I am a bag”.'],
+   ['Tot straks.',0,'That’s a goodbye.']]},
+  {nl:'Dat is dan twaalf euro twintig.',en:'That’s €12.20 then.',opts:[
+   ['Kan ik pinnen?',1,'Asking to pay by card. In practice almost everywhere says yes.'],
+   ['Prima, dank je. En met jou?',0,'That answers “how are you?”.'],
+   ['Wat ga je dit weekend doen?',0,'Small talk at the wrong moment.']]},
+  {nl:'Ja hoor. Wilt u het bonnetje?',en:'Sure. Would you like the receipt?',opts:[
+   ['Nee, hoeft niet.',1,'Short for “dat hoeft niet”: no need.'],
+   ['Gefeliciteerd!',0,'Congratulations? For what?'],
+   ['Wacht, wat betekent ‘ja hoor’?',0,'Fair question, but ja hoor just means “sure”. Now answer about the receipt.']]},
+  {nl:'Fijne dag nog!',en:'Have a nice rest of your day!',opts:[
+   ['Dank u, u ook!',1,'U ook = you too (formal), matching the cashier.'],
+   ['Goedemorgen!',0,'That’s a greeting.'],
+   ['Momentje.',0,'“Just a moment”. You’re done here.']]},
+ ]},
+ {id:'bakker',groups:['Bakery & pharmacy', 'Politeness'],cat:'errands',title:'At the bakery',who:'Baker',desc:'Buy bread and pastries.',steps:[
+  {nl:'Goedemiddag, zegt u het maar.',en:'Good afternoon, go ahead (what can I get you?).',opts:[
+   ['Een volkorenbrood, graag.',1,'Item + graag is all you need.'],
+   ['Ik zeg het maar.',0,'Repeating their phrase back doesn’t order anything.'],
+   ['Goedenacht.',0,'Good night, in the afternoon.']]},
+  {nl:'Heel of half?',en:'Whole or half?',opts:[
+   ['Half, graag.',1,'Simple and correct.'],
+   ['Hoe heet u?',0,'That asks the baker’s name.'],
+   ['Voor hier.',0,'“For here” is café talk.']]},
+  {nl:'Gesneden?',en:'Sliced?',opts:[
+   ['Ja, graag.',1,'Yes, please.'],
+   ['Ja, jij ook.',0,'“You too” only works after a wish like Fijne dag.'],
+   ['Ik woon hier al twee jaar.',0,'Not what was asked.']]},
+  {nl:'Anders nog iets?',en:'Anything else?',opts:[
+   ['Ja, twee croissants, alstublieft.',1,'Alstublieft = please (formal).'],
+   ['Nee, ik begrijp het niet.',0,'“No, I don’t understand” would confuse the baker.'],
+   ['Ik ben allergisch.',0,'Useful, but it doesn’t answer the question.']]},
+  {nl:'Dat is dan vijf euro tachtig.',en:'That’s €5.80 then.',opts:[
+   ['Alstublieft.',1,'Said while handing over your card or money: “here you go”.'],
+   ['Graag gedaan.',0,'That’s “you’re welcome”.'],
+   ['Proost.',0,'Cheers, to a loaf of bread.']]},
+ ]},
+ {id:'maandag',groups:['Chatting', 'Greetings & goodbyes'],cat:'social',title:'Monday coffee chat',who:'Colleague',desc:'Weekend small talk at the coffee machine.',steps:[
+  {nl:'Hé Dan! Hoe was je weekend?',en:'Hey Dan! How was your weekend?',opts:[
+   ['Leuk! Ik ben naar het strand geweest.',1,'Going somewhere uses zijn + geweest: ik ben … geweest.'],
+   ['Leuk! Ik heb naar het strand geweest.',0,'Close. Movement to a place takes ben, not heb.'],
+   ['Om mee te nemen.',0,'That’s café talk.']]},
+  {nl:'O, gezellig! Welk strand?',en:'Oh, nice! Which beach?',opts:[
+   ['Zandvoort. Het was lekker weer.',1,'Lekker weer = nice weather. Lekker is used for far more than food.'],
+   ['Ik heet Zandvoort.',0,'That says your name is Zandvoort.'],
+   ['Morgen om negen uur.',0,'That’s a time, not a place.']]},
+  {nl:'Wat leuk. Ik ben de hele dag thuis gebleven, ik was zo moe.',en:'How nice. I stayed home all day, I was so tired.',opts:[
+   ['Ach, dat is soms ook lekker.',1,'A warm, natural reaction: “sometimes that’s nice too”.'],
+   ['Gefeliciteerd!',0,'Congratulating someone for being tired.'],
+   ['Proost!',0,'No drinks at the coffee machine.']]},
+  {nl:'Zeker. Zullen we straks samen lunchen?',en:'Definitely. Shall we have lunch together later?',opts:[
+   ['Ja, goed idee! Hoe laat?',1,'Hoe laat? = what time?'],
+   ['Nee, dat was het.',0,'That’s “no, that’s everything” at a till.'],
+   ['Ik spreek geen Nederlands.',0,'You’re doing fine!']]},
+  {nl:'Om half één?',en:'At half past twelve?',opts:[
+   ['Prima, tot straks!',1,'Watch out: half één means half an hour BEFORE one, so 12:30.'],
+   ['Prima, fijne avond!',0,'It’s lunchtime, and you’re seeing them again soon.'],
+   ['Prima, tot morgen!',0,'Lunch is today, so tot straks.']]},
+ ]},
+ {id:'verdwaald',groups:['When you’re lost', 'Keeping it in Dutch', 'Buying time & reacting'],cat:'survival',title:'When you get lost',who:'Colleague',desc:'Ask for repeats, meanings and Dutch.',steps:[
+  {nl:'Zeg, heb jij de nieuwe planning al gezien? Ik vind ’m eerlijk gezegd een beetje onduidelijk.',en:'Say, have you seen the new schedule yet? To be honest I find it a bit unclear.',opts:[
+   ['Sorry, kun je dat herhalen? Wat langzamer graag.',1,'Totally fine to ask. Wat langzamer = a bit slower.'],
+   ['Ja, ik ben de planning.',0,'That says “I am the schedule”.'],
+   ['Dank je, jij ook!',0,'Thanks, you too: not an answer to a question.']]},
+  {nl:'Natuurlijk! De nieuwe planning. Die is een beetje onduidelijk.',en:'Of course! The new schedule. It’s a bit unclear.',opts:[
+   ['Wat betekent ‘onduidelijk’?',1,'Wat betekent … ? is your best friend.'],
+   ['Ik woon in onduidelijk.',0,'Onduidelijk isn’t a place.'],
+   ['Fijn weekend!',0,'A goodbye mid-conversation.']]},
+  {nl:'Onduidelijk betekent ‘not clear’. Snap je?',en:'Onduidelijk means “not clear”. Get it?',opts:[
+   ['Ja, ik snap het. Dank je!',1,'Snappen = to get it. Very common.'],
+   ['Nee, dat was het.',0,'Supermarket line.'],
+   ['Ik kom uit Nederland.',0,'Not what was asked.']]},
+  {nl:'Je Nederlands is al goed, hoor! Zullen we anders Engels praten?',en:'Your Dutch is already good! Or shall we speak English?',opts:[
+   ['Dank je! Mag het in het Nederlands? Ik wil oefenen.',1,'Polite way to keep the conversation in Dutch.'],
+   ['Ja, ik ben Engels.',0,'That says “Yes, I am English”.'],
+   ['Graag gedaan.',0,'That’s “you’re welcome”.']]},
+  {nl:'Natuurlijk! Goed dat je oefent.',en:'Of course! Good that you’re practising.',opts:[
+   ['Dank je. Zeg ik het goed?',1,'Asking for feedback invites corrections, which is how you improve.'],
+   ['Tot ziens!',0,'Walking off right after asking to practise?'],
+   ['Pinnen, graag.',0,'You’re not paying for anything.']]},
+ ]}, {id:'restaurant',groups:['Café & restaurant','Politeness'],cat:'errands',title:'Dinner out',who:'Waiter',desc:'Get a table, order and pay.',steps:[
+  {nl:'Goedenavond! Heeft u gereserveerd?',en:'Good evening! Do you have a reservation?',opts:[
+   ['Nee, helaas niet. Een tafel voor twee, alstublieft.',1,'Helaas = unfortunately. Then ask for what you need.'],
+   ['Ja, ik ben gereserveerd.',0,'Gereserveerd also means “reserved” as a personality trait: “I am a shy person.” Say: Ja, op naam van Dan.'],
+   ['Nee, dat was het.',0,'That’s what you say at the till when you’re done.']]},
+  {nl:'Geen probleem, loopt u maar mee. Wat wilt u drinken?',en:'No problem, follow me. What would you like to drink?',opts:[
+   ['Twee glazen rode wijn, graag.',1,'Order + graag. Simple and polite.'],
+   ['Ik drink graag.',0,'That means “I like drinking”. It doesn’t order anything.'],
+   ['Ik weet het niet. Doei!',0,'Leaving before you’ve sat down.']]},
+  {nl:'Komt eraan. En weet u al wat u wilt eten?',en:'Coming up. And do you know what you’d like to eat?',opts:[
+   ['Nog niet. Wat raadt u aan?',1,'Nog niet = not yet. Wat raadt u aan? = what do you recommend?'],
+   ['Wat kost u?',0,'That asks “how much do you cost?”'],
+   ['Ik heb al gegeten.',0,'“I’ve already eaten”, an odd thing to say in a restaurant.']]},
+  {nl:'De vis van de dag is heel lekker. Die zit wel in een saus met noten.',en:'The fish of the day is very good. It does come in a sauce with nuts.',opts:[
+   ['O, ik ben allergisch voor noten. Kan het zonder saus?',1,'Zonder = without. Kan het zonder …? is a handy way to ask for changes.'],
+   ['O, ik ben noten.',0,'That says “I am nuts”.'],
+   ['Gezellig!',0,'Nice word, wrong moment.']]},
+  {nl:'Heeft het gesmaakt?',en:'Did you enjoy your meal?',opts:[
+   ['Ja, heel lekker! Mag ik afrekenen?',1,'Literally “Did it taste good?” A waiter will ask this when clearing plates.'],
+   ['Ja, ik heb gesmaakt.',0,'Close. It’s het (the food) that tasted good, not you: Ja, het heeft gesmaakt.'],
+   ['Graag gedaan!',0,'That’s “you’re welcome”.']]},
+  {nl:'Samen of apart?',en:'Together or separate?',opts:[
+   ['Samen, graag. Ik betaal.',1,'Splitting the bill is common in the Netherlands, so you’ll hear this a lot. (Apart, graag is also fine.)'],
+   ['Ik ben apart.',0,'Apart also means “unusual”, so this says “I’m a bit odd”.'],
+   ['Tot morgen.',0,'You haven’t paid yet.']]},
+ ]},
+ {id:'apotheek',groups:['Bakery & pharmacy','When you’re lost'],cat:'errands',title:'At the pharmacy',who:'Pharmacist',desc:'Ask for something for a headache.',steps:[
+  {nl:'Goedemiddag, waarmee kan ik u helpen?',en:'Good afternoon, how can I help you?',opts:[
+   ['Heeft u iets tegen hoofdpijn?',1,'Iets tegen … = something for (literally “against”) …'],
+   ['Wat mag het zijn?',0,'That’s the shop assistant’s line, not yours.'],
+   ['Ik heb hoofdpijn gedaan.',0,'Not a real sentence. Say: Ik heb hoofdpijn.']]},
+  {nl:'Ja, paracetamol. Heeft u ook koorts?',en:'Yes, paracetamol. Do you also have a fever?',opts:[
+   ['Sorry, wat betekent ‘koorts’?',1,'Asking is better than guessing at a pharmacy.'],
+   ['Ja, ik heb ook koorts nodig.',0,'That says “I also need a fever”.'],
+   ['Fijne dag!',0,'You haven’t got your medicine yet.']]},
+  {nl:'Koorts is ‘fever’. Een hoge temperatuur.',en:'Koorts means “fever”. A high temperature.',opts:[
+   ['Ah, nee, geen koorts. Alleen hoofdpijn.',1,'Geen = no/none. Alleen = only.'],
+   ['Ah, ja, ik ben koorts.',0,'That says “I am fever”. You have it: ik heb koorts.'],
+   ['Proost!',0,'Not the place for it.']]},
+  {nl:'Dan is paracetamol prima.',en:'Then paracetamol is fine.',opts:[
+   ['Hoe vaak moet ik dit innemen?',1,'Innemen = to take (medicine).'],
+   ['Hoe laat is het?',0,'That asks “what time is it?”'],
+   ['Hoe spel je paracetamol?',0,'You don’t need to spell it. Ask how often to take it.']]},
+  {nl:'Dat staat in de bijsluiter. Lees die goed door.',en:'That’s in the leaflet. Read it carefully.',opts:[
+   ['Oké, dank u wel. Kan ik pinnen?',1,'Bijsluiter = the leaflet inside the box.'],
+   ['Oké, ik ben de bijsluiter.',0,'That says “I am the leaflet”.'],
+   ['Echt? Gefeliciteerd!',0,'Congratulations on reading instructions?']]},
+ ]},
+ {id:'verjaardag',groups:['Chatting','Getting to know someone'],cat:'social',title:'A Dutch birthday',who:'Ingrid',desc:'Make conversation in the birthday circle.',steps:[
+  {nl:'Hallo! Ik ben Ingrid, de moeder van Sanne.',en:'Hello! I’m Ingrid, Sanne’s mother.',opts:[
+   ['Hallo, ik ben Dan. Gefeliciteerd met uw dochter!',1,'At Dutch birthdays you congratulate the family too. Uw is the polite “your”, a good choice with someone older.'],
+   ['Hallo, ik ben Dan. Gefeliciteerd met uw verjaardag!',0,'It isn’t her birthday. Congratulate her on her daughter.'],
+   ['Hallo, ik heet Sanne.',0,'Sanne is the birthday girl, not you.']]},
+  {nl:'Dank je wel! Hoe ken je Sanne?',en:'Thank you! How do you know Sanne?',opts:[
+   ['We zijn buren. Ik woon naast haar.',1,'Buren = neighbours. Naast = next to.'],
+   ['Ik ken Sanne niet.',0,'“I don’t know Sanne”, which is awkward at her party.'],
+   ['Ik ben Sanne.',0,'You’re Dan.']]},
+  {nl:'O, wat leuk! En wat voor werk doe je?',en:'Oh, how nice! And what kind of work do you do?',opts:[
+   ['Ik werk bij een energiebedrijf.',1,'Ik werk bij + company is the usual way to say where you work.'],
+   ['Ik werk graag.',0,'“I like working” doesn’t say what you do.'],
+   ['Ik ben werk.',0,'That says “I am work”.']]},
+  {nl:'Interessant! Wil je koffie? Er is ook taart.',en:'Interesting! Would you like coffee? There’s cake too.',opts:[
+   ['Ja, lekker! Graag allebei.',1,'Allebei = both. Coffee and cake is the classic Dutch birthday combo.'],
+   ['Ja, ik ben taart.',0,'That says “I am cake”.'],
+   ['Nee, dat was het.',0,'That’s a till phrase.']]},
+  {nl:'Kijk eens. Gezellig dat je er bent!',en:'Here you go. Lovely that you’re here!',opts:[
+   ['Ja, heel gezellig! Dank u wel.',1,'Echoing gezellig back is the natural response.'],
+   ['Ja, heel gezellig! Graag gedaan.',0,'Graag gedaan = you’re welcome. She’s the one serving you, so say thank you.'],
+   ['Pinnen, graag.',0,'You don’t pay for birthday cake.']]},
+ ]},
+ {id:'winkel',groups:['Shops & supermarket','When you’re lost'],cat:'errands',title:'Finding something in a shop',who:'Shop assistant',desc:'Ask where things are and pay.',steps:[
+  {nl:'Kan ik u ergens mee helpen?',en:'Can I help you with anything?',opts:[
+   ['Ja, graag. Ik zoek batterijen.',1,'Ik zoek … = I’m looking for …'],
+   ['Ja, ik help u.',0,'That says “Yes, I’ll help you”, the wrong way round.'],
+   ['Ja, tot straks.',0,'A goodbye.']]},
+  {nl:'Die liggen achterin, bij de kassa… nee, sorry, naast de lampen.',en:'They’re at the back, by the till… no, sorry, next to the lamps.',opts:[
+   ['Sorry, kunt u dat herhalen?',1,'Completely normal to ask, especially when someone changes their mind halfway.'],
+   ['Ja, ik snap het niet. Dank u!',0,'“Yes, I don’t get it. Thanks!” contradicts itself.'],
+   ['Bij de lampen? Gefeliciteerd!',0,'Congratulations on the lamps?']]},
+  {nl:'Natuurlijk. Naast de lampen, achter in de winkel.',en:'Of course. Next to the lamps, at the back of the shop.',opts:[
+   ['Ah, achter in de winkel. Dank u wel!',1,'Repeating the key part back is a good way to check you understood.'],
+   ['Ah, voor in de winkel. Dank u wel!',0,'Voor = front. She said achter (back).'],
+   ['Ik woon achter in de winkel.',0,'That says “I live at the back of the shop”.']]},
+  {nl:'Is dit alles?',en:'Is this everything?',opts:[
+   ['Ja, dat was het.',1,'Ja here, because the question is “is this everything?”'],
+   ['Ja, het gaat wel.',0,'That answers “how are you?”'],
+   ['Alles goed, en met u?',0,'Alles goed is a greeting, not about your shopping.']]},
+  {nl:'Dat is dan negen euro vijfennegentig.',en:'That’s €9.95 then.',opts:[
+   ['Negen vijfennegentig? Prima.',1,'Dutch numbers go “five-and-ninety”: vijfennegentig = 95.'],
+   ['Negentig euro? Dat is duur!',0,'Negen is 9, negentig is 90. It’s €9.95.'],
+   ['Vijf euro? Prima.',0,'Vijfennegentig is 95 cents, not five euros.']]},
+ ]},
+ {id:'borrel',groups:['Chatting','Buying time & reacting'],cat:'social',title:'Friday drinks',who:'Colleague',desc:'Chat at the vrijdagmiddagborrel.',steps:[
+  {nl:'Proost! Op het weekend!',en:'Cheers! To the weekend!',opts:[
+   ['Proost! Eindelijk vrijdag.',1,'Eindelijk = finally.'],
+   ['Gefeliciteerd met het weekend!',0,'You don’t congratulate people on weekends.'],
+   ['Goedemorgen!',0,'It’s Friday afternoon.']]},
+  {nl:'Heb je plannen voor het weekend?',en:'Do you have plans for the weekend?',opts:[
+   ['Ja, ik ga naar Utrecht. En jij?',1,'Ik ga naar … = I’m going to …'],
+   ['Ja, ik ben naar Utrecht geweest.',0,'That’s past tense: “I went to Utrecht”. The weekend hasn’t happened yet.'],
+   ['Nee, dat was het.',0,'A shop phrase.']]},
+  {nl:'Ik ga zaterdag verhuizen. Mijn nieuwe huis is in Haarlem.',en:'I’m moving on Saturday. My new house is in Haarlem.',opts:[
+   ['Echt? Wat leuk!',1,'Echt? keeps the conversation going and shows interest.'],
+   ['Jammer! Wat leuk!',0,'“Too bad! How nice!” contradicts itself.'],
+   ['Graag gedaan.',0,'That’s “you’re welcome”.']]},
+  {nl:'Ja, maar ik moet nog zoveel inpakken.',en:'Yes, but I still have so much to pack.',opts:[
+   ['Nou… succes ermee!',1,'Succes = good luck (not “success”). Ermee = with it.'],
+   ['Gezellig!',0,'Packing boxes isn’t usually gezellig.'],
+   ['Natuurlijk!',0,'“Of course!” sounds like you expected them to be stuck packing.']]},
+  {nl:'Dank je! Zullen we nog een drankje doen?',en:'Thanks! Shall we have another drink?',opts:[
+   ['Even denken… ja, goed idee!',1,'Even denken buys you a second, and it’s fine to use it even when the answer is easy.'],
+   ['Ja, ik heb een drankje gedaan.',0,'Past tense: “I had a drink”.'],
+   ['Precies, gisteren.',0,'“Exactly, yesterday” doesn’t answer the question.']]},
+ ]},
+];
+
+// ---------- Storage (per-viewer convenience) ----------
+const store={get(k,d){try{const v=localStorage.getItem('zhm:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('zhm:'+k,JSON.stringify(v))}catch(e){}}};
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- State ----------
+const GROUPS=[...new Set(P.map(p=>p.group))];
+let cat=store.get('group','all'); if(cat!=='all'&&!GROUPS.includes(cat)) cat='all';
+const filtered=()=>P.filter(p=>cat==='all'||p.group===cat);
+const dlgList=()=>D.filter(d=>cat==='all'||d.groups.includes(cat));
+
+// ---------- Tabs ----------
+const TABS=['phrases','cards','talk'];
+function setTab(t){
+  if(!TABS.includes(t)) t='phrases';
+  TABS.forEach(x=>{document.getElementById('panel-'+x).hidden=x!==t;document.getElementById('tab-'+x).setAttribute('aria-selected',x===t)});
+  store.set('tab',t);
+  if(t==='cards') renderCard();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+// ---------- Filters ----------
+function renderFilters(){
+  const el=document.getElementById('filters');el.innerHTML='';
+  ['all',...GROUPS].forEach(g=>{
+    const c=document.createElement('button');c.className='chip';c.textContent=g==='all'?'All':g;
+    c.setAttribute('aria-pressed',g===cat);
+    c.onclick=()=>{cat=g;store.set('group',cat);renderFilters();renderPhrases();queue=[];renderCard();renderScenes()};
+    el.appendChild(c);
+  });
+}
+
+// ---------- Phrasebook ----------
+function renderPhrases(){
+  const el=document.getElementById('panel-phrases');el.innerHTML='';
+  const groups={};filtered().forEach(p=>(groups[p.group]=groups[p.group]||[]).push(p));
+  for(const [g,items] of Object.entries(groups)){
+    const sec=document.createElement('div');sec.className='group';
+    sec.innerHTML=`<h3>${esc(g)}</h3>`;
+    items.forEach(p=>{
+      const r=document.createElement('div');r.className='row';
+      const d=document.createElement('div');
+      d.innerHTML=`<div class="nl">${esc(p.nl)}${p.hear?'<span class="hear">you’ll hear</span>':''}</div><div class="en">${esc(p.en)}</div>${p.note?`<div class="note">${esc(p.note)}</div>`:''}`;
+      r.appendChild(d);sec.appendChild(r);
+    });
+    el.appendChild(sec);
+  }
+}
+
+// ---------- Flashcards (simple Leitner boxes 0–4) ----------
+let boxes=store.get('boxes',{});
+let dir=store.get('dir','en2nl');
+let queue=[],cur=null,revealed=false;
+const boxOf=id=>boxes[id]||0;
+function buildQueue(){
+  const pool=filtered();
+  const min=Math.min(...pool.map(p=>boxOf(p.id)));
+  // focus on the weakest cards plus a few from the next box up
+  queue=pool.filter(p=>boxOf(p.id)<=Math.min(min+1,4)).sort(()=>Math.random()-.5).slice(0,15);
+}
+function renderDeckbar(){
+  const pool=filtered();const known=pool.filter(p=>boxOf(p.id)>=3).length;
+  document.getElementById('deckbar').innerHTML=`<span><b>${known}</b> / ${pool.length} known</span><span>${queue.length} left in this round</span>`;
+  document.getElementById('meter').style.width=(pool.length?known/pool.length*100:0)+'%';
+  document.getElementById('dirBtn').textContent=dir==='en2nl'?'Direction: English → Dutch':'Direction: Dutch → English';
+}
+function renderCard(){
+  if(!queue.length) buildQueue();
+  cur=queue[0];revealed=false;
+  const c=document.getElementById('card'),a=document.getElementById('cardActions');
+  c.innerHTML='';a.innerHTML='';
+  const front=dir==='en2nl'?cur.en:cur.nl, back=dir==='en2nl'?cur.nl:cur.en;
+  c.innerHTML=`<div class="label">${dir==='en2nl'?'Say it in Dutch':'What does this mean?'}</div><div class="prompt">${esc(front)}</div>`;
+  const show=document.createElement('button');show.className='btn primary';show.textContent='Show answer';
+  show.onclick=()=>{
+    revealed=true;
+    const ans=document.createElement('div');ans.className='answer';ans.textContent=back;c.appendChild(ans);
+    if(cur.note){const n=document.createElement('div');n.className='cnote';n.textContent=cur.note;c.appendChild(n)}
+    a.innerHTML='';
+    const again=document.createElement('button');again.className='btn again';again.textContent='Again';
+    again.onclick=()=>grade(false);
+    const good=document.createElement('button');good.className='btn good';good.textContent='Got it';
+    good.onclick=()=>grade(true);
+    a.append(again,good);good.focus();
+  };
+  a.appendChild(show);
+  renderDeckbar();
+}
+function grade(ok){
+  boxes[cur.id]=ok?Math.min(boxOf(cur.id)+1,4):0;store.set('boxes',boxes);
+  queue.shift();
+  if(!ok) queue.splice(Math.min(3,queue.length),0,cur); // see it again soon
+  renderCard();
+}
+document.getElementById('dirBtn').onclick=()=>{dir=dir==='en2nl'?'nl2en':'en2nl';store.set('dir',dir);renderCard()};
+const resetBtn=document.getElementById('resetBtn');let resetArm=false;
+resetBtn.onclick=()=>{
+  if(!resetArm){resetArm=true;resetBtn.textContent='Tap again to reset';setTimeout(()=>{resetArm=false;resetBtn.textContent='Reset progress'},3000);return}
+  boxes={};store.set('boxes',boxes);queue=[];resetArm=false;resetBtn.textContent='Reset progress';renderCard();
+};
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('panel-cards').hidden||e.target.tagName==='INPUT') return;
+  if(e.key===' '&&!revealed){e.preventDefault();document.querySelector('#cardActions .primary')?.click()}
+  else if(revealed&&(e.key==='1'||e.key==='ArrowLeft')) grade(false);
+  else if(revealed&&(e.key==='2'||e.key==='ArrowRight')) grade(true);
+});
+
+// ---------- Dialogues ----------
+let scores=store.get('scores',{});
+let dlg=null,step=0,mistakes=0,firstTry=0;
+function renderScenes(){
+  const el=document.getElementById('scenes');el.innerHTML='';
+  const list=dlgList();
+  if(!list.length){el.innerHTML='<p class="en">No dialogues for this topic.</p>';return}
+  list.forEach(d=>{
+    const b=document.createElement('button');b.className='scene';b.setAttribute('aria-current',dlg&&dlg.id===d.id);
+    const s=scores[d.id];
+    b.innerHTML=`<span class="t">${esc(d.title)}</span><span class="d">${esc(d.desc)}</span>${s!=null?`<span class="s">Best: ${s}/${d.steps.length} first try</span>`:''}`;
+    b.onclick=()=>startDialogue(d);el.appendChild(b);
+  });
+  if(!dlg||!list.includes(dlg)) startDialogue(list[0]);
+}
+let runId=0;
+function startDialogue(d){runId++;dlg=d;step=0;firstTry=0;renderScenesCurrent();renderChat(true)}
+function renderScenesCurrent(){document.querySelectorAll('.scene').forEach((b,i)=>{const list=dlgList();b.setAttribute('aria-current',list[i]===dlg)})}
+function themMsg(s){
+  const m=document.createElement('div');m.className='msg them';
+  const b=document.createElement('div');b.className='bubble';
+  b.innerHTML=`<div class="who">${esc(dlg.who)}</div><div>${esc(s.nl)}</div>`;
+  const t=document.createElement('button');t.className='tr-btn';t.textContent='Show English';
+  t.onclick=()=>{t.outerHTML=`<div class="tr">${esc(s.en)}</div>`};
+  b.appendChild(t);m.appendChild(b);return m;
+}
+function meMsg(text){
+  const m=document.createElement('div');m.className='msg me';
+  const b=document.createElement('div');b.className='bubble';b.innerHTML=`<div>${esc(text)}</div>`;
+  m.appendChild(b);return m;
+}
+function renderChat(fresh){
+  const c=document.getElementById('chat');
+  if(fresh){c.innerHTML=`<header><h3>${esc(dlg.title)}</h3><span class="label">Step <span id="stepNo">1</span> of ${dlg.steps.length}</span></header>`}
+  const s=dlg.steps[step];mistakes=0;
+  document.getElementById('stepNo').textContent=step+1;
+  c.appendChild(themMsg(s));
+  const box=document.createElement('div');box.className='options';
+  const opts=s.opts.map(o=>o).sort(()=>Math.random()-.5);
+  const fb=document.createElement('div');fb.className='feedback';fb.hidden=true;
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=()=>{
+      if(o[1]){
+        if(!mistakes) firstTry++;
+        box.remove();fb.remove();
+        c.appendChild(meMsg(o[0]));
+        const ok=document.createElement('div');ok.className='feedback ok';ok.innerHTML=`Goed zo! <span>${esc(o[2])}</span>`;c.appendChild(ok);
+        step++;const rid=runId;
+        setTimeout(()=>{if(rid!==runId)return;step<dlg.steps.length?renderChat(false):finish()},900);
+      }else{
+        mistakes++;b.classList.add('wrong','shake');b.disabled=true;
+        fb.hidden=false;fb.className='feedback no';fb.innerHTML=`Not quite. <span>${esc(o[2])}</span>`;
+      }
+    };
+    box.appendChild(b);
+  });
+  c.append(box,fb);
+}
+function finish(){
+  const c=document.getElementById('chat');
+  const best=Math.max(scores[dlg.id]??0,firstTry);scores[dlg.id]=best;store.set('scores',scores);
+  const d=document.createElement('div');d.className='done';
+  d.innerHTML=`<h3>Klaar! ${firstTry} of ${dlg.steps.length} right first time.</h3><p class="en">Replay it and try reading their lines without the English.</p>`;
+  const acts=document.createElement('div');acts.className='actions';
+  const again=document.createElement('button');again.className='btn';again.textContent='Play again';again.onclick=()=>startDialogue(dlg);
+  const list=dlgList();const nxt=list[(list.indexOf(dlg)+1)%list.length];
+  const next=document.createElement('button');next.className='btn primary';next.textContent='Next: '+nxt.title;next.onclick=()=>startDialogue(nxt);
+  acts.append(again,next);d.appendChild(acts);c.appendChild(d);
+  renderScenes();
+}
+
+// ---------- Boot ----------
+function safe(f){try{f()}catch(e){console.error(e);var n=document.getElementById('errNote');n.hidden=false;n.textContent='Something went wrong loading the page: '+e.message+'. Send this message to Claude.'}}
+safe(renderFilters);safe(renderPhrases);safe(renderScenes);
+safe(()=>{let h='';try{h=location.hash.slice(1)}catch(e){};setTab(TABS.includes(h)?h:store.get('tab','phrases'))});
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--surface:var(--vcard);--fg:var(--vink);--muted:var(--vsoft);--line:var(--vline);--ink:var(--vfam);--ink-soft:var(--vfams);--accent:var(--vacc);--accent-soft:var(--vaccs);--good:var(--vok);--good-soft:var(--voks);--bad:var(--vbad);--bad-soft:var(--vbads)}
+.wrap>header h1,.wrap>header h1 *{color:#fff}
+.wrap>header h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
+.wrap>header .sub,.wrap>header .lede,.wrap>header .eyebrow,.wrap>header .sub *,.wrap>header .lede *{color:var(--vhead)}
+.wrap>header .lede a{color:#fff}
+.wrap>.tabs{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
+.wrap>.tabs button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
+.wrap>.tabs button:hover{background:rgba(255,255,255,.1)}
+.wrap>.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+.wrap>.tabs button.on,.wrap>.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.wrap>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.wrap>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
+@media(max-width:600px){
+.wrap>.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.wrap>.tabs button{padding:10px 12px;font-size:14px}
+.wrap>section{border-radius:0 0 16px 16px}
+}
+.wrap{gap:0!important}.wrap>.tabs button{flex:none}
+.wrap>#filters{background:var(--vcard);border-radius:0 16px 0 0;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 8px}
+.wrap>#errNote:not([hidden]){margin-top:16px}
+.wrap>section{border-radius:0 0 16px 16px!important;box-shadow:none!important}
+html body{padding-block:28px 64px}
+.wrap>header h1 .dot{color:var(--vacc)!important}</style></body></html>

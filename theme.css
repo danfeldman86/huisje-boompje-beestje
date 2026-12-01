@@ -1,0 +1,15 @@
+/* Shared Dutch Teacher theme, matched to Werkwoorden (verb-trainer.html).
+   Loaded last by every lesson; per-lesson variable maps live in each lesson's
+   <style id="dt-theme"> block. */
+:root:root:root{color-scheme:light dark;
+ --vb:light-dark(#173a8a,#0a1634);--vcard:light-dark(#fff,#13234b);--vink:light-dark(#0f1d3d,#e9eefb);
+ --vsoft:light-dark(#56648a,#a3b3d8);--vline:light-dark(#dde3f0,#26396a);--vtint:light-dark(#eef2fb,#1a2c5a);
+ --vacc:#ff7a1a;--vaccd:light-dark(#c2550a,#ff9a4d);--vaccs:light-dark(#fff0e3,#3b2c3a);
+ --vok:light-dark(#18794a,#5fd394);--voks:light-dark(#e3f4ea,#16384a);
+ --vbad:light-dark(#b8322a,#ff8f80);--vbads:light-dark(#fbe7e5,#3f2443);
+ --vfam:light-dark(#3b6fe0,#7da6ff);--vfams:light-dark(#e6edfb,#1d336a);
+ --vhead:light-dark(#dce5fa,#b7c6ea)}
+:root:root:root[data-theme=light]{color-scheme:light}
+:root:root:root[data-theme=dark]{color-scheme:dark}
+html body{accent-color:var(--vacc);background:var(--vb);color:var(--vink);font-family:Figtree,system-ui,sans-serif}
+html body h1,html body h2,html body h3{font-family:Literata,Georgia,serif}
