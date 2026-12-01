@@ -46,6 +46,9 @@ nav a span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 nav a:hover{background:var(--hov)}
 nav a[aria-current=page]{background:var(--sel);border-color:var(--selb)}
 nav a[aria-current=page] b{color:var(--selt)}
+nav a.start{margin:0 0 6px}
+.home-logo{display:block;width:100%;max-width:220px;border-radius:16px}
+.home-logo:focus-visible{outline:2px solid var(--selb);outline-offset:2px}
 nav a:focus-visible{outline:2px solid var(--selb);outline-offset:1px}
 .foot{margin-top:auto;padding:14px 20px 20px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 main{position:relative;height:100dvh}
@@ -55,7 +58,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 @media(max-width:760px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh}
  aside{height:auto;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
- .brand{padding:10px 16px 8px;flex-direction:row;gap:10px;text-align:start}.brand .logo,.foot{display:none}
+ .brand{padding:10px 16px 8px;flex-direction:row;gap:10px;text-align:start}.brand .logo,.foot,.home-logo{display:none}
  .brand .icon{display:block;width:40px;height:40px;flex:none}
  .brand h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font:700 19px/1.1 Literata,Georgia,serif}
  .menu{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 14px;min-height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
@@ -73,7 +76,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 </head>
 <body>
 <aside>
- <div class="brand"><img class="logo" src="logo.jpg" width="480" height="472" alt="Huisje, Boompje, Beestje"><img class="icon" src="icon-192.png" width="40" height="40" alt=""><h1>Huisje, Boompje, Beestje</h1></div>
+ <div class="brand"><a class="home-logo" href="#start" aria-label="Start page"><img class="logo" src="logo.jpg" width="480" height="472" alt="Huisje, Boompje, Beestje"></a><img class="icon" src="icon-192.png" width="40" height="40" alt=""><h1>Huisje, Boompje, Beestje</h1></div>
  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="t"><small id="mgrp"></small><b id="mtitle">Lessen</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
  <nav id="nav" aria-label="Lessen"></nav>
  <div class="foot" id="count"></div>
@@ -92,6 +95,7 @@ let closed=[];try{closed=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const saveClosed=()=>{try{localStorage.setItem(KEY,JSON.stringify(closed))}catch(e){}};
 const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 let list=[];
+const START={id:'start',group:'',title:'Welkom',sub:'Start page with all lessons',file:'sections/home.html'};
 function syncTheme(){
   try{const d=frame.contentDocument&&frame.contentDocument.documentElement;if(!d)return;
     const t=document.documentElement.dataset.theme;if(t)d.dataset.theme=t;else delete d.dataset.theme}catch(e){}
@@ -116,19 +120,19 @@ nav.addEventListener('click',e=>{
     const name=g.dataset.g;closed=closed.filter(x=>x!==name);if(!open)closed.push(name);saveClosed();return}
   if(e.target.closest('a')&&mq.matches)setMenu(false);
 });
-function show(){
-  const id=location.hash.slice(1);
-  const s=list.find(x=>x.id===id)||list[0];if(!s)return;
+function show(want){
+  const id=typeof want==='string'?want:location.hash.slice(1);
+  const s=list.find(x=>x.id===id)||START;
   for(const a of nav.querySelectorAll('a')){const on=a.dataset.id===s.id;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
-  const gb=nav.querySelector('.gh[data-g="'+CSS.escape(s.group)+'"]');if(gb&&gb.getAttribute('aria-expanded')!=='true')setGroup(gb,true);
-  document.getElementById('mgrp').textContent=s.group;document.getElementById('mtitle').textContent=s.title;
+  const gb=s.group&&nav.querySelector('.gh[data-g="'+CSS.escape(s.group)+'"]');if(gb&&gb.getAttribute('aria-expanded')!=='true')setGroup(gb,true);
+  document.getElementById('mgrp').textContent=s.group||'Start';document.getElementById('mtitle').textContent=s.title;
   if(frame.dataset.src!==s.file){frame.dataset.src=s.file;msg.hidden=false;msg.textContent='Laden…';frame.src=s.file}
   document.title=s.title+' · Huisje, Boompje, Beestje';
 }
 fetch('sections.json').then(r=>r.json()).then(d=>{
   list=d;const groups=[];
   for(const s of list){let g=groups.find(x=>x.name===s.group);if(!g)groups.push(g={name:s.group,items:[]});g.items.push(s)}
-  nav.innerHTML=groups.map((g,i)=>{
+  nav.innerHTML='<a class="start" href="#start" data-id="start"><b>'+esc(START.title)+'</b><span>'+esc(START.sub)+'</span></a>'+groups.map((g,i)=>{
     const open=!closed.includes(g.name);
     return '<div class="grp"><button class="gh" type="button" data-g="'+esc(g.name)+'" aria-expanded="'+open+'" aria-controls="gl'+i+'">'+chev+'<span>'+esc(g.name)+'</span><span class="n">'+g.items.length+'</span></button>'
       +'<div class="gl" id="gl'+i+'"'+(open?'':' hidden')+'>'+g.items.map(s=>'<a href="#'+esc(s.id)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><span>'+esc(s.sub||'')+'</span></a>').join('')+'</div></div>';
@@ -136,7 +140,13 @@ fetch('sections.json').then(r=>r.json()).then(d=>{
   document.getElementById('count').textContent=list.length+' lessen';
   layout();show();
 }).catch(()=>{msg.textContent='De lijst met lessen kon niet worden geladen.'});
-addEventListener('hashchange',show);
+addEventListener('hashchange',()=>show());
+addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||!e.data||e.data.type!=='hbb-open')return;
+  const id=String(e.data.id);if(!list.some(x=>x.id===id))return;
+  try{if(location.hash.slice(1)!==id)location.hash=id}catch(err){}
+  show(id);
+});
 }
 </script>
 </body>
