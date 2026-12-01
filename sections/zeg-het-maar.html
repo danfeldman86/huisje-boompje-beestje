@@ -157,16 +157,16 @@ const P = [
  ['social','Greetings & goodbyes','Fijne dag!','Have a nice day!'],
  ['social','Greetings & goodbyes','Fijn weekend!','Have a nice weekend!'],
  ['social','Greetings & goodbyes','Jij ook!','You too!','Formal: U ook!'],
- ['social','Getting to know someone','Ik heet Dan.','My name is Dan.'],
+ ['social','Getting to know someone','Ik heet …','My name is …'],
  ['social','Getting to know someone','Hoe heet je?','What’s your name?'],
  ['social','Getting to know someone','Leuk je te ontmoeten.','Nice to meet you.'],
  ['social','Getting to know someone','Waar kom je vandaan?','Where are you from?'],
  ['social','Getting to know someone','Ik kom uit …','I’m from …'],
- ['social','Getting to know someone','Ik woon in Amsterdam.','I live in Amsterdam.'],
+ ['social','Getting to know someone','Ik woon in …','I live in …'],
  ['social','Getting to know someone','Hoe lang woon je al in Nederland?','How long have you lived in the Netherlands?'],
  ['social','Getting to know someone','Ik woon hier al twee jaar.','I’ve lived here for two years.','Dutch uses the present tense + al for “have been … for”.'],
  ['social','Getting to know someone','Wat voor werk doe je?','What kind of work do you do?'],
- ['social','Getting to know someone','Ik werk bij een energiebedrijf.','I work at an energy company.'],
+ ['social','Getting to know someone','Ik werk bij …','I work at …'],
  ['social','Chatting','Hoe was je weekend?','How was your weekend?'],
  ['social','Chatting','Wat ga je dit weekend doen?','What are you doing this weekend?'],
  ['social','Chatting','Lekker weertje, hè?','Nice weather, huh?'],
@@ -241,13 +241,13 @@ const P = [
 const D = [
  {id:'buren',groups:['Greetings & goodbyes', 'Getting to know someone'],cat:'social',title:'The new neighbour',who:'Sanne',desc:'Meet your neighbour on the stairs.',steps:[
   {nl:'Hoi! Jij bent de nieuwe buurman, toch?',en:'Hi! You’re the new neighbour, right?',opts:[
-   ['Ja, klopt! Ik ben Dan.',1,'Klopt = that’s right. A natural way to confirm.'],
+   ['Ja, klopt! Ik ben Alex.',1,'Klopt = that’s right. A natural way to confirm.'],
    ['Nee, dank je.',0,'That means “No, thank you”, as if declining an offer.'],
    ['Tot ziens!',0,'That’s a goodbye, and you’ve only just met.']]},
   {nl:'Leuk! Ik ben Sanne. Waar kom je vandaan?',en:'Nice! I’m Sanne. Where are you from?',opts:[
-   ['Ik kom uit Engeland. En jij?',1,'Ik kom uit + country. Swap in your own country. En jij? bounces the question back.'],
-   ['Ik heet Engeland.',0,'Ik heet = my name is.'],
-   ['Ik ga naar Engeland.',0,'That means “I’m going to England”.']]},
+   ['Ik kom uit Spanje. En jij?',1,'Ik kom uit + country. Swap in your own country. En jij? bounces the question back.'],
+   ['Ik heet Spanje.',0,'Ik heet = my name is.'],
+   ['Ik ga naar Spanje.',0,'That means “I’m going to Spain”.']]},
   {nl:'Ik ben hier geboren. Hoe lang woon je al in Nederland?',en:'I was born here. How long have you lived in the Netherlands?',opts:[
    ['Ik woon hier al een jaar.',1,'Present tense + al = “have lived … for”.'],
    ['Ik ben een jaar.',0,'That says “I am one year (old)”.'],
@@ -328,7 +328,7 @@ const D = [
    ['Proost.',0,'Cheers, to a loaf of bread.']]},
  ]},
  {id:'maandag',groups:['Chatting', 'Greetings & goodbyes'],cat:'social',title:'Monday coffee chat',who:'Colleague',desc:'Weekend small talk at the coffee machine.',steps:[
-  {nl:'Hé Dan! Hoe was je weekend?',en:'Hey Dan! How was your weekend?',opts:[
+  {nl:'Hé Alex! Hoe was je weekend?',en:'Hey Alex! How was your weekend?',opts:[
    ['Leuk! Ik ben naar het strand geweest.',1,'Going somewhere uses zijn + geweest: ik ben … geweest.'],
    ['Leuk! Ik heb naar het strand geweest.',0,'Close. Movement to a place takes ben, not heb.'],
    ['Om mee te nemen.',0,'That’s café talk.']]},
@@ -373,7 +373,7 @@ const D = [
  ]}, {id:'restaurant',groups:['Café & restaurant','Politeness'],cat:'errands',title:'Dinner out',who:'Waiter',desc:'Get a table, order and pay.',steps:[
   {nl:'Goedenavond! Heeft u gereserveerd?',en:'Good evening! Do you have a reservation?',opts:[
    ['Nee, helaas niet. Een tafel voor twee, alstublieft.',1,'Helaas = unfortunately. Then ask for what you need.'],
-   ['Ja, ik ben gereserveerd.',0,'Gereserveerd also means “reserved” as a personality trait: “I am a shy person.” Say: Ja, op naam van Dan.'],
+   ['Ja, ik ben gereserveerd.',0,'Gereserveerd also means “reserved” as a personality trait: “I am a shy person.” Say: Ja, op naam van … (your name).'],
    ['Nee, dat was het.',0,'That’s what you say at the till when you’re done.']]},
   {nl:'Geen probleem, loopt u maar mee. Wat wilt u drinken?',en:'No problem, follow me. What would you like to drink?',opts:[
    ['Twee glazen rode wijn, graag.',1,'Order + graag. Simple and polite.'],
@@ -420,15 +420,15 @@ const D = [
  ]},
  {id:'verjaardag',groups:['Chatting','Getting to know someone'],cat:'social',title:'A Dutch birthday',who:'Ingrid',desc:'Make conversation in the birthday circle.',steps:[
   {nl:'Hallo! Ik ben Ingrid, de moeder van Sanne.',en:'Hello! I’m Ingrid, Sanne’s mother.',opts:[
-   ['Hallo, ik ben Dan. Gefeliciteerd met uw dochter!',1,'At Dutch birthdays you congratulate the family too. Uw is the polite “your”, a good choice with someone older.'],
-   ['Hallo, ik ben Dan. Gefeliciteerd met uw verjaardag!',0,'It isn’t her birthday. Congratulate her on her daughter.'],
+   ['Hallo, ik ben Alex. Gefeliciteerd met uw dochter!',1,'At Dutch birthdays you congratulate the family too. Uw is the polite “your”, a good choice with someone older.'],
+   ['Hallo, ik ben Alex. Gefeliciteerd met uw verjaardag!',0,'It isn’t her birthday. Congratulate her on her daughter.'],
    ['Hallo, ik heet Sanne.',0,'Sanne is the birthday girl, not you.']]},
   {nl:'Dank je wel! Hoe ken je Sanne?',en:'Thank you! How do you know Sanne?',opts:[
    ['We zijn buren. Ik woon naast haar.',1,'Buren = neighbours. Naast = next to.'],
    ['Ik ken Sanne niet.',0,'“I don’t know Sanne”, which is awkward at her party.'],
-   ['Ik ben Sanne.',0,'You’re Dan.']]},
+   ['Ik ben Sanne.',0,'You’re Alex.']]},
   {nl:'O, wat leuk! En wat voor werk doe je?',en:'Oh, how nice! And what kind of work do you do?',opts:[
-   ['Ik werk bij een energiebedrijf.',1,'Ik werk bij + company is the usual way to say where you work.'],
+   ['Ik werk bij een ziekenhuis.',1,'Ik werk bij + company or organisation is the usual way to say where you work.'],
    ['Ik werk graag.',0,'“I like working” doesn’t say what you do.'],
    ['Ik ben werk.',0,'That says “I am work”.']]},
   {nl:'Interessant! Wil je koffie? Er is ook taart.',en:'Interesting! Would you like coffee? There’s cake too.',opts:[
@@ -695,4 +695,5 @@ safe(()=>{let h='';try{h=location.hash.slice(1)}catch(e){};setTab(TABS.includes(
 .wrap>#errNote:not([hidden]){margin-top:16px}
 .wrap>section{border-radius:0 0 16px 16px!important;box-shadow:none!important}
 html body{padding-block:28px 64px}
-.wrap>header h1 .dot{color:var(--vacc)!important}</style></body></html>
+.wrap>header h1 .dot{color:var(--vacc)!important}
+.wrap{max-width:1180px!important;padding-inline:max(4vw,14px)!important}html body{padding-inline:0!important}</style></body></html>
