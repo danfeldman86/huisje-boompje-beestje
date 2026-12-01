@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zitten, staan, liggen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#e6e0d6;
+    --zit:#c2410c; --zit-bg:#fff1e8;
+    --staan:#1d4ed8; --staan-bg:#eaf0ff;
+    --lig:#047857; --lig-bg:#e7f7ef;
+    --hang:#7c3aed; --hang-bg:#f3edff;
+    --loop:#a16207; --loop-bg:#fdf6e3;
+    --ok:#047857; --bad:#b91c1c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#16181c; --card:#1f2228; --ink:#eceae6; --muted:#a3a8b0; --line:#33373f;
+      --zit:#fb923c; --zit-bg:#3a2417; --staan:#7aa2ff; --staan-bg:#1c2640; --lig:#34d399; --lig-bg:#15302a; --hang:#c4a5ff; --hang-bg:#2a2140; --loop:#facc15; --loop-bg:#332b12;
+      --ok:#34d399; --bad:#f87171; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;margin:0 0 4px;letter-spacing:-.01em}
+  h2{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:28px 0 10px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .tabs button{background:none;border:0;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .verb{border-top:5px solid}
+  .verb.zit{border-top-color:var(--zit)} .verb.staan{border-top-color:var(--staan)} .verb.lig{border-top-color:var(--lig)} .verb.hang{border-top-color:var(--hang)}
+  .verb h3{margin:6px 0 4px;font-size:1.15rem}
+  .verb .rule{font-weight:600;margin:0 0 8px}
+  .verb ul{margin:0;padding-left:18px} .verb li{margin:3px 0}
+  .verb svg{display:block;height:64px}
+  em.nl{font-style:normal;font-weight:600}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+  th{background:transparent;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .tip{background:var(--card);border-left:4px solid var(--ink);padding:10px 14px;border-radius:6px;margin:10px 0}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.8rem;font-weight:600}
+  .p-zit{background:var(--zit-bg);color:var(--zit)} .p-staan{background:var(--staan-bg);color:var(--staan)} .p-lig{background:var(--lig-bg);color:var(--lig)} .p-hang{background:var(--hang-bg);color:var(--hang)} .p-loop{background:var(--loop-bg);color:var(--loop)}
+  /* quiz */
+  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+  .bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+  .q{font-family:Fraunces,Georgia,serif;font-size:1.6rem;line-height:1.35;margin:8px 0 20px}
+  .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--muted);text-align:center;padding:0 4px}
+  .blank.ok{color:var(--ok);border-color:var(--ok)} .blank.bad{color:var(--bad);border-color:var(--bad)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .choices button{font:inherit;font-size:1.1rem;font-weight:600;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .choices button small{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}
+  .choices button:hover:not(:disabled){border-color:var(--ink)}
+  .choices button.ok{border-color:var(--ok);background:var(--lig-bg)}
+  .choices button.bad{border-color:var(--bad)}
+  .choices button:disabled{cursor:default}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:none}
+  .fb.show{display:block}
+  .fb b.ok{color:var(--ok)} .fb b.bad{color:var(--bad)}
+  .actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .kbd{color:var(--muted);font-size:.8rem;margin-top:10px}
+  .result{text-align:center;padding:10px 0}
+  .result .big{font-family:Fraunces,Georgia,serif;font-size:3rem;margin:0}
+  .review li{margin:8px 0}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .opts label{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.9rem;background:var(--card)}
+  .opts input{margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Zitten, staan, liggen</h1>
+  <p class="sub">Dutch uses these three verbs where English just says “is”. Learn the rules, then practise.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="leer">1 · Leren</button>
+    <button role="tab" aria-selected="false" data-tab="oefen">2 · Oefenen</button>
+  </div>
+
+  <!-- ============ LEARN ============ -->
+  <section id="leer">
+    <div class="grid">
+      <div class="card verb staan">
+        <svg viewBox="0 0 80 64" aria-hidden="true"><rect x="32" y="8" width="16" height="50" rx="5" fill="var(--staan)"/><rect x="36" y="2" width="8" height="10" rx="2" fill="var(--staan)"/><line x1="10" y1="60" x2="70" y2="60" stroke="var(--muted)" stroke-width="3"/></svg>
+        <h3>staan</h3>
+        <p class="rule">Upright, on its base or feet.</p>
+        <ul>
+          <li>De fles <em class="nl">staat</em> op tafel.</li>
+          <li>De boeken <em class="nl">staan</em> in de kast.</li>
+          <li>Vehicles: de auto <em class="nl">staat</em> buiten.</li>
+          <li>Written text: het <em class="nl">staat</em> in de krant.</li>
+        </ul>
+      </div>
+      <div class="card verb lig">
+        <svg viewBox="0 0 80 64" aria-hidden="true"><rect x="12" y="42" width="50" height="16" rx="5" fill="var(--lig)"/><rect x="58" y="46" width="12" height="8" rx="2" fill="var(--lig)"/><line x1="6" y1="60" x2="74" y2="60" stroke="var(--muted)" stroke-width="3"/></svg>
+        <h3>liggen</h3>
+        <p class="rule">Flat, horizontal, lying down.</p>
+        <ul>
+          <li>De fles <em class="nl">ligt</em> op zijn kant.</li>
+          <li>Mijn telefoon <em class="nl">ligt</em> op het bureau.</li>
+          <li>Places: Utrecht <em class="nl">ligt</em> in het midden.</li>
+          <li>Snow, rubbish: er <em class="nl">ligt</em> sneeuw.</li>
+        </ul>
+      </div>
+      <div class="card verb zit">
+        <svg viewBox="0 0 80 64" aria-hidden="true"><path d="M14 22 L14 60 L66 60 L66 22" fill="none" stroke="var(--muted)" stroke-width="3"/><rect x="30" y="30" width="20" height="26" rx="5" fill="var(--zit)"/></svg>
+        <h3>zitten</h3>
+        <p class="rule">Inside something, or attached to it.</p>
+        <ul>
+          <li>De sleutels <em class="nl">zitten</em> in mijn tas.</li>
+          <li>Er <em class="nl">zit</em> zout in de soep.</li>
+          <li>Small animals: er <em class="nl">zit</em> een vlieg op de muur.</li>
+          <li>Clothes fitting: die jas <em class="nl">zit</em> goed.</li>
+        </ul>
+      </div>
+      <div class="card verb hang">
+        <svg viewBox="0 0 80 64" aria-hidden="true"><line x1="10" y1="4" x2="70" y2="4" stroke="var(--muted)" stroke-width="3"/><line x1="40" y1="4" x2="40" y2="18" stroke="var(--hang)" stroke-width="3"/><rect x="24" y="18" width="32" height="40" rx="5" fill="var(--hang)"/></svg>
+        <h3>hangen</h3>
+        <p class="rule">Held up from above or fixed to a wall.</p>
+        <ul>
+          <li>Het schilderij <em class="nl">hangt</em> aan de muur.</li>
+          <li>Mijn jas <em class="nl">hangt</em> aan de kapstok.</li>
+          <li>De lamp <em class="nl">hangt</em> boven de tafel.</li>
+          <li>But a framed photo on a shelf <em class="nl">staat</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Quick rules of thumb</h2>
+    <div class="tip"><b>Ask: what does it look like?</b> Tall and upright → <span class="pill p-staan">staan</span>. Flat → <span class="pill p-lig">liggen</span>. Inside or stuck on → <span class="pill p-zit">zitten</span>. Hanging from a hook, wall or ceiling → <span class="pill p-hang">hangen</span>.</div>
+    <div class="tip"><b>Fixed habits:</b> plates and glasses <i>staan</i> on the table, cutlery <i>ligt</i> next to them. Cars and bikes <i>staan</i>. Cities and countries <i>liggen</i>. Birds and insects <i>zitten</i>. Money <i>staat</i> on the bank. You <i>zit</i> in prison and op school; you <i>ligt</i> in hospital.</div>
+    <div class="tip"><b>Doing something right now:</b> zitten / staan / liggen / hangen / <span class="pill p-loop">lopen</span> + <b>te</b> + infinitive is the Dutch “-ing”, and the verb shows your posture.<br>
+      Ik <em class="nl">zit te</em> lezen. · Hij <em class="nl">staat te</em> koken. · Ze <em class="nl">ligt te</em> slapen. · De was <em class="nl">hangt te</em> drogen.<br>
+      <b>lopen</b> joins only here: you do it while moving around. Hij <em class="nl">loopt</em> door het huis <em class="nl">te</em> zingen. It can also mean someone keeps doing something, often annoyingly: ze <em class="nl">loopt</em> altijd <em class="nl">te</em> klagen.<br>
+      <span style="color:var(--muted)">lopen does not describe where an object is: never “het boek loopt op tafel”.</span></div>
+    <div class="tip"><b>Putting something somewhere:</b> each position verb has a matching action verb.<br>
+      <span class="pill p-staan">zetten</span> → het staat · <span class="pill p-lig">leggen</span> → het ligt · <span class="pill p-zit">stoppen</span> → het zit · <span class="pill p-hang">(op)hangen</span> → het hangt<br>
+      Ik <em class="nl">zet</em> de vaas op tafel → de vaas <em class="nl">staat</em> op tafel.</div>
+
+    <h2>Forms</h2>
+    <table>
+      <thead><tr><th></th><th>ik</th><th>jij / hij / zij / het</th><th>wij / jullie / zij</th><th>verleden tijd</th><th>voltooid</th></tr></thead>
+      <tbody>
+        <tr><td><b>zitten</b></td><td>zit</td><td>zit</td><td>zitten</td><td>zat · zaten</td><td>heeft gezeten</td></tr>
+        <tr><td><b>staan</b></td><td>sta</td><td>staat</td><td>staan</td><td>stond · stonden</td><td>heeft gestaan</td></tr>
+        <tr><td><b>liggen</b></td><td>lig</td><td>ligt</td><td>liggen</td><td>lag · lagen</td><td>heeft gelegen</td></tr>
+        <tr><td><b>hangen</b></td><td>hang</td><td>hangt</td><td>hangen</td><td>hing · hingen</td><td>heeft gehangen</td></tr>
+        <tr><td><b>lopen</b></td><td>loop</td><td>loopt</td><td>lopen</td><td>liep · liepen</td><td>heeft/is gelopen</td></tr>
+      </tbody>
+    </table>
+    <div class="actions"><button class="btn" data-go="oefen">Start oefenen →</button></div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section id="oefen" hidden>
+    <div id="setup">
+      <p><b>Choose a level, then pick the right form for each sentence.</b></p>
+      <div class="opts" id="levels">
+        <label><input type="radio" name="lvl" value="1" checked>Basis</label>
+        <label><input type="radio" name="lvl" value="2">Gevorderd</label>
+        <label><input type="radio" name="lvl" value="3">Bezig zijn (+ te, met lopen)</label>
+        <label><input type="radio" name="lvl" value="all">Alles door elkaar</label>
+      </div>
+      <button class="btn" id="startBtn">Start ronde (10 zinnen)</button>
+    </div>
+
+    <div id="quiz" hidden>
+      <div class="meta"><span id="count"></span><span id="score"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="q" id="sentence"></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb"></div>
+      <div class="actions"><button class="btn" id="nextBtn" hidden>Volgende →</button></div>
+      <p class="kbd">Tip: use the number keys to answer and Enter for the next sentence.</p>
+    </div>
+
+    <div id="done" hidden class="card">
+      <div class="result">
+        <p class="big" id="final"></p>
+        <p id="verdict"></p>
+      </div>
+      <div id="reviewWrap"></div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="againBtn">Nieuwe ronde</button>
+        <button class="btn ghost" data-go="leer">Terug naar de regels</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const F = {
+  zitten:{"1s":"zit","3s":"zit",pl:"zitten",ps:"zat",pp:"zaten"},
+  staan: {"1s":"sta","3s":"staat",pl:"staan",ps:"stond",pp:"stonden"},
+  liggen:{"1s":"lig","3s":"ligt",pl:"liggen",ps:"lag",pp:"lagen"},
+  hangen:{"1s":"hang","3s":"hangt",pl:"hangen",ps:"hing",pp:"hingen"},
+  lopen: {"1s":"loop","3s":"loopt",pl:"lopen",ps:"liep",pp:"liepen"}
+};
+// lvl 1 = basis, 2 = gevorderd. Sentence uses ___ for the gap.
+const Q = [
+  {s:"De vaas ___ op tafel.",a:"staan",p:"3s",l:1,w:"A vase is upright on its base."},
+  {s:"Het boek ___ op de bank.",a:"liggen",p:"3s",l:1,w:"The book is lying flat."},
+  {s:"De boeken ___ netjes op een rij in de kast.",a:"staan",p:"pl",l:1,w:"Books side by side on a shelf are upright."},
+  {s:"Mijn sleutels ___ in mijn tas.",a:"zitten",p:"pl",l:1,w:"Inside a closed space (bag, pocket, box) → zitten."},
+  {s:"Je telefoon ___ op het bureau.",a:"liggen",p:"3s",l:1,w:"A phone on a desk lies flat."},
+  {s:"De fiets ___ in de schuur.",a:"staan",p:"3s",l:1,w:"Bikes and cars staan."},
+  {s:"De auto ___ voor de deur.",a:"staan",p:"3s",l:1,w:"Vehicles always staan."},
+  {s:"Ik ___ nog in bed.",a:"liggen",p:"1s",l:1,w:"In bed you are lying down."},
+  {s:"Er ___ een vogel op het dak.",a:"zitten",p:"3s",l:1,w:"Birds and insects zitten, wherever they are."},
+  {s:"Er ___ een vlieg op je neus.",a:"zitten",p:"3s",l:1,w:"Insects zitten."},
+  {s:"Amsterdam ___ in Noord-Holland.",a:"liggen",p:"3s",l:1,w:"Cities, countries and places liggen."},
+  {s:"Het mes en de vork ___ naast het bord.",a:"liggen",p:"pl",l:1,w:"Cutlery lies flat on the table."},
+  {s:"Het ___ in de krant.",a:"staan",p:"3s",l:1,w:"Anything written somewhere staat (in de krant, op de lijst, in de mail)."},
+  {s:"Er ___ te veel zout in de soep.",a:"zitten",p:"3s",l:1,w:"Something mixed into something else → zitten."},
+  {s:"Het schilderij ___ aan de muur.",a:"hangen",p:"3s",l:1,w:"Fixed to a wall → hangen."},
+  {s:"Mijn jas ___ aan de kapstok.",a:"hangen",p:"3s",l:1,w:"On a hook or coat rack → hangen."},
+  {s:"De lamp ___ boven de tafel.",a:"hangen",p:"3s",l:1,w:"Held up from the ceiling → hangen."},
+  {s:"De gordijnen ___ voor het raam.",a:"hangen",p:"pl",l:1,w:"Curtains hang from a rail → hangen."},
+  {s:"Er ___ een foto van mijn ouders op de kast.",a:"staan",p:"3s",l:2,w:"A framed photo on top of a cupboard is upright → staan. On the wall it would hang."},
+  {s:"Vorige maand ___ er overal kerstlichtjes in de stad.",a:"hangen",p:"pp",l:2,w:"Lights strung up → hangen; past plural → hingen."},
+  {s:"De sleutels ___ aan een haakje bij de deur.",a:"hangen",p:"pl",l:2,w:"On a hook → hangen. In your bag they would zitten."},
+  {s:"Ik ___ al twintig minuten in de rij te wachten.",a:"staan",p:"1s",l:3,w:"In a queue you stand. Staan + te + infinitive = “I've been waiting”."},
+  {s:"De kat ___ op de bank te slapen.",a:"liggen",p:"3s",l:3,w:"A sleeping cat is lying down: liggen te slapen."},
+  {s:"Wij ___ gisteravond tv te kijken.",a:"zitten",p:"pp",l:3,w:"Watching TV you sit; past tense plural → zaten."},
+  {s:"Ze ___ in de keuken te koken.",a:"staan",p:"3s",l:3,w:"You cook standing at the stove → staat te koken."},
+  {s:"Ik ___ op het strand in de zon te bakken.",a:"liggen",p:"1s",l:3,w:"Sunbathing you lie down → lig te bakken."},
+  {s:"Hij ___ achter zijn bureau te werken.",a:"zitten",p:"3s",l:3,w:"At a desk you sit → zit te werken."},
+  {s:"De was ___ buiten te drogen.",a:"hangen",p:"3s",l:3,w:"Laundry on the line hangs → hangt te drogen."},
+  {s:"De vleermuis ___ ondersteboven te slapen.",a:"hangen",p:"3s",l:3,w:"A bat sleeps hanging upside down → hangt te slapen."},
+  {s:"Hij ___ door het hele huis te zingen.",a:"lopen",p:"3s",l:3,w:"Doing something while moving around → loopt te zingen."},
+  {s:"Ze ___ al een uur door de winkel te zoeken.",a:"lopen",p:"3s",l:3,w:"Walking around while searching → loopt te zoeken."},
+  {s:"Gisteren ___ hij de hele tijd door de gang te telefoneren.",a:"lopen",p:"ps",l:3,w:"Pacing up and down while on the phone → liep te telefoneren (past singular)."},
+  {s:"Gisteren ___ er veel sneeuw op straat.",a:"liggen",p:"ps",l:2,w:"Snow liggen; past tense singular → lag."},
+  {s:"De borden ___ al op tafel.",a:"staan",p:"pl",l:2,w:"Plates and glasses staan on the table (in their position for use), even though plates are flat."},
+  {s:"De fles wijn ___ op zijn kant in het rek.",a:"liggen",p:"3s",l:2,w:"On its side = horizontal → liggen. Upright it would staan."},
+  {s:"Die jas ___ je goed!",a:"zitten",p:"3s",l:2,w:"How clothes fit → zitten."},
+  {s:"Hij ___ in de gevangenis.",a:"zitten",p:"3s",l:2,w:"Fixed expression: in de gevangenis zitten."},
+  {s:"De kinderen ___ nog op school.",a:"zitten",p:"pl",l:2,w:"Op school zitten = to be (a pupil) at school."},
+  {s:"Mijn oma ___ in het ziekenhuis.",a:"liggen",p:"3s",l:2,w:"Admitted to hospital → in het ziekenhuis liggen."},
+  {s:"Mijn spaargeld ___ op de bank.",a:"staan",p:"3s",l:2,w:"Money in an account staat op de bank."},
+  {s:"Er ___ een gat in mijn sok.",a:"zitten",p:"3s",l:2,w:"Holes, stains and mistakes in something often zitten."},
+  {s:"Het eten ___ klaar!",a:"staan",p:"3s",l:2,w:"Fixed expression: klaarstaan — ready and waiting."},
+  {s:"Rotterdam ___ aan de Maas.",a:"liggen",p:"3s",l:2,w:"Places liggen, also by rivers and seas."},
+  {s:"Vorige zomer ___ we met de caravan op een camping in Zeeland.",a:"staan",p:"pp",l:2,w:"A caravan or tent staat; past plural → stonden."},
+  {s:"Ik ___ de hele dag achter mijn computer.",a:"zitten",p:"1s",l:2,w:"Behind a computer you sit."}
+];
+const POS = ["zitten","staan","liggen","hangen"];
+const WITH_LOPEN = [...POS,"lopen"];
+const choicesFor = q => q.l===3 ? WITH_LOPEN : POS;
+const PNAME = {"1s":"ik","3s":"hij/zij/het",pl:"wij/zij",ps:"verleden tijd, enkelvoud",pp:"verleden tijd, meervoud"};
+
+const $ = id => document.getElementById(id);
+let round=[], i=0, score=0, answered=false, misses=[];
+
+function showTab(t){
+  document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t));
+  $('leer').hidden = t!=='leer'; $('oefen').hidden = t!=='oefen';
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go));
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+
+function start(){
+  const lvl = document.querySelector('input[name=lvl]:checked').value;
+  const pool = lvl==='all' ? Q : Q.filter(q=>String(q.l)===lvl);
+  round = shuffle(pool).slice(0,10); i=0; score=0; misses=[];
+  $('setup').hidden=true; $('done').hidden=true; $('quiz').hidden=false;
+  render();
+}
+function render(){
+  answered=false;
+  const q=round[i];
+  $('count').textContent=`Zin ${i+1} van ${round.length}`;
+  $('score').textContent=`Goed: ${score}`;
+  $('prog').style.width=(i/round.length*100)+'%';
+  $('sentence').innerHTML=q.s.replace('___','<span class="blank" id="blank">…</span>');
+  $('choices').innerHTML='';
+  choicesFor(q).forEach((v,k)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`${F[v][q.p]}<small>${k+1} · ${v}</small>`;
+    b.dataset.v=v; b.onclick=()=>answer(v);
+    $('choices').appendChild(b);
+  });
+  $('fb').className='fb'; $('fb').innerHTML=''; $('nextBtn').hidden=true;
+}
+function answer(v){
+  if(answered) return; answered=true;
+  const q=round[i], right=v===q.a, form=F[q.a][q.p];
+  if(right) score++; else misses.push(q);
+  document.querySelectorAll('#choices button').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.v===q.a) b.classList.add('ok');
+    else if(b.dataset.v===v) b.classList.add('bad');
+  });
+  const bl=$('blank'); bl.textContent=form; bl.className='blank '+(right?'ok':'bad');
+  $('fb').innerHTML=(right?'<b class="ok">Goed zo!</b> ':`<b class="bad">Niet helemaal.</b> It's <b>${form}</b> (${q.a}, ${PNAME[q.p]}). `)+q.w;
+  $('fb').classList.add('show');
+  $('score').textContent=`Goed: ${score}`;
+  $('nextBtn').hidden=false; $('nextBtn').textContent = i===round.length-1 ? 'Bekijk resultaat →' : 'Volgende →';
+  $('nextBtn').focus();
+}
+function next(){
+  if(!answered) return;
+  i++; if(i<round.length) render(); else finish();
+}
+function finish(){
+  $('quiz').hidden=true; $('done').hidden=false;
+  $('final').textContent=`${score} / ${round.length}`;
+  $('verdict').textContent = score===round.length ? 'Perfect! Uitstekend gedaan.' : score>=8 ? 'Heel goed! Nog een paar puntjes.' : score>=5 ? 'Goed bezig. Kijk de fouten nog eens na.' : 'Blijf oefenen — lees de regels nog eens door.';
+  $('reviewWrap').innerHTML = misses.length ? '<h2>Om te onthouden</h2><ul class="review">'+misses.map(q=>`<li>${q.s.replace('___','<b>'+F[q.a][q.p]+'</b>')}<br><span style="color:var(--muted)">${q.w}</span></li>`).join('')+'</ul>' : '';
+}
+$('startBtn').onclick=start;
+$('againBtn').onclick=()=>{ $('done').hidden=true; $('setup').hidden=false; };
+$('nextBtn').onclick=next;
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden) return;
+  const opts = choicesFor(round[i]||{}), n = +e.key;
+  if(n>=1 && n<=opts.length && !answered) answer(opts[n-1]);
+  else if(e.key==='Enter' && answered){ e.preventDefault(); next(); }
+});
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--muted:var(--vsoft);--line:var(--vline);--zit:var(--vacc);--zit-bg:var(--vaccs);--staan:var(--vfam);--staan-bg:var(--vfams);--ok:var(--vok);--bad:var(--vbad);--lig:light-dark(#047857,#34d399);--lig-bg:light-dark(#e7f7ef,#15302a);--hang:light-dark(#7c3aed,#c4a5ff);--hang-bg:light-dark(#f3edff,#2a2140);--loop:light-dark(#a16207,#facc15);--loop-bg:light-dark(#fdf6e3,#332b12)}
+main>h1,main>h1 *{color:#fff}
+main>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
+main>.sub,main>.lede,main>.eyebrow,main>.sub *,main>.lede *{color:var(--vhead)}
+main>.lede a{color:#fff}
+main>.tabs{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
+main>.tabs button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
+main>.tabs button:hover{background:rgba(255,255,255,.1)}
+main>.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+main>.tabs button.on,main>.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+main>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+main>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
+@media(max-width:600px){
+main>.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+main>.tabs button{padding:10px 12px;font-size:14px}
+main>section{border-radius:0 0 16px 16px}
+}
+main .btn:not(.ghost){background:var(--vacc);color:#1b1206;border-radius:12px;min-height:48px;padding:11px 20px;font-weight:700}main .btn:not(.ghost):hover{filter:brightness(1.05)}main .btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}</style></body>
+</html>

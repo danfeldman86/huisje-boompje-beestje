@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dutch Perfectum: Lesson &amp; Practice</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--mute:#5f6670;--line:#e6e1da;--acc:#e8661c;--acc2:#1d4e89;--ok:#1f7a3a;--okbg:#e7f5ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#eceff2;--mute:#a1a8b1;--line:#30353b;--acc:#f08a4b;--acc2:#7fb0ec;--ok:#5fcf85;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px;color:var(--acc2)}
+.formula{font-size:18px;text-align:center;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,transparent);margin:10px 0}
+.formula b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.nl{font-style:italic}
+.tip{border-left:3px solid var(--acc2);padding:6px 12px;margin:10px 0;color:var(--ink);background:color-mix(in srgb,var(--acc2) 7%,transparent);border-radius:0 8px 8px 0}
+.kof{font-weight:700;letter-spacing:.05em;color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
+.pill.z{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--bad);background:var(--badbg)}
+.btn{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc)}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.fb{font-size:14px;margin-top:4px;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.choice button{font:inherit;padding:6px 14px;margin-right:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.choice button.ok{background:var(--okbg);border-color:var(--ok)}.choice button.bad{background:var(--badbg);border-color:var(--bad)}
+.score{font-weight:600;color:var(--acc2)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flash{text-align:center;padding:28px 10px}
+.flash .inf{font-size:32px;font-weight:700}
+.flash .meaning{color:var(--mute);margin-bottom:14px}
+.flash input{width:220px;font-size:18px;text-align:center}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter input{width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Dutch Perfectum</h1>
+<p class="sub">Voltooid tegenwoordige tijd: <span class="nl">ik heb gewerkt, ik ben gegaan</span>. Lesson, irregular verb list, and four practice drills.</p>
+
+<nav id="nav">
+  <button data-s="lesson" class="on">1 · Lesson</button>
+  <button data-s="irreg">2 · Irregular verbs</button>
+  <button data-s="p1">Drill A · Regular</button>
+  <button data-s="p2">Drill B · hebben/zijn</button>
+  <button data-s="p3">Drill C · Irregular cards</button>
+  <button data-s="p4">Drill D · Sentences</button>
+  <button data-s="gloss">📖 Glossary</button>
+</nav>
+
+<!-- LESSON -->
+<section id="lesson" class="on">
+<div class="card">
+<h2>1. The formula</h2>
+<div class="formula">subject + <b>hebben / zijn</b> (conjugated, position 2) + … + <b>voltooid deelwoord</b> (at the end)</div>
+<p>Use it for completed actions, especially in speech. It's the default past tense in everyday Dutch (the <span class="nl">imperfectum</span>, <span class="nl">ik werkte</span>, is more for storytelling).</p>
+<table>
+<tr><th></th><th>hebben</th><th>zijn</th></tr>
+<tr><td>ik</td><td>heb</td><td>ben</td></tr>
+<tr><td>jij / u</td><td>hebt / heeft (u)</td><td>bent</td></tr>
+<tr><td>hij / zij / het</td><td>heeft</td><td>is</td></tr>
+<tr><td>wij / jullie / zij</td><td>hebben</td><td>zijn</td></tr>
+</table>
+<div class="tip">Inversion: <span class="nl">heb jij</span> → <span class="nl">heb je</span> (no -t), e.g. <span class="nl">Heb je gegeten?</span></div>
+</div>
+
+<div class="card">
+<h2>2. Regular verbs: ge- + stem + t/d</h2>
+<ol>
+<li>Find the stem: infinitive minus <b>-en</b>, then fix spelling (<span class="nl">maken → maak</span>, <span class="nl">zetten → zet</span>, <span class="nl">reizen → reis</span>, <span class="nl">leven → leef</span>).</li>
+<li>Add <b>ge-</b> in front.</li>
+<li>Add <b>-t</b> or <b>-d</b>: look at the last letter of the stem <i>before</i> any v→f / z→s change. If it's in <span class="kof">'t KoFSCHiP</span> (t, k, f, s, ch, p) → <b>-t</b>. Otherwise → <b>-d</b>.</li>
+<li>Stem already ends in t or d? Add nothing extra.</li>
+</ol>
+<table>
+<tr><th>Infinitive</th><th>Stem</th><th>Participle</th><th>Why</th></tr>
+<tr><td>werken</td><td>werk</td><td><b>gewerkt</b></td><td>k → -t</td></tr>
+<tr><td>fietsen</td><td>fiets</td><td><b>gefietst</b></td><td>s → -t</td></tr>
+<tr><td>wonen</td><td>woon</td><td><b>gewoond</b></td><td>n → -d</td></tr>
+<tr><td>leren</td><td>leer</td><td><b>geleerd</b></td><td>r → -d</td></tr>
+<tr><td>reizen</td><td>reis</td><td><b>gereisd</b></td><td>original z → -d</td></tr>
+<tr><td>leven</td><td>leef</td><td><b>geleefd</b></td><td>original v → -d</td></tr>
+<tr><td>wachten</td><td>wacht</td><td><b>gewacht</b></td><td>ends in t: nothing added</td></tr>
+<tr><td>antwoorden</td><td>antwoord</td><td><b>geantwoord</b></td><td>ends in d: nothing added</td></tr>
+</table>
+<h3>No ge- with unstressed prefixes</h3>
+<p><b>be-, ge-, her-, ver-, ont-, er-</b> → no extra ge-: <span class="nl">betalen → betaald, vertellen → verteld, herhalen → herhaald, ontmoeten → ontmoet, gebeuren → gebeurd</span>.</p>
+<h3>Separable verbs: ge- goes in the middle</h3>
+<p><span class="nl">opbellen → op<b>ge</b>beld, meenemen → mee<b>ge</b>nomen, afmaken → af<b>ge</b>maakt, opstaan → op<b>ge</b>staan</span></p>
+</div>
+
+<div class="card">
+<h2>3. hebben or zijn?</h2>
+<p>Most verbs take <b>hebben</b>. Use <b>zijn</b> for:</p>
+<div class="grid2">
+<div><h3>Change of place (with direction)</h3><span class="nl">gaan, komen, vertrekken, vallen, verhuizen, aankomen</span></div>
+<div><h3>Change of state</h3><span class="nl">worden, beginnen, sterven, groeien, stijgen, gebeuren, trouwen, vergeten*</span></div>
+<div><h3>Plus these two</h3><span class="nl">zijn → ik ben geweest<br>blijven → ik ben gebleven</span></div>
+<div><h3>Motion verbs: it depends</h3><span class="nl">lopen, fietsen, zwemmen, rijden, vliegen</span>: <b>hebben</b> for the activity, <b>zijn</b> with a destination.</div>
+</div>
+<div class="tip"><span class="nl">Ik <b>heb</b> een uur gefietst.</span> (activity) vs. <span class="nl">Ik <b>ben</b> naar huis gefietst.</span> (to a destination)</div>
+<p style="font-size:14px;color:var(--mute)">* <span class="nl">Ik ben zijn naam vergeten</span> (slipped my mind) is standard; <span class="nl">ik heb … vergeten</span> appears for leaving something behind.</p>
+</div>
+
+<div class="card">
+<h2>4. Word order</h2>
+<table>
+<tr><th>Clause</th><th>Example</th></tr>
+<tr><td>Main</td><td class="nl">Ik <b>heb</b> gisteren een boek <b>gelezen</b>.</td></tr>
+<tr><td>Inversion</td><td class="nl">Gisteren <b>heb</b> ik een boek <b>gelezen</b>.</td></tr>
+<tr><td>Question</td><td class="nl"><b>Heb</b> je het boek <b>gelezen</b>?</td></tr>
+<tr><td>Subordinate</td><td class="nl">…omdat ik een boek <b>heb gelezen</b> / <b>gelezen heb</b>.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>5. Irregular verbs: the patterns</h2>
+<p>Strong verbs end in <b>-en</b> and usually change vowel. Learn them in groups:</p>
+<table>
+<tr><th>Vowel change</th><th>Examples</th></tr>
+<tr><td>ij → ee</td><td class="nl">schrijven → geschreven, blijven → gebleven, kijken → gekeken, rijden → gereden, krijgen → gekregen</td></tr>
+<tr><td>ie / ui → oo</td><td class="nl">kiezen → gekozen, vliegen → gevlogen, sluiten → gesloten, schieten → geschoten, verliezen → verloren</td></tr>
+<tr><td>i → o</td><td class="nl">drinken → gedronken, zingen → gezongen, vinden → gevonden, beginnen → begonnen</td></tr>
+<tr><td>e → o</td><td class="nl">helpen → geholpen, sterven → gestorven, zwemmen → gezwommen, nemen → genomen, spreken → gesproken</td></tr>
+<tr><td>vowel unchanged</td><td class="nl">lezen → gelezen, geven → gegeven, slapen → geslapen, lopen → gelopen, vallen → gevallen, komen → gekomen</td></tr>
+<tr><td>-cht (mixed)</td><td class="nl">kopen → gekocht, zoeken → gezocht, denken → gedacht, brengen → gebracht</td></tr>
+<tr><td>truly irregular</td><td class="nl">zijn → geweest, hebben → gehad, doen → gedaan, gaan → gegaan, staan → gestaan, zien → gezien, eten → gegeten</td></tr>
+</table>
+<p style="margin-top:12px">Full searchable list in tab <b>2 · Irregular verbs</b>.</p>
+</div>
+</section>
+
+<!-- IRREGULAR LIST -->
+<section id="irreg">
+<div class="card">
+<h2>Irregular verb list</h2>
+<p class="sub" style="margin-bottom:10px"><span class="pill z">zijn</span> = takes zijn · <span class="pill">h/z</span> = hebben for activity, zijn with destination</p>
+<div class="filter"><input type="text" id="search" placeholder="Search Dutch or English…"></div>
+<table id="irregTable"><thead><tr><th>Infinitive</th><th>English</th><th>Participle</th><th>Aux</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<!-- DRILL A -->
+<section id="p1">
+<div class="card">
+<h2>Drill A · Build the regular participle</h2>
+<p class="sub">Type the voltooid deelwoord. Watch for 't kofschip, prefixes and separable verbs.</p>
+<div id="p1q"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="p1check">Check all</button><button class="btn sec" id="p1reset">Reset</button><span class="score" id="p1score"></span></div>
+</div>
+</section>
+
+<!-- DRILL B -->
+<section id="p2">
+<div class="card">
+<h2>Drill B · hebben or zijn?</h2>
+<p class="sub">Pick the auxiliary. The feedback shows the conjugated form.</p>
+<div id="p2q"></div>
+<div class="row" style="margin-top:12px"><button class="btn sec" id="p2reset">Reset</button><span class="score" id="p2score"></span></div>
+</div>
+</section>
+
+<!-- DRILL C -->
+<section id="p3">
+<div class="card flash">
+<h2>Drill C · Irregular flashcards</h2>
+<p class="sub">Type the participle and press Enter. Missed verbs come back later.</p>
+<div class="inf" id="fcInf"></div>
+<div class="meaning" id="fcMean"></div>
+<div class="row" style="justify-content:center"><input type="text" id="fcIn" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="fcGo">Check</button></div>
+<div class="fb" id="fcFb" style="margin-top:10px"></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" id="fcSkip">Show answer</button><span class="score" id="fcScore"></span></div>
+</div>
+</section>
+
+<!-- DRILL D -->
+<section id="p4">
+<div class="card">
+<h2>Drill D · Complete the sentence</h2>
+<p class="sub">Fill in the conjugated auxiliary and the participle of the verb in brackets.</p>
+<div id="p4q"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="p4check">Check all</button><button class="btn sec" id="p4reset">Reset</button><span class="score" id="p4score"></span></div>
+</div>
+</section>
+<!-- GLOSSARY -->
+<section id="gloss">
+<div class="card">
+<h2>Glossary</h2>
+<p class="sub" style="margin-bottom:10px">Every word used in the lesson and drills. Search in Dutch or English, or filter by type.</p>
+<div class="filter"><input type="text" id="gSearch" placeholder="Search…"></div>
+<div class="filter" id="gCats"></div>
+<table id="gTable"><thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+</div>
+
+<script>
+const IRR=[
+["zijn","to be","geweest","z"],["hebben","to have","gehad","h"],["gaan","to go","gegaan","z"],["komen","to come","gekomen","z"],
+["doen","to do","gedaan","h"],["staan","to stand","gestaan","h"],["zien","to see","gezien","h"],["eten","to eat","gegeten","h"],
+["drinken","to drink","gedronken","h"],["lezen","to read","gelezen","h"],["schrijven","to write","geschreven","h"],["spreken","to speak","gesproken","h"],
+["nemen","to take","genomen","h"],["geven","to give","gegeven","h"],["krijgen","to get, receive","gekregen","h"],["kijken","to look, watch","gekeken","h"],
+["blijven","to stay","gebleven","z"],["worden","to become","geworden","z"],["beginnen","to begin","begonnen","z"],["sterven","to die","gestorven","z"],
+["vallen","to fall","gevallen","z"],["vertrekken","to leave, depart","vertrokken","z"],["lopen","to walk","gelopen","hz"],["rijden","to drive, ride","gereden","hz"],
+["zwemmen","to swim","gezwommen","hz"],["vliegen","to fly","gevlogen","hz"],["slapen","to sleep","geslapen","h"],["vinden","to find","gevonden","h"],
+["zingen","to sing","gezongen","h"],["helpen","to help","geholpen","h"],["kiezen","to choose","gekozen","h"],["verliezen","to lose","verloren","h"],
+["sluiten","to close","gesloten","h"],["begrijpen","to understand","begrepen","h"],["vergeten","to forget","vergeten","z"],["kopen","to buy","gekocht","h"],
+["zoeken","to search","gezocht","h"],["denken","to think","gedacht","h"],["brengen","to bring","gebracht","h"],["weten","to know","geweten","h"],
+["zitten","to sit","gezeten","h"],["liggen","to lie (down)","gelegen","h"],["houden","to hold; to love (van)","gehouden","h"],["roepen","to call","geroepen","h"],
+["laten","to let, leave","gelaten","h"],["vragen","to ask","gevraagd","h"],["zeggen","to say","gezegd","h"],["lachen","to laugh","gelachen","h"],
+["breken","to break","gebroken","h"],["trekken","to pull","getrokken","h"]
+];
+
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]$/,"");
+const auxLabel={h:'<span class="pill">hebben</span>',z:'<span class="pill z">zijn</span>',hz:'<span class="pill">h/z</span>'};
+
+// nav
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
+  window.scrollTo({top:0});
+  if(b.dataset.s==="p3")document.getElementById("fcIn").focus();
+});
+
+// irregular table
+function renderTable(f=""){
+  const t=norm(f);
+  document.querySelector("#irregTable tbody").innerHTML=[...IRR].sort((a,b)=>a[0].localeCompare(b[0]))
+   .filter(r=>!t||r[0].includes(t)||r[1].toLowerCase().includes(t)||r[2].includes(t))
+   .map(r=>`<tr><td class="nl">${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${auxLabel[r[3]]}</td></tr>`).join("");
+}
+renderTable();document.getElementById("search").oninput=e=>renderTable(e.target.value);
+
+// Drill A
+const A=[["werken","gewerkt","werk → k is in 't kofschip → -t"],["wonen","gewoond","woon → n → -d"],["maken","gemaakt","maak → k → -t"],
+["leren","geleerd","leer → r → -d"],["fietsen","gefietst","fiets → s → -t"],["reizen","gereisd","original z (not s) → -d"],
+["leven","geleefd","original v (not f) → -d"],["wachten","gewacht","stem ends in t → nothing added"],["antwoorden","geantwoord","stem ends in d → nothing added"],
+["zetten","gezet","stem zet ends in t"],["praten","gepraat","stem praat ends in t"],["betalen","betaald","be- prefix → no ge-"],
+["verhuizen","verhuisd","ver- prefix → no ge-; original z → -d"],["herhalen","herhaald","her- prefix → no ge-"],["ontmoeten","ontmoet","ont- prefix, stem ends in t"],
+["opbellen","opgebeld","separable: op + ge + beld"],["afmaken","afgemaakt","separable: af + ge + maakt"],["koken","gekookt","kook → k → -t"],
+["horen","gehoord","hoor → r → -d"],["dansen","gedanst","dans → s → -t"],["studeren","gestudeerd","studeer → r → -d"],["stoppen","gestopt","stop → p → -t"]];
+function buildA(){
+  document.getElementById("p1q").innerHTML=A.map((q,i)=>`<div class="q"><div class="row"><span style="min-width:110px" class="nl"><b>${q[0]}</b></span><input type="text" id="a${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="fb" id="afb${i}"></div></div>`).join("");
+  A.forEach((q,i)=>document.getElementById("a"+i).addEventListener("keydown",e=>{if(e.key==="Enter")checkA(i)}));
+  document.getElementById("p1score").textContent="";
+}
+function checkA(i){const q=A[i],el=document.getElementById("a"+i),fb=document.getElementById("afb"+i);
+  if(!el.value.trim()){el.className="";fb.textContent="";return null}
+  const ok=norm(el.value)===q[1];el.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
+  fb.textContent=(ok?"✓ ":"✗ "+q[1]+" · ")+q[2];return ok}
+document.getElementById("p1check").onclick=()=>{let c=0,n=0;A.forEach((_,i)=>{const r=checkA(i);if(r!==null){n++;if(r)c++}});document.getElementById("p1score").textContent=`${c} / ${A.length} correct`+(n<A.length?` (${A.length-n} blank)`:"")};
+document.getElementById("p1reset").onclick=buildA;buildA();
+
+// Drill B
+const B=[["Ik ___ naar huis gelopen.","z","ben","destination (naar huis) → zijn"],["Ik ___ twee uur gelopen.","h","heb","activity, no destination → hebben"],
+["Het concert ___ om acht uur begonnen.","z","is","beginnen → zijn"],["Hij ___ van de trap gevallen.","z","is","vallen → zijn"],
+["Ik ___ mijn huiswerk gemaakt.","h","heb","most verbs → hebben"],["Jullie ___ te laat gekomen.","z","zijn","komen → zijn"],
+["Ze ___ heel goed gezwommen.","h","heeft","activity → hebben"],["Ze ___ naar de overkant gezwommen.","z","is","destination → zijn"],
+["Ik ___ arts geworden.","z","ben","worden → zijn"],["We ___ in Spanje geweest.","z","zijn","zijn → zijn"],
+["Hij ___ griep gehad.","h","heeft","hebben → hebben"],["De prijzen ___ gestegen.","z","zijn","change of state → zijn"],
+["Ik ___ hem gisteren ontmoet.","h","heb","ontmoeten → hebben"],["Wat ___ er gebeurd?","z","is","gebeuren → zijn"],
+["Wij ___ thuis gebleven.","z","zijn","blijven → zijn"],["Jij ___ veel gelachen.","h","hebt","lachen → hebben"],
+["Ze ___ vorig jaar getrouwd.","z","zijn","trouwen → zijn"],["Ik ___ de hele nacht geslapen.","h","heb","slapen → hebben"]];
+let bScore=0,bDone=0;
+function buildB(){bScore=0;bDone=0;
+  document.getElementById("p2q").innerHTML=B.map((q,i)=>`<div class="q"><div class="nl">${q[0]}</div><div class="choice row" style="margin-top:6px"><button data-i="${i}" data-v="h">hebben</button><button data-i="${i}" data-v="z">zijn</button></div><div class="fb" id="bfb${i}"></div></div>`).join("");
+  document.querySelectorAll("#p2q .choice button").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,q=B[i],wrap=b.parentElement;if(wrap.dataset.done)return;wrap.dataset.done=1;bDone++;
+    const ok=b.dataset.v===q[1];if(ok)bScore++;b.classList.add(ok?"ok":"bad");
+    if(!ok)wrap.querySelector(`[data-v="${q[1]}"]`).classList.add("ok");
+    const fb=document.getElementById("bfb"+i);fb.className="fb "+(ok?"ok":"bad");
+    fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0].replace("___","<b>"+q[2]+"</b>")}</span> · ${q[3]}`;
+    document.getElementById("p2score").textContent=`${bScore} / ${bDone} correct`+(bDone===B.length?" · done!":"");
+  });
+  document.getElementById("p2score").textContent="";
+}
+document.getElementById("p2reset").onclick=buildB;buildB();
+
+// Drill C flashcards
+let deck=[],cur=null,fcRight=0,fcTotal=0,answered=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function nextCard(){if(!deck.length)deck=shuffle([...IRR]);cur=deck.shift();answered=false;
+  document.getElementById("fcInf").textContent=cur[0];document.getElementById("fcMean").textContent=cur[1];
+  const inp=document.getElementById("fcIn");inp.value="";inp.className="";document.getElementById("fcFb").innerHTML="";
+  document.getElementById("fcGo").textContent="Check";}
+function auxFull(a){return a==="z"?"ik ben":a==="h"?"ik heb":"ik heb / ben"}
+function checkCard(reveal){
+  if(answered){nextCard();document.getElementById("fcIn").focus();return}
+  const inp=document.getElementById("fcIn"),fb=document.getElementById("fcFb");
+  if(!reveal&&!inp.value.trim())return;
+  const ok=!reveal&&norm(inp.value)===cur[2];fcTotal++;if(ok)fcRight++;else deck.splice(Math.min(3,deck.length),0,cur);
+  inp.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${auxFull(cur[3])} <b>${cur[2]}</b></span>`+(cur[3]==="hz"?" (zijn with a destination)":"");
+  answered=true;document.getElementById("fcGo").textContent="Next →";
+  document.getElementById("fcScore").textContent=`${fcRight} / ${fcTotal}`;
+}
+document.getElementById("fcIn").addEventListener("keydown",e=>{if(e.key==="Enter")checkCard(false)});
+document.getElementById("fcGo").onclick=()=>checkCard(false);document.getElementById("fcSkip").onclick=()=>checkCard(true);
+nextCard();
+
+// Drill D
+const D=[["Ik","gisteren pizza","eten","heb","gegeten"],["Wij","naar Utrecht","gaan","zijn","gegaan"],["Zij","de hele dag","werken","heeft","gewerkt"],
+["Hij","om acht uur","vertrekken","is","vertrokken"],["Jullie","een mooie film","zien","hebben","gezien"],["De baby","lang","slapen","heeft","geslapen"],
+["Mijn opa","vorig jaar","sterven","is","gestorven"],["We","samen koffie","drinken","hebben","gedronken"],["Het","koud","worden","is","geworden"],
+["Ik","mijn moeder","opbellen","heb","opgebeld"],["Ze","een nieuwe fiets","kopen","heeft","gekocht"],["Hij","de rekening","betalen","heeft","betaald"],
+["Wij","in 2020","verhuizen","zijn","verhuisd"],["Ik","het niet","begrijpen","heb","begrepen"],["Jij","naar Amsterdam","fietsen","bent","gefietst"],
+["Ze","een lange brief","schrijven","heeft","geschreven"],["Ik","een week ziek","zijn","ben","geweest"],["Hij","zijn sleutels","verliezen","heeft","verloren"],
+["Wij","dat boek al","lezen","hebben","gelezen"],["Jij","me goed","helpen","hebt","geholpen"]];
+function buildD(){
+  document.getElementById("p4q").innerHTML=D.map((q,i)=>`<div class="q"><div class="row nl">${q[0]} <input type="text" id="d${i}a" style="width:90px" autocomplete="off" autocapitalize="off" spellcheck="false"> ${q[1]} <input type="text" id="d${i}b" autocomplete="off" autocapitalize="off" spellcheck="false">. <span style="color:var(--mute)">(${q[2]})</span></div><div class="fb" id="dfb${i}"></div></div>`).join("");
+  document.getElementById("p4score").textContent="";
+}
+function checkD(i){const q=D[i],a=document.getElementById(`d${i}a`),b=document.getElementById(`d${i}b`),fb=document.getElementById("dfb"+i);
+  if(!a.value.trim()&&!b.value.trim()){fb.textContent="";a.className=b.className="";return null}
+  const oa=norm(a.value)===q[3],ob=norm(b.value)===q[4];a.className=oa?"ok":"bad";b.className=ob?"ok":"bad";
+  const ok=oa&&ob;fb.className="fb "+(ok?"ok":"bad");fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0]} <b>${q[3]}</b> ${q[1]} <b>${q[4]}</b>.</span>`;return ok}
+document.getElementById("p4check").onclick=()=>{let c=0;D.forEach((_,i)=>{if(checkD(i))c++});document.getElementById("p4score").textContent=`${c} / ${D.length} correct`};
+document.getElementById("p4reset").onclick=buildD;buildD();
+
+// Glossary
+const G=[
+["voltooid tegenwoordige tijd","present perfect tense (the perfectum)","grammar"],["voltooid deelwoord","past participle","grammar"],
+["hulpwerkwoord","auxiliary verb (hebben / zijn)","grammar"],["werkwoord","verb","grammar"],["infinitief","infinitive (e.g. werken)","grammar"],
+["stam","stem (e.g. werk)","grammar"],["regelmatig","regular","grammar"],["onregelmatig","irregular","grammar"],
+["scheidbaar werkwoord","separable verb (e.g. opbellen)","grammar"],["hoofdzin","main clause","grammar"],["bijzin","subordinate clause","grammar"],
+["imperfectum / onvoltooid verleden tijd","simple past (ik werkte)","grammar"],
+["werken","to work","verb (regular)"],["wonen","to live (reside)","verb (regular)"],["maken","to make, to do","verb (regular)"],
+["leren","to learn","verb (regular)"],["fietsen","to cycle","verb (regular)"],["reizen","to travel","verb (regular)"],
+["leven","to live (be alive)","verb (regular)"],["wachten","to wait","verb (regular)"],["antwoorden","to answer","verb (regular)"],
+["zetten","to put, to place","verb (regular)"],["praten","to talk","verb (regular)"],["betalen","to pay","verb (regular)"],
+["verhuizen","to move (house)","verb (regular)"],["herhalen","to repeat","verb (regular)"],["ontmoeten","to meet","verb (regular)"],
+["opbellen","to phone, to call up","verb (regular)"],["afmaken","to finish","verb (regular)"],["koken","to cook","verb (regular)"],
+["horen","to hear","verb (regular)"],["dansen","to dance","verb (regular)"],["studeren","to study","verb (regular)"],
+["stoppen","to stop","verb (regular)"],["vertellen","to tell","verb (regular)"],["gebeuren","to happen","verb (regular)"],
+["trouwen","to marry","verb (regular)"],["groeien","to grow","verb (regular)"],
+["meenemen","to take along","verb (irregular)"],["opstaan","to get up","verb (irregular)"],["aankomen","to arrive","verb (irregular)"],
+["stijgen","to rise","verb (irregular)"],
+["ik","I","pronoun"],["jij / je","you (informal)","pronoun"],["u","you (formal)","pronoun"],["hij","he","pronoun"],
+["zij / ze","she; they","pronoun"],["het","it","pronoun"],["wij / we","we","pronoun"],["jullie","you (plural)","pronoun"],
+["hem","him","pronoun"],["me","me","pronoun"],["mijn","my","pronoun"],["zijn (possessive)","his","pronoun"],
+["gisteren","yesterday","time"],["vorig jaar","last year","time"],["om acht uur","at eight o'clock","time"],["een uur / twee uur","an hour / two hours","time"],
+["de hele dag","the whole day","time"],["de hele nacht","the whole night","time"],["een week","a week","time"],["al","already","time"],
+["lang","long (time)","time"],["te laat","too late","time"],
+["het boek","the book","noun"],["het huis","the house","noun"],["het huiswerk","the homework","noun"],["het concert","the concert","noun"],
+["de trap","the stairs","noun"],["de overkant","the other side","noun"],["de arts","the doctor","noun"],["de griep","the flu","noun"],
+["de prijs / prijzen","the price / prices","noun"],["de film","the film","noun"],["de baby","the baby","noun"],["de opa","the grandpa","noun"],
+["de moeder","the mother","noun"],["de fiets","the bicycle","noun"],["de rekening","the bill","noun"],["de sleutel / sleutels","the key / keys","noun"],
+["de brief","the letter","noun"],["de koffie","the coffee","noun"],["de naam","the name","noun"],["Spanje","Spain","noun"],
+["naar","to, towards","other"],["naar huis","(to) home","other"],["thuis","at home","other"],["van","from, of","other"],
+["in","in","other"],["samen","together","other"],["veel","a lot, much","other"],["heel goed","very well","other"],["goed","good, well","other"],
+["mooi","beautiful, nice","other"],["nieuw","new","other"],["koud","cold","other"],["ziek","sick, ill","other"],["niet","not","other"],
+["wat","what","other"],["er","there (in 'Wat is er gebeurd?')","other"],["omdat","because","other"],["een","a, an","other"],["de / het","the","other"]
+];
+const known=new Set(G.map(g=>g[0]));
+IRR.forEach(r=>{if(!known.has(r[0]))G.push([r[0],r[1],"verb (irregular)"])});
+const cats=["all",...new Set(G.map(g=>g[2]))];let gCat="all";
+document.getElementById("gCats").innerHTML=cats.map(c=>`<button class="choice" data-c="${c}" style="font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">${c}</button>`).join("");
+function renderG(){const t=norm(document.getElementById("gSearch").value);
+  document.querySelectorAll("#gCats button").forEach(b=>{const on=b.dataset.c===gCat;b.style.background=on?"var(--acc)":"var(--card)";b.style.color=on?"#fff":"var(--ink)"});
+  document.querySelector("#gTable tbody").innerHTML=G.filter(g=>(gCat==="all"||g[2]===gCat)&&(!t||g[0].toLowerCase().includes(t)||g[1].toLowerCase().includes(t)))
+   .sort((a,b)=>a[0].replace(/^(de|het) /,"").localeCompare(b[0].replace(/^(de|het) /,"")))
+   .map(g=>`<tr><td class="nl"><b>${g[0]}</b></td><td>${g[1]}</td><td style="color:var(--mute);font-size:13px">${g[2]}</td></tr>`).join("");}
+document.querySelectorAll("#gCats button").forEach(b=>b.onclick=()=>{gCat=b.dataset.c;renderG()});
+document.getElementById("gSearch").oninput=renderG;renderG();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--mute:var(--vsoft);--line:var(--vline);--acc:var(--vacc);--acc2:var(--vfam);--ok:var(--vok);--okbg:var(--voks);--bad:var(--vbad);--badbg:var(--vbads)}
+.wrap>h1,.wrap>h1 *{color:#fff}
+.wrap>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
+.wrap>.sub,.wrap>.lede,.wrap>.eyebrow,.wrap>.sub *,.wrap>.lede *{color:var(--vhead)}
+.wrap>.lede a{color:#fff}
+nav#nav{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
+nav#nav button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
+nav#nav button:hover{background:rgba(255,255,255,.1)}
+nav#nav button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav#nav button.on,nav#nav button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.wrap>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.wrap>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
+@media(max-width:600px){
+nav#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav#nav button{padding:10px 12px;font-size:14px}
+.wrap>section{border-radius:0 0 16px 16px}
+}
+</style></body>
+</html>
