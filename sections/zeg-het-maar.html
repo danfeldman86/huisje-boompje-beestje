@@ -103,7 +103,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 
 <div class="wrap">
   <header>
-    <h1>Zeg het maar<span class="dot">.</span></h1>
+    <h1><span class="dt-o">Zeg het maar</span></h1>
     <p class="lede">Everyday Dutch for small talk, errands, and keeping a conversation going when you're lost.</p>
   </header>
 
@@ -641,7 +641,7 @@ function renderChat(fresh){
         if(!mistakes) firstTry++;
         box.remove();fb.remove();
         c.appendChild(meMsg(o[0]));
-        const ok=document.createElement('div');ok.className='feedback ok';ok.innerHTML=`Goed zo! <span>${esc(o[2])}</span>`;c.appendChild(ok);
+        const ok=document.createElement('div');ok.className='feedback ok';ok.innerHTML=`Well done! <span>${esc(o[2])}</span>`;c.appendChild(ok);
         step++;const rid=runId;
         setTimeout(()=>{if(rid!==runId)return;step<dlg.steps.length?renderChat(false):finish()},900);
       }else{
@@ -657,7 +657,7 @@ function finish(){
   const c=document.getElementById('chat');
   const best=Math.max(scores[dlg.id]??0,firstTry);scores[dlg.id]=best;store.set('scores',scores);
   const d=document.createElement('div');d.className='done';
-  d.innerHTML=`<h3>Klaar! ${firstTry} of ${dlg.steps.length} right first time.</h3><p class="en">Replay it and try reading their lines without the English.</p>`;
+  d.innerHTML=`<h3>Done! ${firstTry} of ${dlg.steps.length} right first time.</h3><p class="en">Replay it and try reading their lines without the English.</p>`;
   const acts=document.createElement('div');acts.className='actions';
   const again=document.createElement('button');again.className='btn';again.textContent='Play again';again.onclick=()=>startDialogue(dlg);
   const list=dlgList();const nxt=list[(list.indexOf(dlg)+1)%list.length];
@@ -674,6 +674,7 @@ safe(()=>{let h='';try{h=location.hash.slice(1)}catch(e){};setTab(TABS.includes(
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--surface:var(--vcard);--fg:var(--vink);--muted:var(--vsoft);--line:var(--vline);--ink:var(--vfam);--ink-soft:var(--vfams);--accent:var(--vacc);--accent-soft:var(--vaccs);--good:var(--vok);--good-soft:var(--voks);--bad:var(--vbad);--bad-soft:var(--vbads)}
 .wrap>header h1,.wrap>header h1 *{color:#fff}
+.wrap>header h1 .dt-o{color:var(--vacc)}
 .wrap>header h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
 .wrap>header .sub,.wrap>header .lede,.wrap>header .eyebrow,.wrap>header .sub *,.wrap>header .lede *{color:var(--vhead)}
 .wrap>header .lede a{color:#fff}

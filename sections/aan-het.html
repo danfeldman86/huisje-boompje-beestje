@@ -68,8 +68,8 @@ input[type=text]:focus{outline:none;border-color:var(--accent)}
 </head>
 <body>
 <div class="wrap">
-  <h1>zijn + aan het + infinitief</h1>
-  <p class="sub">The Dutch way to say you're <em>in the middle of</em> doing something.</p>
+  <h1><span class="dt-o">Zijn + aan het</span></h1>
+  <p class="sub">Zijn + aan het + infinitive: the Dutch way to say you're <em>in the middle of</em> doing something.</p>
   <div class="formula">
     <span class="chip c1">zijn (conjugated)</span><span class="plus">+</span>
     <span class="chip c2">aan het</span><span class="plus">+</span>
@@ -202,7 +202,7 @@ function header(id, i, n){
 }
 function finish(box, id, n, restart){
   const s = state[id].score;
-  const msg = s===n ? "Perfect! 🎉" : s>=n*0.7 ? "Goed gedaan!" : "Keep practising, je kunt het!";
+  const msg = s===n ? "Perfect! 🎉" : s>=n*0.7 ? "Well done!" : "Keep practising, you can do it!";
   box.innerHTML = `<div class="done"><div class="big">${s} / ${n}</div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" onclick="${restart}()">Try again</button></div></div>`;
 }
 function feedback(ok, right, why){
@@ -317,6 +317,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t)
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--muted:var(--vsoft);--line:var(--vline);--accent:var(--vacc);--accent-soft:var(--vaccs);--ok:var(--vok);--ok-soft:var(--voks);--bad:var(--vbad);--bad-soft:var(--vbads);--blue:var(--vfam);--blue-soft:var(--vfams)}
 .wrap>h1,.wrap>h1 *{color:#fff}
+.wrap>h1 .dt-o{color:var(--vacc)}
 .wrap>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
 .wrap>.sub,.wrap>.lede,.wrap>.eyebrow,.wrap>.sub *,.wrap>.lede *{color:var(--vhead)}
 .wrap>.lede a{color:#fff}

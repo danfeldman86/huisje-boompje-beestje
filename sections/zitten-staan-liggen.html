@@ -78,12 +78,12 @@
 </head>
 <body>
 <main>
-  <h1>Zitten, staan, liggen</h1>
+  <h1><span class="dt-o">Zitten, staan, liggen</span></h1>
   <p class="sub">Dutch uses these three verbs where English just says “is”. Learn the rules, then practise.</p>
 
   <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="leer">1 · Leren</button>
-    <button role="tab" aria-selected="false" data-tab="oefen">2 · Oefenen</button>
+    <button role="tab" aria-selected="true" data-tab="leer">1 · Learn</button>
+    <button role="tab" aria-selected="false" data-tab="oefen">2 · Practise</button>
   </div>
 
   <!-- ============ LEARN ============ -->
@@ -157,7 +157,7 @@
         <tr><td><b>lopen</b></td><td>loop</td><td>loopt</td><td>lopen</td><td>liep · liepen</td><td>heeft/is gelopen</td></tr>
       </tbody>
     </table>
-    <div class="actions"><button class="btn" data-go="oefen">Start oefenen →</button></div>
+    <div class="actions"><button class="btn" data-go="oefen">Start practising →</button></div>
   </section>
 
   <!-- ============ PRACTICE ============ -->
@@ -165,12 +165,12 @@
     <div id="setup">
       <p><b>Choose a level, then pick the right form for each sentence.</b></p>
       <div class="opts" id="levels">
-        <label><input type="radio" name="lvl" value="1" checked>Basis</label>
-        <label><input type="radio" name="lvl" value="2">Gevorderd</label>
-        <label><input type="radio" name="lvl" value="3">Bezig zijn (+ te, met lopen)</label>
-        <label><input type="radio" name="lvl" value="all">Alles door elkaar</label>
+        <label><input type="radio" name="lvl" value="1" checked>Basic</label>
+        <label><input type="radio" name="lvl" value="2">Advanced</label>
+        <label><input type="radio" name="lvl" value="3">Busy doing (+ te, with lopen)</label>
+        <label><input type="radio" name="lvl" value="all">Everything mixed</label>
       </div>
-      <button class="btn" id="startBtn">Start ronde (10 zinnen)</button>
+      <button class="btn" id="startBtn">Start round (10 sentences)</button>
     </div>
 
     <div id="quiz" hidden>
@@ -179,7 +179,7 @@
       <div class="q" id="sentence"></div>
       <div class="choices" id="choices"></div>
       <div class="fb" id="fb"></div>
-      <div class="actions"><button class="btn" id="nextBtn" hidden>Volgende →</button></div>
+      <div class="actions"><button class="btn" id="nextBtn" hidden>Next →</button></div>
       <p class="kbd">Tip: use the number keys to answer and Enter for the next sentence.</p>
     </div>
 
@@ -190,7 +190,7 @@
       </div>
       <div id="reviewWrap"></div>
       <div class="actions" style="justify-content:center">
-        <button class="btn" id="againBtn">Nieuwe ronde</button>
+        <button class="btn" id="againBtn">New round</button>
         <button class="btn ghost" data-go="leer">Terug naar de regels</button>
       </div>
     </div>
@@ -282,7 +282,7 @@ function render(){
   answered=false;
   const q=round[i];
   $('count').textContent=`Zin ${i+1} van ${round.length}`;
-  $('score').textContent=`Goed: ${score}`;
+  $('score').textContent=`Correct: ${score}`;
   $('prog').style.width=(i/round.length*100)+'%';
   $('sentence').innerHTML=q.s.replace('___','<span class="blank" id="blank">…</span>');
   $('choices').innerHTML='';
@@ -304,10 +304,10 @@ function answer(v){
     else if(b.dataset.v===v) b.classList.add('bad');
   });
   const bl=$('blank'); bl.textContent=form; bl.className='blank '+(right?'ok':'bad');
-  $('fb').innerHTML=(right?'<b class="ok">Goed zo!</b> ':`<b class="bad">Niet helemaal.</b> It's <b>${form}</b> (${q.a}, ${PNAME[q.p]}). `)+q.w;
+  $('fb').innerHTML=(right?'<b class="ok">Well done!</b> ':`<b class="bad">Not quite.</b> It's <b>${form}</b> (${q.a}, ${PNAME[q.p]}). `)+q.w;
   $('fb').classList.add('show');
-  $('score').textContent=`Goed: ${score}`;
-  $('nextBtn').hidden=false; $('nextBtn').textContent = i===round.length-1 ? 'Bekijk resultaat →' : 'Volgende →';
+  $('score').textContent=`Correct: ${score}`;
+  $('nextBtn').hidden=false; $('nextBtn').textContent = i===round.length-1 ? 'See result →' : 'Next →';
   $('nextBtn').focus();
 }
 function next(){
@@ -317,7 +317,7 @@ function next(){
 function finish(){
   $('quiz').hidden=true; $('done').hidden=false;
   $('final').textContent=`${score} / ${round.length}`;
-  $('verdict').textContent = score===round.length ? 'Perfect! Uitstekend gedaan.' : score>=8 ? 'Heel goed! Nog een paar puntjes.' : score>=5 ? 'Goed bezig. Kijk de fouten nog eens na.' : 'Blijf oefenen — lees de regels nog eens door.';
+  $('verdict').textContent = score===round.length ? 'Perfect! Excellent work.' : score>=8 ? 'Very good! Just a few slips.' : score>=5 ? 'Good going. Have another look at your mistakes.' : 'Keep practising, and read the rules once more.';
   $('reviewWrap').innerHTML = misses.length ? '<h2>Om te onthouden</h2><ul class="review">'+misses.map(q=>`<li>${q.s.replace('___','<b>'+F[q.a][q.p]+'</b>')}<br><span style="color:var(--muted)">${q.w}</span></li>`).join('')+'</ul>' : '';
 }
 $('startBtn').onclick=start;
@@ -332,6 +332,7 @@ document.addEventListener('keydown',e=>{
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--muted:var(--vsoft);--line:var(--vline);--zit:var(--vacc);--zit-bg:var(--vaccs);--staan:var(--vfam);--staan-bg:var(--vfams);--ok:var(--vok);--bad:var(--vbad);--lig:light-dark(#047857,#34d399);--lig-bg:light-dark(#e7f7ef,#15302a);--hang:light-dark(#7c3aed,#c4a5ff);--hang-bg:light-dark(#f3edff,#2a2140);--loop:light-dark(#a16207,#facc15);--loop-bg:light-dark(#fdf6e3,#332b12)}
 main>h1,main>h1 *{color:#fff}
+main>h1 .dt-o{color:var(--vacc)}
 main>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
 main>.sub,main>.lede,main>.eyebrow,main>.sub *,main>.lede *{color:var(--vhead)}
 main>.lede a{color:#fff}

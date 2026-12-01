@@ -5,30 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Huisje, Boompje, Beestje</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* VOICE: calm study companion, a binder for one learner
-   IDEA: a tabbed lesson binder; each tab opens one lesson whole
+   IDEA: a lesson binder with collapsible chapters; each lesson opens whole
    PICTURE: the open lesson itself fills the page
    COLOUR and TYPE: white / deep ink, Dutch orange accent; Literata titles, Figtree UI
-   LAYOUT: sidebar of tabs left, lesson right; on phones a scrolling tab strip on top */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--side:light-dark(#f4f5f7,#181c20);--ink:light-dark(#15181c,#eceff2);--mute:light-dark(#5d6670,#9aa4ae);--line:light-dark(#e1e4e8,#2a3036);--acc:#e8590c;--accs:light-dark(#fff1e8,#3a2416)}
+   LAYOUT: sidebar of chapters left, lesson right; on phones a menu button opens the same chapters */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--side:light-dark(#f4f5f7,#181c20);--ink:light-dark(#15181c,#eceff2);--mute:light-dark(#5d6670,#9aa4ae);--line:light-dark(#e1e4e8,#2a3036);--hov:light-dark(#eaecef,#20252a);--acc:#e8590c;--accs:light-dark(#fff1e8,#3a2416)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:260px minmax(0,1fr);overflow:hidden}
-aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow-y:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden}
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow-y:auto;position:relative;z-index:10}
 .brand{padding:22px 20px 14px;display:flex;gap:12px;align-items:flex-start}.brand .flag{margin-top:3px}
 .flag{width:30px;height:22px;border-radius:4px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 1fr;flex:none;box-shadow:0 0 0 1px var(--line)}
 .flag i:nth-child(1){background:#ae1c28}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#21468b}
 .brand h1{font:700 22px/1.1 Literata,Georgia,serif;margin:0}
 .brand small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.menu{display:none}
 nav{padding:4px 10px 20px}
-nav h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 10px 6px}
-nav a{display:block;padding:9px 12px;border-radius:10px;color:inherit;text-decoration:none;min-height:44px;border:1px solid transparent}
+.grp{border-top:1px solid var(--line);padding:4px 0}
+.grp:first-child{border-top:0}
+.gh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;font:800 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink)}
+.gh:hover{background:var(--hov)}
+.gh:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.gh .n{margin-left:auto;font-size:12px;font-weight:700;color:var(--mute);background:var(--hov);border-radius:999px;padding:2px 8px}
+.gh svg{flex:none;width:16px;height:16px;transition:transform .15s}
+.gh[aria-expanded=false] svg{transform:rotate(-90deg)}
+.gl{padding:2px 0 6px}
+.gl[hidden]{display:none}
+nav a{display:block;padding:9px 12px;margin-left:6px;border-radius:10px;color:inherit;text-decoration:none;min-height:44px;border:1px solid transparent}
 nav a b{display:block;font-weight:600;font-size:15px}
 nav a span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-nav a:hover{background:light-dark(#eaecef,#20252a)}
+nav a:hover{background:var(--hov)}
 nav a[aria-current=page]{background:var(--accs);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
 nav a[aria-current=page] b{color:var(--acc)}
 nav a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -36,12 +46,20 @@ nav a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 main{position:relative;height:100dvh}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){.gh svg{transition:none}}
 @media(max-width:760px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh}
  aside{height:auto;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
- .brand{padding:12px 16px 4px}.brand h1{font-size:19px}.brand small,.foot,nav h2{display:none}
- nav{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none}
- nav a{flex:none;padding:8px 12px;min-height:40px}nav a span{display:none}
+ .brand{padding:12px 16px 8px}.brand h1{font-size:19px}.brand small,.foot{display:none}
+ .menu{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 14px;min-height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+ .menu:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+ .menu .t{display:flex;flex-direction:column;line-height:1.2}
+ .menu .t small{font-size:12px;font-weight:700;color:var(--mute)}
+ .menu .t b{font-size:16px;color:var(--acc)}
+ .menu svg{margin-left:auto;width:18px;height:18px;transition:transform .15s}
+ .menu[aria-expanded=true] svg{transform:rotate(180deg)}
+ nav{position:absolute;left:8px;right:8px;top:100%;margin-top:-4px;max-height:min(70vh,560px);overflow-y:auto;background:var(--side);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:6px 8px 10px}
+ nav[hidden]{display:none}
  main{height:auto}
 }
 </style>
@@ -49,6 +67,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 <body>
 <aside>
  <div class="brand"><div class="flag" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>Huisje, Boompje, Beestje</h1><small>Een hulpmiddel voor inburgering</small></div></div>
+ <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="t"><small id="mgrp"></small><b id="mtitle">Lessen</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
  <nav id="nav" aria-label="Lessen"></nav>
  <div class="foot" id="count"></div>
 </aside>
@@ -58,8 +77,13 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 </main>
 <script>
 {
-const nav=document.getElementById('nav'),frame=document.getElementById('frame'),msg=document.getElementById('msg');
+const nav=document.getElementById('nav'),frame=document.getElementById('frame'),msg=document.getElementById('msg'),menu=document.getElementById('menu');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mq=matchMedia('(max-width:760px)');
+const KEY='hbb-closed';
+let closed=[];try{closed=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const saveClosed=()=>{try{localStorage.setItem(KEY,JSON.stringify(closed))}catch(e){}};
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 let list=[];
 function syncTheme(){
   try{const d=frame.contentDocument&&frame.contentDocument.documentElement;if(!d)return;
@@ -68,22 +92,42 @@ function syncTheme(){
 const themeObs=new MutationObserver(syncTheme);
 themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 frame.addEventListener('load',()=>{syncTheme();msg.hidden=true});
+function setGroup(btn,open){
+  btn.setAttribute('aria-expanded',open);
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=!open;
+}
+function setMenu(open){menu.setAttribute('aria-expanded',open);nav.hidden=mq.matches&&!open}
+function layout(){setMenu(false)}
+mq.addEventListener('change',layout);
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}});
+document.addEventListener('click',e=>{if(mq.matches&&!e.target.closest('aside'))setMenu(false)});
+addEventListener('blur',()=>{if(mq.matches)setMenu(false)});
+nav.addEventListener('click',e=>{
+  const g=e.target.closest('.gh');
+  if(g){const open=g.getAttribute('aria-expanded')!=='true';setGroup(g,open);
+    const name=g.dataset.g;closed=closed.filter(x=>x!==name);if(!open)closed.push(name);saveClosed();return}
+  if(e.target.closest('a')&&mq.matches)setMenu(false);
+});
 function show(){
   const id=location.hash.slice(1);
   const s=list.find(x=>x.id===id)||list[0];if(!s)return;
-  for(const a of nav.querySelectorAll('a')){const on=a.dataset.id===s.id;a.toggleAttribute('aria-current',on);if(on)a.setAttribute('aria-current','page');if(on&&innerWidth<=760)a.scrollIntoView({inline:'nearest',block:'nearest'})}
+  for(const a of nav.querySelectorAll('a')){const on=a.dataset.id===s.id;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  const gb=nav.querySelector('.gh[data-g="'+CSS.escape(s.group)+'"]');if(gb&&gb.getAttribute('aria-expanded')!=='true')setGroup(gb,true);
+  document.getElementById('mgrp').textContent=s.group;document.getElementById('mtitle').textContent=s.title;
   if(frame.dataset.src!==s.file){frame.dataset.src=s.file;msg.hidden=false;msg.textContent='Laden…';frame.src=s.file}
   document.title=s.title+' · Huisje, Boompje, Beestje';
 }
 fetch('sections.json').then(r=>r.json()).then(d=>{
-  list=d;let g='',h='';
-  for(const s of list){
-    if(s.group!==g){g=s.group;h+='<h2>'+esc(g)+'</h2>'}
-    h+='<a href="#'+esc(s.id)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><span>'+esc(s.sub||'')+'</span></a>';
-  }
-  nav.innerHTML=h;
+  list=d;const groups=[];
+  for(const s of list){let g=groups.find(x=>x.name===s.group);if(!g)groups.push(g={name:s.group,items:[]});g.items.push(s)}
+  nav.innerHTML=groups.map((g,i)=>{
+    const open=!closed.includes(g.name);
+    return '<div class="grp"><button class="gh" type="button" data-g="'+esc(g.name)+'" aria-expanded="'+open+'" aria-controls="gl'+i+'">'+chev+'<span>'+esc(g.name)+'</span><span class="n">'+g.items.length+'</span></button>'
+      +'<div class="gl" id="gl'+i+'"'+(open?'':' hidden')+'>'+g.items.map(s=>'<a href="#'+esc(s.id)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><span>'+esc(s.sub||'')+'</span></a>').join('')+'</div></div>';
+  }).join('');
   document.getElementById('count').textContent=list.length+' lessen';
-  show();
+  layout();show();
 }).catch(()=>{msg.textContent='De lijst met lessen kon niet worden geladen.'});
 addEventListener('hashchange',show);
 }

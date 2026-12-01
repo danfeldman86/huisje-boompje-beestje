@@ -94,9 +94,8 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--water);outline-off
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Inburgeringsexamen · niveau A2</span>
-    <h1>Vijf oefenmodules</h1>
-    <p class="lede">Eén module per examenonderdeel: Lezen, Luisteren, Schrijven, Spreken en Kennis van de Nederlandse Maatschappij (KNM). De opdrachten zijn zelf gemaakt in de stijl van het examen. Het zijn geen officiële examenvragen. Oefen ook met de officiële oefenexamens op <a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener">inburgeren.nl</a>.</p>
+    <h1><span class="dt-o">Inburgering A2</span></h1>
+    <p class="lede">Five practice modules modelled on the A2 civic integration exam: Reading, Listening, Writing, Speaking and Knowledge of Dutch Society (KNM). The tasks are written in the style of the exam; they are not official exam questions. The questions stay in Dutch, as in the real exam. Also practise with the official practice exams at <a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener">inburgeren.nl</a>.</p>
   </header>
   <div class="layout">
     <nav id="nav" aria-label="Modules"></nav>
@@ -106,75 +105,75 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--water);outline-off
 
 <script>
 const MODULES = [
-{ id:"lezen", name:"Lezen", sub:"Korte teksten uit het dagelijks leven", type:"mc",
-  intro:"Lees de tekst. Kies daarna het goede antwoord.",
-  tip:"<strong>Tip:</strong> lees eerst de vraag, en zoek dan het antwoord in de tekst. U hoeft niet elk woord te begrijpen.",
+{ id:"lezen", name:"Lezen", sub:"Reading: short everyday texts", type:"mc",
+  intro:"Read the text, then choose the right answer.",
+  tip:"<strong>Tip:</strong> read the question first, then look for the answer in the text. You don’t need to understand every word.",
   items:[
   { passage:{title:"Huisartsenpraktijk De Linde", text:"Vanaf 1 november zijn wij verhuisd. Ons nieuwe adres is Kerkstraat 14.\nHet telefoonnummer blijft hetzelfde: 020 555 1234.\n\nWilt u een afspraak maken? Bel dan tussen 8.00 en 10.00 uur.\nVoor een herhaalrecept kunt u ook onze website gebruiken.\n\nHeeft u 's avonds of in het weekend dringend een arts nodig? Bel dan de huisartsenpost: 020 555 9876."},
     q:"Wanneer kunt u bellen voor een afspraak?", opts:["'s Avonds na 18.00 uur","Tussen 8.00 en 10.00 uur","In het weekend"], a:1,
-    ex:"In de tekst staat: 'Bel dan tussen 8.00 en 10.00 uur.'" },
+    ex:"The text says: 'Bel dan tussen 8.00 en 10.00 uur.' (Call between 8.00 and 10.00.)" },
   { q:"Wat is er veranderd bij de huisartsenpraktijk?", opts:["Het telefoonnummer","Het adres","De naam van de huisarts"], a:1,
-    ex:"De praktijk is verhuisd naar de Kerkstraat. Het telefoonnummer blijft hetzelfde." },
+    ex:"The practice has moved to the Kerkstraat. The phone number stays the same." },
   { q:"Uw kind heeft op zaterdag hoge koorts. U wilt een arts spreken. Wat doet u?", opts:["U belt 020 555 1234.","U belt de huisartsenpost.","U vraagt een herhaalrecept via de website."], a:1,
-    ex:"In het weekend belt u bij spoed de huisartsenpost (020 555 9876)." },
+    ex:"At the weekend, for anything urgent you call the huisartsenpost (out-of-hours GP service, 020 555 9876)." },
   { passage:{title:"E-mail van school", text:"Beste ouders,\n\nOp vrijdag 15 maart gaat groep 5 naar de kinderboerderij. We vertrekken om 9.00 uur met de bus. Om 14.30 uur zijn we weer terug op school.\n\nWilt u uw kind een lunchpakket en iets te drinken meegeven? De reis is gratis.\n\nWilt u mee als begeleider? Stuur dan vóór 8 maart een e-mail naar juf Sanne.\n\nMet vriendelijke groet,\nJuf Sanne"},
     q:"Wat moet uw kind meenemen?", opts:["Geld voor de bus","Eten en drinken","Een fiets"], a:1,
-    ex:"'Wilt u uw kind een lunchpakket en iets te drinken meegeven?' De reis is gratis, dus geld is niet nodig." },
+    ex:"'Wilt u uw kind een lunchpakket en iets te drinken meegeven?' means: give your child a packed lunch and a drink. The trip is free, so no money is needed." },
   { q:"Hoe laat zijn de kinderen weer op school?", opts:["Om 9.00 uur","Om 14.30 uur","Om 15.00 uur"], a:1,
-    ex:"'Om 14.30 uur zijn we weer terug op school.'" },
+    ex:"'Om 14.30 uur zijn we weer terug op school.' (We are back at school at 14.30.)" },
   { q:"U wilt graag helpen bij het uitje. Wat moet u doen?", opts:["Vóór 8 maart een e-mail sturen naar juf Sanne","Op 15 maart om 9.00 uur bellen","Direct naar de kinderboerderij gaan"], a:0,
-    ex:"Begeleiders sturen vóór 8 maart een e-mail." },
+    ex:"Helpers (begeleiders) send an email before 8 March." },
   { passage:{title:"Vacature", text:"Gezocht: medewerker supermarkt (m/v)\n\nSupermarkt De Buurtwinkel zoekt een medewerker voor 20 uur per week. U werkt op zaterdag en op twee avonden door de week. U vult de vakken en u helpt klanten.\n\nErvaring is niet nodig. U spreekt een beetje Nederlands.\n\nInteresse? Kom langs met uw cv bij de informatiebalie, of stuur een e-mail."},
     q:"Hoeveel uur per week werkt de nieuwe medewerker?", opts:["12 uur","20 uur","40 uur"], a:1,
-    ex:"'Een medewerker voor 20 uur per week.'" },
+    ex:"'Een medewerker voor 20 uur per week.' (An employee for 20 hours a week.)" },
   { q:"Wat is waar?", opts:["U moet ervaring hebben.","U werkt ook op zaterdag.","U moet perfect Nederlands spreken."], a:1,
-    ex:"'U werkt op zaterdag en op twee avonden door de week.' Ervaring is niet nodig, en een beetje Nederlands is genoeg." }
+    ex:"'U werkt op zaterdag en op twee avonden door de week.' (You work Saturdays and two weekday evenings.) No experience is needed, and a little Dutch is enough." }
   ]},
-{ id:"luisteren", name:"Luisteren", sub:"Gesprekken en berichten", type:"mc",
-  intro:"Klik op ‘Afspelen’ en luister. Kies daarna het goede antwoord. U mag twee keer luisteren.",
-  tip:"<strong>Let op:</strong> de stem wordt door uw browser voorgelezen. Hoort u niets of klinkt het niet Nederlands? Gebruik dan ‘Tekst tonen’ en lees mee.",
+{ id:"luisteren", name:"Luisteren", sub:"Listening: conversations and messages", type:"mc",
+  intro:"Click ‘Play’ and listen, then choose the right answer. You may listen twice.",
+  tip:"<strong>Note:</strong> your browser reads the audio aloud. Hear nothing, or doesn’t it sound Dutch? Use ‘Show text’ and read along.",
   items:[
   { audio:"Goedemorgen, u spreekt met de tandartspraktijk. Uw afspraak van dinsdag om tien uur kan helaas niet doorgaan. De tandarts is ziek. Kunt u donderdag om half drie komen? Wilt u ons even terugbellen? Dank u wel.",
     q:"Wanneer is de nieuwe afspraak?", opts:["Dinsdag om 10.00 uur","Donderdag om 14.30 uur","Donderdag om 15.30 uur"], a:1,
-    ex:"‘Half drie’ betekent 14.30 uur. Let op: half drie is níet 15.30 uur." },
+    ex:"‘Half drie’ means 14.30 (half before three). Careful: half drie is not 15.30." },
   { audio:"Dames en heren, de trein naar Utrecht Centraal van twaalf uur vijftien vertrekt vandaag niet van spoor vijf, maar van spoor acht. Ik herhaal: de trein naar Utrecht vertrekt van spoor acht.",
     q:"Van welk spoor vertrekt de trein naar Utrecht?", opts:["Spoor 5","Spoor 8","Spoor 12"], a:1,
-    ex:"De trein vertrekt ‘niet van spoor vijf, maar van spoor acht’." },
+    ex:"The train leaves ‘niet van spoor vijf, maar van spoor acht’ (not from platform 5, but from platform 8)." },
   { audio:"Goedemiddag. Ik wil graag deze schoenen ruilen. Ze zijn te klein. ... Heeft u de bon nog? ... Ja, hier is de bon. ... Prima. Welke maat wilt u? ... Maat tweeënveertig, alstublieft.",
     q:"Waarom wil de klant de schoenen ruilen?", opts:["Ze zijn te groot.","Ze zijn te klein.","Ze zijn kapot."], a:1,
-    ex:"De klant zegt: ‘Ze zijn te klein.’" },
+    ex:"The customer says: ‘Ze zijn te klein.’ (They are too small.)" },
   { audio:"Hallo, ik ben Mark van nummer twaalf. Volgende week zaterdag geef ik een feestje voor mijn verjaardag. Het kan een beetje lawaai geven. Om twaalf uur is het afgelopen. U bent ook van harte welkom!",
     q:"Waarom komt de buurman langs?", opts:["Hij heeft een klacht over lawaai.","Hij vertelt over zijn feest en nodigt u uit.","Hij vraagt om hulp bij een verhuizing."], a:1,
-    ex:"Mark vertelt over zijn verjaardagsfeest en zegt: ‘U bent ook van harte welkom.’" },
+    ex:"Mark tells you about his birthday party and says: ‘U bent ook van harte welkom.’ (You are very welcome too.)" },
   { audio:"Hoi Amina, even iets over morgen. Je begint om zeven uur, niet om acht uur. We krijgen een grote levering. Je bent dan wel een uur eerder klaar, om drie uur.",
     q:"Hoe laat is Amina morgen klaar met werken?", opts:["Om 15.00 uur","Om 16.00 uur","Om 7.00 uur"], a:0,
-    ex:"‘Je bent dan wel een uur eerder klaar, om drie uur.’ Drie uur ’s middags is 15.00 uur." },
+    ex:"‘Je bent dan wel een uur eerder klaar, om drie uur.’ (You finish an hour earlier, at three.) Three in the afternoon is 15.00." },
   { audio:"En dan het weer voor morgen. Het wordt koud en nat. In de ochtend valt er veel regen. In de middag wordt het droog, maar er staat wel veel wind. De temperatuur is ongeveer acht graden.",
     q:"Hoe is het weer morgenmiddag?", opts:["Veel regen","Droog, maar veel wind","Zonnig en warm"], a:1,
-    ex:"‘In de middag wordt het droog, maar er staat wel veel wind.’" }
+    ex:"‘In de middag wordt het droog, maar er staat wel veel wind.’ (In the afternoon it gets dry, but very windy.)" }
   ]},
-{ id:"schrijven", name:"Schrijven", sub:"Formulier, berichtjes en e-mails", type:"write",
-  intro:"Maak de schrijfopdrachten. Gebruik korte, duidelijke zinnen. Kijk daarna naar de checklist en het voorbeeldantwoord.",
-  tip:"<strong>Tip:</strong> schrijf over álle punten uit de opdracht. Begin met een aanhef (Beste …) en eindig met een groet (Met vriendelijke groet, …).",
+{ id:"schrijven", name:"Schrijven", sub:"Writing: a form, messages and emails", type:"write",
+  intro:"Do the writing tasks in Dutch. Use short, clear sentences. Then go through the checklist and compare with the example answer.",
+  tip:"<strong>Tip:</strong> cover <em>every</em> point in the task. Start with a greeting (Beste …) and end with a sign-off (Met vriendelijke groet, …).",
   items:[
   { form:true, q:"U wilt lid worden van de bibliotheek. Vul het formulier in.",
     fields:["Voornaam","Achternaam","Straat en huisnummer","Postcode en woonplaats","Geboortedatum","Telefoonnummer"],
     longField:"Waarom wilt u lid worden? (1 of 2 zinnen)",
-    checks:["Ik heb alle vakjes ingevuld.","Mijn postcode heeft 4 cijfers en 2 letters (bijv. 1234 AB).","Mijn geboortedatum staat als dag-maand-jaar (bijv. 03-07-1990).","Bij ‘Waarom’ heb ik een hele zin geschreven."],
+    checks:["I filled in every box.","My postcode has 4 digits and 2 letters (e.g. 1234 AB).","My date of birth is written day-month-year (e.g. 03-07-1990).","For ‘Waarom’ I wrote a full sentence."],
     model:"Waarom wilt u lid worden?\nIk wil boeken lenen om Nederlands te oefenen. Ook wil ik met mijn kinderen naar de voorleesochtend." },
   { q:"U bent ziek en u kunt vandaag niet werken. Stuur een bericht aan uw leidinggevende, Ellen.\nSchrijf:\n• dat u ziek bent\n• wat u heeft\n• wanneer u denkt weer te komen",
-    min:30, checks:["Ik begin met een aanhef (Beste Ellen / Hoi Ellen).","Ik schrijf dat ik ziek ben.","Ik schrijf wat ik heb.","Ik schrijf wanneer ik weer kom.","Ik eindig met een groet en mijn naam."],
+    min:30, checks:["I start with a greeting (Beste Ellen / Hoi Ellen).","I say that I am ill.","I say what is wrong with me.","I say when I expect to be back.","I end with a sign-off and my name."],
     model:"Beste Ellen,\n\nIk ben vandaag ziek. Ik heb koorts en veel hoofdpijn. Ik ga vanmiddag naar de huisarts. Ik denk dat ik woensdag weer kan werken. Ik bel je morgen om je te vertellen hoe het gaat.\n\nGroeten,\nYusuf" },
   { q:"De kraan in uw keuken lekt. Schrijf een e-mail aan uw verhuurder, meneer De Boer.\nSchrijf:\n• wat het probleem is\n• sinds wanneer\n• dat iemand het moet maken\n• wanneer u thuis bent",
-    min:40, checks:["Ik begin met ‘Beste meneer De Boer’ of ‘Geachte heer De Boer’.","Ik leg uit wat het probleem is.","Ik schrijf sinds wanneer het probleem er is.","Ik vraag of iemand het kan komen maken.","Ik schrijf wanneer ik thuis ben.","Ik eindig met ‘Met vriendelijke groet’ en mijn naam en adres."],
+    min:40, checks:["I start with ‘Beste meneer De Boer’ or ‘Geachte heer De Boer’.","I explain what the problem is.","I say since when the problem has existed.","I ask whether someone can come and fix it.","I say when I am at home.","I end with ‘Met vriendelijke groet’ plus my name and address."],
     model:"Beste meneer De Boer,\n\nDe kraan in mijn keuken lekt. Er komt steeds water op de vloer. Het probleem is er sinds zaterdag.\n\nKunt u iemand sturen om de kraan te maken? Ik ben op maandag en dinsdag de hele dag thuis. Op andere dagen ben ik thuis na 17.00 uur.\n\nMet vriendelijke groet,\nMaria Santos\nLindelaan 8, 3511 AB Utrecht" },
   { q:"Uw buren hebben u geholpen met verhuizen. Schrijf een kaartje.\nSchrijf:\n• dat u ze bedankt\n• waarmee ze hebben geholpen\n• nodig ze uit voor koffie (dag en tijd)",
-    min:25, checks:["Ik bedank de buren.","Ik schrijf waarmee ze hebben geholpen.","Ik nodig ze uit en noem een dag en een tijd.","Ik eindig met een groet."],
+    min:25, checks:["I thank the neighbours.","I say what they helped with.","I invite them and give a day and a time.","I end with a sign-off."],
     model:"Beste Joke en Peter,\n\nHeel erg bedankt voor jullie hulp met de verhuizing! Jullie hebben de dozen en de kast naar boven gedragen. Dat was heel fijn.\n\nKomen jullie zondag om 15.00 uur koffie drinken? Ik maak een taart.\n\nHartelijke groet,\nAhmed" }
   ]},
-{ id:"spreken", name:"Spreken", sub:"Reageren in situaties", type:"speak",
-  intro:"Lees of luister naar de situatie. Geef hardop antwoord. U heeft 30 seconden. Kijk daarna naar het voorbeeldantwoord.",
-  tip:"<strong>Tip:</strong> antwoord in hele zinnen en geef een reden met ‘want’ of ‘omdat’. Zeg liever drie korte zinnen dan één lange.",
+{ id:"spreken", name:"Spreken", sub:"Speaking: responding to situations", type:"speak",
+  intro:"Read or listen to the situation and answer out loud in Dutch. You have 30 seconds. Then look at the example answer.",
+  tip:"<strong>Tip:</strong> answer in full sentences and give a reason with ‘want’ or ‘omdat’ (because). Three short sentences beat one long one.",
   items:[
   { q:"U bent bij de bakker. U wilt een brood kopen. Wat zegt u?",
     model:"Goedemorgen. Mag ik een volkoren brood van u? Gesneden, alstublieft. Hoeveel kost dat?" },
@@ -189,34 +188,34 @@ const MODULES = [
   { q:"Wat vindt u leuk aan wonen in Nederland? Waarom?",
     model:"Ik vind het fietsen in Nederland leuk, omdat het overal kan en het goedkoop is. Ik vind het ook fijn dat er veel parken zijn. Daar ga ik vaak wandelen." }
   ]},
-{ id:"knm", name:"KNM", sub:"Kennis van de Nederlandse Maatschappij", type:"mc",
-  intro:"Kies het goede antwoord over leven, werken en regels in Nederland.",
-  tip:"<strong>Thema’s:</strong> zorg, wonen, werk, onderwijs, geschiedenis, politiek, omgangsvormen en instanties.",
+{ id:"knm", name:"KNM", sub:"Knowledge of Dutch society", type:"mc",
+  intro:"Choose the right answer about living, working and the rules in the Netherlands.",
+  tip:"<strong>Topics:</strong> healthcare, housing, work, education, history, politics, social customs and public services.",
   items:[
   { q:"Er is een brand in uw straat. Welk nummer belt u?", opts:["112","0800 8844","0900 8844"], a:0,
-    ex:"112 is het alarmnummer voor politie, brandweer en ambulance bij spoed." },
+    ex:"112 is the emergency number for police, fire brigade and ambulance." },
   { q:"U bent ziek, maar het is geen spoed. Naar wie gaat u eerst?", opts:["Naar de huisarts","Naar het ziekenhuis","Naar de spoedeisende hulp"], a:0,
-    ex:"In Nederland gaat u eerst naar de huisarts. Die verwijst u zo nodig door naar het ziekenhuis." },
+    ex:"In the Netherlands you always go to your GP (huisarts) first. They refer you to the hospital if needed." },
   { q:"Vanaf welke leeftijd moet een kind naar school (leerplicht)?", opts:["Vanaf 4 jaar","Vanaf 5 jaar","Vanaf 6 jaar"], a:1,
-    ex:"Kinderen zijn leerplichtig vanaf 5 jaar. De meeste kinderen gaan al met 4 jaar naar de basisschool." },
+    ex:"School is compulsory from age 5. Most children already start primary school at 4." },
   { q:"U verhuist naar een andere gemeente. Wat moet u doen?", opts:["Niets, dat gaat automatisch","U meldt de verhuizing bij uw nieuwe gemeente","U meldt de verhuizing bij de politie"], a:1,
-    ex:"U geeft uw verhuizing door aan de nieuwe gemeente, uiterlijk binnen 5 dagen na de verhuizing." },
+    ex:"You register your move with your new municipality (gemeente), at the latest within 5 days of moving." },
   { q:"Wie moet een zorgverzekering (basisverzekering) hebben?", opts:["Alleen mensen met een baan","Iedereen die in Nederland woont of werkt","Alleen mensen ouder dan 65"], a:1,
-    ex:"De basisverzekering is verplicht voor iedereen die in Nederland woont of werkt. Kinderen tot 18 jaar zijn gratis meeverzekerd." },
+    ex:"Basic health insurance is compulsory for everyone who lives or works in the Netherlands. Children under 18 are covered for free." },
   { q:"Wat doen Nederlanders op 4 mei om 20.00 uur?", opts:["Ze vieren de verjaardag van de koning","Ze zijn twee minuten stil voor de oorlogsslachtoffers","Ze vieren het einde van de oorlog"], a:1,
-    ex:"Op 4 mei is de Dodenherdenking met twee minuten stilte. Op 5 mei is Bevrijdingsdag. Koningsdag is op 27 april." },
+    ex:"4 May is Remembrance Day (Dodenherdenking), with two minutes of silence. 5 May is Liberation Day. King’s Day is 27 April." },
   { q:"Waarvoor gebruikt u DigiD?", opts:["Om in te loggen bij de overheid, bijvoorbeeld de Belastingdienst","Om te betalen in de winkel","Als identiteitsbewijs op het vliegveld"], a:0,
-    ex:"Met DigiD logt u veilig in bij websites van de overheid en bijvoorbeeld uw zorgverzekeraar." },
+    ex:"DigiD lets you log in securely to government websites and, for example, your health insurer." },
   { q:"U verliest uw baan. Waar vraagt u een WW-uitkering aan?", opts:["Bij het UWV","Bij de huisarts","Bij uw verhuurder"], a:0,
-    ex:"Het UWV regelt de WW-uitkering. Voor een bijstandsuitkering gaat u naar de gemeente." },
+    ex:"The UWV handles unemployment benefit (WW). For social assistance (bijstand) you go to the municipality." },
   { q:"Hoeveel leden heeft de Tweede Kamer?", opts:["75","100","150"], a:2,
-    ex:"De Tweede Kamer heeft 150 leden. De Eerste Kamer heeft 75 leden." },
+    ex:"The Tweede Kamer (House of Representatives) has 150 members. The Eerste Kamer (Senate) has 75." },
   { q:"Artikel 1 van de Grondwet gaat over …", opts:["gelijke behandeling: discriminatie is verboden","het betalen van belasting","de koning"], a:0,
-    ex:"Artikel 1 zegt dat iedereen in gelijke gevallen gelijk behandeld wordt. Discriminatie is niet toegestaan." },
+    ex:"Article 1 says everyone is treated equally in equal circumstances. Discrimination is not allowed." },
   { q:"U heeft om 9.00 uur een afspraak bij de gemeente. U bent een kwartier te laat. Wat is in Nederland gebruikelijk?", opts:["Niets zeggen, dat is normaal","Bellen of een bericht sturen dat u later bent","Gewoon de volgende dag komen"], a:1,
-    ex:"In Nederland zijn mensen meestal op tijd. Bent u te laat? Laat het dan even weten." },
+    ex:"People in the Netherlands are usually on time. Running late? Let them know." },
   { q:"U heeft een laag inkomen en betaalt veel huur. Waar vraagt u huurtoeslag aan?", opts:["Bij uw verhuurder","Bij de Dienst Toeslagen","Bij de bank"], a:1,
-    ex:"Huurtoeslag vraagt u aan bij de Dienst Toeslagen (onderdeel van het ministerie van Financiën), met uw DigiD." }
+    ex:"You apply for rent benefit (huurtoeslag) at the Dienst Toeslagen (part of the Ministry of Finance), using your DigiD." }
   ]}
 ];
 
@@ -232,10 +231,10 @@ const nav=document.getElementById("nav"), main=document.getElementById("main");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function progress(m){
-  if(m.type==="mc"){const n=m.items.length;const c=store.checked[m.id];if(!c)return {label:`${n} vragen`,done:false};
+  if(m.type==="mc"){const n=m.items.length;const c=store.checked[m.id];if(!c)return {label:`${n} questions`,done:false};
     const s=m.items.filter((it,i)=>store.answers[m.id+"-"+i]===it.a).length;return {label:`${s}/${n}`,done:true}}
-  if(m.type==="write"){const n=m.items.filter((_,i)=>(store.texts[m.id+"-"+i]||"").trim().length>0).length;return {label:`${n}/${m.items.length} gemaakt`,done:n===m.items.length}}
-  const n=m.items.filter((_,i)=>store.texts["seen-"+m.id+"-"+i]).length;return {label:`${n}/${m.items.length} geoefend`,done:n===m.items.length};
+  if(m.type==="write"){const n=m.items.filter((_,i)=>(store.texts[m.id+"-"+i]||"").trim().length>0).length;return {label:`${n}/${m.items.length} done`,done:n===m.items.length}}
+  const n=m.items.filter((_,i)=>store.texts["seen-"+m.id+"-"+i]).length;return {label:`${n}/${m.items.length} practised`,done:n===m.items.length};
 }
 function renderNav(){
   nav.innerHTML=MODULES.map((m,i)=>{const p=progress(m);return `<button type="button" data-id="${m.id}" aria-current="${m.id===current}">
@@ -255,15 +254,15 @@ function stopSpeech(){try{synth&&synth.cancel()}catch(e){}}
 function render(){
   renderNav();
   const m=MODULES.find(x=>x.id===current);
-  let h=`<div class="mod-head"><span class="eyebrow">Module ${MODULES.indexOf(m)+1} van 5</span><h2>${m.name}</h2><p>${m.intro}</p></div><div class="tipbox">${m.tip}</div>`;
+  let h=`<div class="mod-head"><span class="eyebrow">Module ${MODULES.indexOf(m)+1} of 5</span><h2>${m.name}</h2><p>${m.intro}</p></div><div class="tipbox">${m.tip}</div>`;
   m.items.forEach((it,i)=>{h+=itemHTML(m,it,i)});
   if(m.type==="mc"){
     const checked=store.checked[m.id];
     const s=m.items.filter((it,i)=>store.answers[m.id+"-"+i]===it.a).length;
-    h+=`<div class="result"><div>${checked?`<div class="result-score">${s} van ${m.items.length} goed</div><div class="meta">${s/m.items.length>=0.7?"Goed gedaan! Dit niveau is voldoende.":"Lees de uitleg bij de foute antwoorden en probeer het opnieuw."}</div>`:`<div class="meta">Beantwoord alle vragen en klik op ‘Nakijken’.</div>`}</div>
-      <div class="row">${checked?`<button class="btn" id="reset">Opnieuw beginnen</button>`:`<button class="btn primary" id="check">Nakijken</button>`}</div></div>`;
+    h+=`<div class="result"><div>${checked?`<div class="result-score">${s} of ${m.items.length} correct</div><div class="meta">${s/m.items.length>=0.7?"Well done! That’s a passing level.":"Read the explanations for the wrong answers and try again."}</div>`:`<div class="meta">Answer all the questions and click ‘Check answers’.</div>`}</div>
+      <div class="row">${checked?`<button class="btn" id="reset">Start again</button>`:`<button class="btn primary" id="check">Check answers</button>`}</div></div>`;
   }
-  if(m.type==="speak") h+=`<p class="note">Neem uzelf op met de spraakrecorder van uw telefoon en luister terug. Let op uitspraak, hele zinnen en of u antwoord geeft op de vraag.</p>`;
+  if(m.type==="speak") h+=`<p class="note">Record yourself with your phone’s voice recorder and listen back. Pay attention to pronunciation, full sentences and whether you actually answer the question.</p>`;
   main.innerHTML=h;
   bind(m);
 }
@@ -272,14 +271,14 @@ function itemHTML(m,it,i){
   const key=m.id+"-"+i, n=i+1;
   let h=`<section class="item" aria-labelledby="q-${key}">`;
   if(it.passage) h+=`<div class="passage"><span class="passage-title">${esc(it.passage.title)}</span>${esc(it.passage.text)}</div>`;
-  if(it.audio) h+=`<div class="row"><button class="btn primary" data-play="${i}" data-rate="0.9">▶ Afspelen</button><button class="btn" data-play="${i}" data-rate="0.7">Langzamer</button><button class="btn" data-tr="${i}">Tekst tonen</button></div><div class="transcript passage" id="tr-${key}" hidden>${esc(it.audio.replace(/ \.\.\. /g,"\n"))}</div>`;
+  if(it.audio) h+=`<div class="row"><button class="btn primary" data-play="${i}" data-rate="0.9">▶ Play</button><button class="btn" data-play="${i}" data-rate="0.7">Slower</button><button class="btn" data-tr="${i}">Show text</button></div><div class="transcript passage" id="tr-${key}" hidden>${esc(it.audio.replace(/ \.\.\. /g,"\n"))}</div>`;
   h+=`<div class="item-top"><span class="num">${n}</span><p class="q" id="q-${key}" style="white-space:pre-line">${esc(it.q)}</p></div>`;
   if(m.type==="mc"){
     const checked=store.checked[m.id], chosen=store.answers[key];
     h+=`<div class="opts" role="radiogroup">`+it.opts.map((o,j)=>{
       let cls=""; if(checked){ if(j===it.a)cls="correct"; else if(j===chosen)cls="wrong"; }
       return `<label class="opt ${cls}"><input type="radio" id="${key}-${j}" name="${key}" value="${j}" ${chosen===j?"checked":""} ${checked?"disabled":""}><span>${String.fromCharCode(65+j)}. ${esc(o)}</span></label>`}).join("")+`</div>`;
-    if(checked) h+=`<div class="explain">${chosen===it.a?"Goed. ":"Het goede antwoord is "+String.fromCharCode(65+it.a)+". "}${esc(it.ex)}</div>`;
+    if(checked) h+=`<div class="explain">${chosen===it.a?"Correct. ":"The right answer is "+String.fromCharCode(65+it.a)+". "}${esc(it.ex)}</div>`;
   }
   if(m.type==="write"){
     if(it.form){
@@ -287,14 +286,14 @@ function itemHTML(m,it,i){
         `<label class="full">${esc(it.longField)}<input type="text" id="${key}-long" data-store="${key}" value="${esc(store.texts[key]||"")}"></label></div>`;
     } else {
       const t=store.texts[key]||"";
-      h+=`<textarea id="${key}-ta" data-store="${key}" data-min="${it.min}" placeholder="Schrijf hier uw tekst…">${esc(t)}</textarea><div class="meta" id="wc-${key}">${wc(t)} woorden · richtlijn: minimaal ${it.min}</div>`;
+      h+=`<textarea id="${key}-ta" data-store="${key}" data-min="${it.min}" placeholder="Write your text here (in Dutch)…">${esc(t)}</textarea><div class="meta" id="wc-${key}">${wc(t)} words · aim for at least ${it.min}</div>`;
     }
-    h+=`<div class="checklist"><span class="meta">Controleer uw tekst:</span>`+it.checks.map((c,j)=>`<label><input type="checkbox" id="${key}-c${j}" data-cb="${key}-c${j}" ${store.texts[key+"-c"+j]?"checked":""}><span>${esc(c)}</span></label>`).join("")+`</div>`;
-    h+=`<div class="row"><button class="btn" data-model="${key}">Voorbeeldantwoord tonen</button></div><div class="model" id="model-${key}" hidden><span class="model-label">Voorbeeldantwoord</span>${esc(it.model)}</div>`;
+    h+=`<div class="checklist"><span class="meta">Check your text:</span>`+it.checks.map((c,j)=>`<label><input type="checkbox" id="${key}-c${j}" data-cb="${key}-c${j}" ${store.texts[key+"-c"+j]?"checked":""}><span>${esc(c)}</span></label>`).join("")+`</div>`;
+    h+=`<div class="row"><button class="btn" data-model="${key}">Show example answer</button></div><div class="model" id="model-${key}" hidden><span class="model-label">Example answer</span>${esc(it.model)}</div>`;
   }
   if(m.type==="speak"){
-    h+=`<div class="row"><button class="btn" data-say="${i}">🔊 Vraag beluisteren</button><button class="btn primary" data-timer="${key}">Start 30 seconden</button><span class="timer" id="timer-${key}" aria-live="polite">0:30</span></div>
-      <div class="row"><button class="btn" data-model="${key}">Voorbeeldantwoord tonen</button></div><div class="model" id="model-${key}" hidden><span class="model-label">Voorbeeldantwoord</span>${esc(it.model)}</div>`;
+    h+=`<div class="row"><button class="btn" data-say="${i}">🔊 Listen to the question</button><button class="btn primary" data-timer="${key}">Start 30 seconds</button><span class="timer" id="timer-${key}" aria-live="polite">0:30</span></div>
+      <div class="row"><button class="btn" data-model="${key}">Show example answer</button></div><div class="model" id="model-${key}" hidden><span class="model-label">Example answer</span>${esc(it.model)}</div>`;
   }
   return h+`</section>`;
 }
@@ -304,19 +303,19 @@ let timers={};
 function bind(m){
   main.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{store.answers[r.name]=+r.value;save()});
   main.querySelectorAll("[data-store]").forEach(el=>el.oninput=()=>{store.texts[el.dataset.store]=el.value;save();
-    if(el.dataset.min){document.getElementById("wc-"+el.dataset.store).textContent=`${wc(el.value)} woorden · richtlijn: minimaal ${el.dataset.min}`}
+    if(el.dataset.min){document.getElementById("wc-"+el.dataset.store).textContent=`${wc(el.value)} words · aim for at least ${el.dataset.min}`}
     renderNav()});
   main.querySelectorAll("[data-cb]").forEach(el=>el.onchange=()=>{store.texts[el.dataset.cb]=el.checked;save()});
-  main.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>{const box=document.getElementById("model-"+b.dataset.model);box.hidden=!box.hidden;b.textContent=box.hidden?"Voorbeeldantwoord tonen":"Voorbeeldantwoord verbergen";
+  main.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>{const box=document.getElementById("model-"+b.dataset.model);box.hidden=!box.hidden;b.textContent=box.hidden?"Show example answer":"Hide example answer";
     if(m.type==="speak"){store.texts["seen-"+b.dataset.model]=true;save();renderNav()}});
   main.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const it=m.items[+b.dataset.play];if(!speak(it.audio,+b.dataset.rate)){const tr=document.getElementById("tr-"+m.id+"-"+b.dataset.play);tr.hidden=false}});
-  main.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const tr=document.getElementById("tr-"+m.id+"-"+b.dataset.tr);tr.hidden=!tr.hidden;b.textContent=tr.hidden?"Tekst tonen":"Tekst verbergen"});
+  main.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const tr=document.getElementById("tr-"+m.id+"-"+b.dataset.tr);tr.hidden=!tr.hidden;b.textContent=tr.hidden?"Show text":"Hide text"});
   main.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(m.items[+b.dataset.say].q,0.9));
   main.querySelectorAll("[data-timer]").forEach(b=>b.onclick=()=>{const k=b.dataset.timer, out=document.getElementById("timer-"+k);clearInterval(timers[k]);let s=30;out.textContent="0:30";
-    timers[k]=setInterval(()=>{s--;out.textContent="0:"+String(Math.max(s,0)).padStart(2,"0");if(s<=0){clearInterval(timers[k]);out.textContent="Tijd!"}},1000)});
+    timers[k]=setInterval(()=>{s--;out.textContent="0:"+String(Math.max(s,0)).padStart(2,"0");if(s<=0){clearInterval(timers[k]);out.textContent="Time!"}},1000)});
   const c=document.getElementById("check");
   if(c)c.onclick=()=>{const missing=m.items.filter((_,i)=>store.answers[m.id+"-"+i]===undefined).length;
-    if(missing&&!c.dataset.warned){c.dataset.warned="1";c.textContent=`Nog ${missing} open · toch nakijken`;return}
+    if(missing&&!c.dataset.warned){c.dataset.warned="1";c.textContent=`${missing} unanswered · check anyway`;return}
     store.checked[m.id]=true;save();render()};
   const r=document.getElementById("reset");
   if(r)r.onclick=()=>{m.items.forEach((_,i)=>delete store.answers[m.id+"-"+i]);delete store.checked[m.id];save();render();window.scrollTo({top:0})};
@@ -326,6 +325,7 @@ render();
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--surface:var(--vcard);--ink:var(--vink);--muted:var(--vsoft);--line:var(--vline);--accent:var(--vacc);--accent-ink:#1b1206;--water:var(--vfam);--water-soft:var(--vfams);--good:var(--vok);--good-soft:var(--voks);--bad:var(--vbad);--bad-soft:var(--vbads)}
 .wrap>header h1,.wrap>header h1 *{color:#fff}
+.wrap>header h1 .dt-o{color:var(--vacc)}
 .wrap>header h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
 .wrap>header .sub,.wrap>header .lede,.wrap>header .eyebrow,.wrap>header .sub *,.wrap>header .lede *{color:var(--vhead)}
 .wrap>header .lede a{color:#fff}
