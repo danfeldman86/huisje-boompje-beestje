@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De imperatief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>De imperatief</h1>
+  <p class="sub">The imperative: how to give instructions, make requests and read signs, as in <span class="nl">Kom binnen!</span>, <span class="nl">Neemt u plaats</span> and <span class="nl">Niet roken</span>. Lesson, practice drills and a verb list.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-more" aria-controls="more" aria-selected="false">2 · Polite, negative &amp; more</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">3 · Practise</button>
+  <button role="tab" id="t-list" aria-controls="list" aria-selected="false">4 · Verb list</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Just the stem, at the front</h2>
+      <p>To tell someone what to do, use the <b>stem</b> of the verb: the same form as after <span class="nl">ik</span>. Put it <b>first</b> in the sentence and leave out the subject.</p>
+      <p>The same form works for one person (<span class="nl">jij</span>) and for a group (<span class="nl">jullie</span>).</p>
+    </div>
+    <div>
+      <div class="split" aria-label="ik kom becomes Kom!"><span class="chip">ik kom</span><span class="op">→</span><span class="chip p">Kom!</span></div>
+      <ul class="ex">
+        <li><span class="nl"><span class="pt">Kom</span> binnen!</span><small>Come in!</small></li>
+        <li><span class="nl"><span class="pt">Wacht</span> even.</span><small>Wait a moment.</small></li>
+        <li><span class="nl"><span class="pt">Luister</span> goed, jongens.</span><small>Listen carefully, guys.</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Spelling: same as the ik-form</h3>
+      <p>Take the infinitive, drop <b>-en</b> and apply the usual ik-form spelling rules.</p>
+      <table>
+        <thead><tr><th>Rule</th><th>Infinitive</th><th>Imperative</th></tr></thead>
+        <tbody>
+          <tr><td>Just drop -en</td><td class="nl">werken</td><td class="nl">Werk!</td></tr>
+          <tr><td>Double consonant → one</td><td class="nl">zitten</td><td class="nl">Zit!</td></tr>
+          <tr><td>Long vowel → write it twice</td><td class="nl">lopen</td><td class="nl">Loop!</td></tr>
+          <tr><td>v → f</td><td class="nl">geven</td><td class="nl">Geef!</td></tr>
+          <tr><td>z → s</td><td class="nl">lezen</td><td class="nl">Lees!</td></tr>
+          <tr><td>Short verbs</td><td class="nl">gaan · doen</td><td class="nl">Ga! · Doe!</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Formal: stem + t + u</h3>
+      <p>To someone you call <span class="nl">u</span> (a customer, a doctor’s patient, an older stranger), add <b>-t</b> and <b>u</b>. You hear it in shops, offices and announcements.</p>
+      <ul class="ex">
+        <li><span class="nl"><span class="pt">Komt u</span> maar binnen.</span><small>Do come in.</small></li>
+        <li><span class="nl"><span class="pt">Neemt u</span> plaats.</span><small>Please take a seat.</small></li>
+        <li><span class="nl"><span class="pt">Wacht u</span> even?</span><small>Would you wait a moment? (stem already ends in t: no extra t)</small></li>
+      </ul>
+      <p class="muted" style="margin-top:10px">In everyday life many people just use the normal form with <span class="nl">alstublieft</span>: <span class="nl">Neem plaats, alstublieft.</span></p>
+    </div>
+    <div class="card">
+      <h3>Zijn is the only irregular one</h3>
+      <table>
+        <thead><tr><th>Verb</th><th>Informal</th><th>Formal</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">zijn</td><td><span class="nl">Wees</span> voorzichtig!</td><td><span class="nl">Weest u</span> welkom.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px"><span class="nl">Wees</span> is the one that catches everyone out: never <span class="nl">Ben voorzichtig</span>.</p>
+      <p class="muted" style="margin-top:10px"><b>Hebben</b> is regular: <span class="nl">ik heb → Heb geduld</span>. Only the formal form has two versions: <span class="nl">Hebt u</span> (the regular one) and <span class="nl">Heeft u</span> (also very common).</p>
+</div>
+  </div>
+  <div class="row"><button class="btn" data-go="more">Next: polite, negative &amp; more →</button></div>
+</section>
+
+<section class="panel" id="more" role="tabpanel" aria-labelledby="t-more" hidden>
+  <h2>Making it sound right</h2>
+  <p>A bare imperative can sound blunt. Dutch speakers soften it with small words, or switch to a question.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Soften with <i>even, maar, eens</i></h3><p><span class="nl">even</span> = just quickly, <span class="nl">maar</span> = go ahead, <span class="nl">eens</span> = (just) try. They go right after the verb or object.</p>
+      <ul class="ex"><li><span class="nl">Kijk <span class="pt">even</span> hier.</span><small>Just have a look here.</small></li><li><span class="nl">Kom <span class="pt">maar</span> binnen.</span><small>Go ahead and come in.</small></li><li><span class="nl">Proef dit <span class="pt">eens</span>.</span><small>Try this.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Add <i>alsjeblieft / alstublieft</i></h3><p>Informal <span class="nl">alsjeblieft</span>, formal <span class="nl">alstublieft</span>. Usually at the end.</p>
+      <ul class="ex"><li><span class="nl">Geef me het zout, <span class="pt">alsjeblieft</span>.</span><small>Pass me the salt, please.</small></li><li><span class="nl">Vul dit formulier in, <span class="pt">alstublieft</span>.</span><small>Please fill in this form.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Or ask instead</h3><p>A question with <span class="nl">kun je / kunt u</span> or <span class="nl">wil je / wilt u</span> is the most polite.</p>
+      <ul class="ex"><li><span class="nl">Kun je de deur dichtdoen?</span><small>Could you close the door?</small></li><li><span class="nl">Wilt u hier tekenen?</span><small>Would you sign here?</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Negative: <i>niet</i> and <i>geen</i></h3><p>Same rules as in any sentence. <span class="nl">niet</span> often goes near the end; <span class="nl">geen</span> replaces <span class="nl">een</span> or no article.</p>
+      <ul class="ex"><li><span class="nl">Kom <span class="pt">niet</span> te laat.</span><small>Don’t be late.</small></li><li><span class="nl">Vergeet je sleutels <span class="pt">niet</span>.</span><small>Don’t forget your keys.</small></li><li><span class="nl">Maak je <span class="pt">geen</span> zorgen.</span><small>Don’t worry.</small></li><li><span class="nl">Wees <span class="pt">niet</span> bang.</span><small>Don’t be afraid.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">5</span><div><h3>Separable and reflexive verbs</h3><p>Separable verbs split: the particle goes to the end. Reflexive verbs keep <span class="nl">je</span> (or <span class="nl">u</span>).</p>
+      <ul class="ex"><li><span class="nl"><span class="pt">Doe</span> het licht <span class="pt">uit</span>.</span><small>Turn off the light.</small></li><li><span class="nl"><span class="pt">Bel</span> me morgen <span class="pt">terug</span>.</span><small>Call me back tomorrow.</small></li><li><span class="nl"><span class="pt">Haast je</span>! · <span class="pt">Haast u</span>!</span><small>Hurry up!</small></li></ul></div></div>
+    <div class="card rule"><span class="n">6</span><div><h3><i>Laten we…</i> = let’s</h3><p>For suggestions that include yourself: <span class="nl">laten we</span> + infinitive at the end.</p>
+      <ul class="ex"><li><span class="nl">Laten we beginnen.</span><small>Let’s start.</small></li><li><span class="nl">Laten we morgen koffie drinken.</span><small>Let’s have coffee tomorrow.</small></li></ul></div></div>
+  </div>
+  <div class="card">
+    <h3>Signs and instructions: the infinitive</h3>
+    <p>On signs, in announcements and on forms you often see the <b>infinitive</b> instead of the imperative. It sounds neutral and impersonal.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sign or instruction</th><th>Meaning</th><th>Where you see it</th></tr></thead>
+      <tbody>
+        <tr><td class="nl">Niet roken</td><td>No smoking</td><td>Stations, buildings</td></tr>
+        <tr><td class="nl">Duwen · Trekken</td><td>Push · Pull</td><td>Doors</td></tr>
+        <tr><td class="nl">Niet parkeren</td><td>No parking</td><td>Streets, driveways</td></tr>
+        <tr><td class="nl">Instappen, alstublieft</td><td>Please board</td><td>Train announcements</td></tr>
+        <tr><td class="nl">Hier inchecken</td><td>Check in here</td><td>OV-chipkaart and card readers</td></tr>
+        <tr><td class="nl">Aankruisen wat van toepassing is</td><td>Tick what applies</td><td>Forms</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" role="radiogroup" aria-label="Drill">
+      <label><input type="radio" name="mode" value="inf" checked> Make the imperative</label>
+      <label><input type="radio" name="mode" value="u"> Formal (u)</label>
+      <label><input type="radio" name="mode" value="mc"> Pick the right sentence</label>
+      <label><input type="radio" name="mode" value="mix"> Everything mixed</label>
+    </div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="list" role="tabpanel" aria-labelledby="t-list" hidden>
+  <h2>Everyday imperatives</h2>
+  <p class="muted">Informal (jij, jullie) and formal (u) forms, with an example.</p>
+  <input class="search" id="q" type="search" placeholder="Search in Dutch or English…" aria-label="Search verbs">
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Infinitive</th><th>English</th><th>Informal</th><th>Formal</th><th>Example</th></tr></thead>
+    <tbody id="vt"></tbody>
+  </table></div>
+  <p class="muted" id="vcount"></p>
+</section>
+</div>
+
+<script>
+{
+// [infinitive, english, informal, formal, example]
+const V=[
+['bellen','to call','Bel!','Belt u!','Bel me vanavond.'],
+['blijven','to stay','Blijf!','Blijft u!','Blijf even zitten.'],
+['doen','to do','Doe!','Doet u!','Doe voorzichtig.'],
+['eten','to eat','Eet!','Eet u!','Eet smakelijk!'],
+['gaan','to go','Ga!','Gaat u!','Ga maar zitten.'],
+['geven','to give','Geef!','Geeft u!','Geef me je jas maar.'],
+['hebben','to have','Heb!','Hebt u! / Heeft u!','Heb geduld.'],
+['helpen','to help','Help!','Helpt u!','Help me even, alsjeblieft.'],
+['kiezen','to choose','Kies!','Kiest u!','Kies een kleur.'],
+['kijken','to look','Kijk!','Kijkt u!','Kijk uit!'],
+['komen','to come','Kom!','Komt u!','Kom maar binnen.'],
+['lezen','to read','Lees!','Leest u!','Lees de tekst hardop.'],
+['lopen','to walk','Loop!','Loopt u!','Loop rechtdoor.'],
+['luisteren','to listen','Luister!','Luistert u!','Luister goed.'],
+['maken','to make','Maak!','Maakt u!','Maak je geen zorgen.'],
+['nemen','to take','Neem!','Neemt u!','Neemt u plaats.'],
+['opletten','to pay attention','Let op!','Let u op!','Let goed op.'],
+['praten','to talk','Praat!','Praat u!','Praat wat langzamer, alsjeblieft.'],
+['proberen','to try','Probeer!','Probeert u!','Probeer het nog een keer.'],
+['schrijven','to write','Schrijf!','Schrijft u!','Schrijf je naam hier.'],
+['stoppen','to stop','Stop!','Stopt u!','Stop met praten.'],
+['vergeten','to forget','Vergeet!','Vergeet u!','Vergeet je sleutels niet.'],
+['vertellen','to tell','Vertel!','Vertelt u!','Vertel eens!'],
+['wachten','to wait','Wacht!','Wacht u!','Wacht even.'],
+['werken','to work','Werk!','Werkt u!','Werk rustig door.'],
+['zeggen','to say','Zeg!','Zegt u!','Zeg het maar.'],
+['zijn','to be','Wees!','Weest u!','Wees voorzichtig.'],
+['zitten','to sit','Zit!','Zit u!','Zit stil!'],
+['zich haasten','to hurry','Haast je!','Haast u!','Haast je, de trein vertrekt!'],
+['zich voorstellen','to introduce yourself','Stel je voor!','Stelt u zich voor!','Stel je even voor.']
+];
+// Drill A: make the imperative. [before, answer(s), after, inf, en]
+const INF=[
+['','Wacht',' even.','wachten','Wait a moment.'],
+['','Kom',' binnen!','komen','Come in!'],
+['','Loop',' rechtdoor.','lopen','Walk straight on.'],
+['','Zit',' stil!','zitten','Sit still!'],
+['','Geef',' me het zout, alsjeblieft.','geven','Pass me the salt, please.'],
+['','Lees',' de tekst hardop.','lezen','Read the text aloud.'],
+['','Wees',' voorzichtig!','zijn','Be careful!'],
+['','Heb',' geduld.','hebben','Be patient.'],
+['','Ga',' maar zitten.','gaan','Go ahead and sit down.'],
+['','Schrijf',' je naam hier.','schrijven','Write your name here.'],
+['','Eet',' je bord leeg.','eten','Finish your plate.'],
+['','Kies',' een kleur.','kiezen','Choose a colour.'],
+['','Neem',' een paraplu mee.','meenemen','Take an umbrella.'],
+['','Doe',' het licht uit.','uitdoen','Turn off the light.'],
+['','Vergeet',' je sleutels niet.','vergeten','Don’t forget your keys.'],
+['','Praat',' wat langzamer, alsjeblieft.','praten','Speak a bit more slowly, please.'],
+['','Stop',' met praten.','stoppen','Stop talking.'],
+['','Blijf',' even hier.','blijven','Stay here for a moment.'],
+['','Luister',' goed.','luisteren','Listen carefully.'],
+['','Maak',' je geen zorgen.','zich zorgen maken','Don’t worry.']
+];
+// Drill B: formal. [before, answer(s), after, inf, en]
+const UF=[
+['',['Komt'],' u maar binnen.','komen','Do come in.'],
+['',['Neemt'],' u plaats.','nemen','Please take a seat.'],
+['',['Gaat'],' u zitten.','gaan','Please sit down.'],
+['',['Wacht'],' u hier even.','wachten','Please wait here a moment.'],
+['',['Weest'],' u voorzichtig.','zijn','Please be careful.'],
+['',['Hebt','Heeft'],' u nog even geduld.','hebben','Please be patient a little longer.'],
+['',['Belt'],' u ons gerust.','bellen','Feel free to call us.'],
+['',['Vult'],' u dit formulier in.','invullen','Please fill in this form.'],
+['',['Loopt'],' u maar mee.','meelopen','Please come with me.'],
+['',['Doet'],' u de deur dicht.','dichtdoen','Please close the door.'],
+['',['Leest'],' u de bijsluiter.','lezen','Please read the leaflet.'],
+['',['Zegt'],' u het maar.','zeggen','How can I help you? (lit. “just say it”)']
+];
+// Drill C: pick the right sentence. [prompt, [options], correctIndex, why]
+const MC=[
+['Be careful!',['Ben voorzichtig!','Wees voorzichtig!','Zijn voorzichtig!'],1,'Zijn is irregular in the imperative: wees.'],
+['Don’t be late.',['Kom niet te laat.','Niet kom te laat.','Kom te laat niet.'],0,'The verb comes first; niet goes before te laat.'],
+['Close the door.',['Dichtdoe de deur.','Doe dicht de deur.','Doe de deur dicht.'],2,'Dichtdoen is separable: the particle dicht goes to the end.'],
+['Let’s begin.',['Laten we beginnen.','Laat ons begin.','We beginnen laten.'],0,'Let’s = laten we + infinitive at the end.'],
+['Please take a seat. (formal)',['Neem u plaats.','Neemt u plaats.','Nemen u plaats.'],1,'Formal imperative: stem + t + u → neemt u.'],
+['Don’t worry.',['Maak je niet zorgen.','Maak geen je zorgen.','Maak je geen zorgen.'],2,'Zorgen has no article, so use geen: geen zorgen.'],
+['Hurry up!',['Haast je!','Haast!','Haasten je!'],0,'Zich haasten is reflexive: keep je (or u when formal).'],
+['Call me back tomorrow.',['Terugbel me morgen.','Bel me morgen terug.','Bel terug me morgen.'],1,'Terugbellen is separable: bel … terug.'],
+['No smoking (on a sign).',['Rook niet.','Niet roken.','Geen rook.'],1,'Signs usually use niet + infinitive: Niet roken.'],
+['Be patient.',['Ben geduldig.','Heb geduld.','Hebben geduld.'],1,'Dutch says “have patience”: heb geduld.'],
+['Walk straight on.',['Loopt rechtdoor.','Lopen rechtdoor.','Loop rechtdoor.'],2,'Informal imperative is just the stem: loop (long vowel written twice).'],
+['Come in, everyone! (to a group)',['Kom binnen, allemaal!','Komen binnen, allemaal!','Komt jullie binnen!'],0,'The same stem form is used for one person or a group.']
+];
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+function renderList(){const q=norm($('q').value);const rows=V.filter(v=>!q||norm(v.join(' ')).includes(q));
+  $('vt').innerHTML=rows.map(v=>'<tr><td class="nl">'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td class="nl">'+esc(v[2])+'</td><td>'+esc(v[3])+'</td><td>'+esc(v[4])+'</td></tr>').join('')||'<tr><td colspan="5">No verbs found.</td></tr>';
+  $('vcount').textContent=rows.length+(rows.length===1?' verb':' verbs');}
+$('q').addEventListener('input',renderList);renderList();
+
+let R=null;
+function build(mode){
+  const mk={
+    inf:()=>shuffle(INF).slice(0,10).map(x=>({t:'gap',d:[x[0],[x[1]],x[2],x[3],x[4]],label:'Make the imperative'})),
+    u:()=>shuffle(UF).slice(0,10).map(x=>({t:'gap',d:x,label:'Formal (u)'})),
+    mc:()=>shuffle(MC).slice(0,10).map(x=>({t:'mc',d:x,label:'Pick the right sentence'}))
+  };
+  if(mode==='mix')return shuffle([...mk.inf(),...mk.u(),...mk.mc()]).slice(0,10);
+  return mk[mode]();
+}
+$('startBtn').addEventListener('click',()=>{const mode=document.querySelector('input[name=mode]:checked').value;R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()});
+
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i],q=$('quiz');let h='<div class="q">'+head();
+  if(it.t==='gap'){const d=it.d;
+    h+='<p class="prompt"><input id="a1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">'+esc(d[2])+'</p>'
+      +'<p class="hint">'+(it.label==='Formal (u)'?'Formal imperative of ':'Imperative of ')+'<b>'+esc(d[3])+'</b> · '+esc(d[4])+'</p>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="show">Show me</button></div>';
+  }else{const d=it.d;
+    h+='<p class="prompt">'+esc(d[0])+'</p><p class="hint">Which Dutch sentence is correct?</p><div class="opts">'+d[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }
+  h+='<div id="fb"></div></div>';q.innerHTML=h;
+  if(it.t==='gap'){const a1=$('a1');a1.focus({preventScroll:true});
+    a1.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check(false)}});
+    $('chk').addEventListener('click',()=>check(false));$('show').addEventListener('click',()=>check(true));}
+  else for(const b of q.querySelectorAll('.opt'))b.addEventListener('click',()=>pick(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function why(d,label){
+  const inf=d[3],ans=d[1][0];
+  if(label==='Formal (u)'){if(inf==='zijn')return 'Zijn is irregular: <b>weest u</b>.';if(inf==='hebben')return 'Both <b>hebt u</b> and <b>heeft u</b> are used.';
+    if(/ten$/.test(inf))return 'The stem already ends in <b>t</b>, so no extra t: <b>'+esc(ans)+' u</b>.';
+    return 'Formal = stem + <b>t</b> + u: <b>'+esc(ans)+' u</b>.';}
+  if(inf==='zijn')return 'Zijn is irregular: the imperative is <b>wees</b>.';
+  if(inf==='hebben')return 'Regular: <b>ik heb</b> → <b>Heb</b>.';
+  return 'The imperative is the stem, the same as the ik-form: <b>ik '+esc(ans.toLowerCase())+'</b> → <b>'+esc(ans)+'</b>.';
+}
+function check(gaveUp){
+  const it=R.items[R.i],d=it.d,a1=$('a1');if(a1.disabled)return;
+  const ok=!gaveUp&&d[1].some(x=>norm(a1.value)===norm(x));
+  a1.classList.add(ok?'ok':'bad');a1.disabled=true;$('chk').disabled=$('show').disabled=true;
+  const sentence=d[1][0]+d[2];
+  record(ok,sentence);fb(ok,'<span class="nl">'+esc(sentence)+'</span><br><span class="muted">'+esc(d[4])+'</span>'+(ok?'':'<br>'+why(d,it.label)));
+}
+function pick(i){
+  const d=R.items[R.i].d,btns=[...document.querySelectorAll('.opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===d[2];btns[d[2]].classList.add('ok');if(!ok)btns[i].classList.add('bad');record(ok,d[1][d[2]]);fb(ok,'<span class="nl">'+esc(d[1][d[2]])+'</span><br>'+esc(d[3]));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>{R={items:build(R.mode),i:0,score:0,miss:[],mode:R.mode};show()});
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+</script>
+</body>
+</html>

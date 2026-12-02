@@ -2,261 +2,280 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dutch Negation: geen, niet &amp; wel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geen, niet &amp; wel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--mute:#5f6670;--line:#e6e1da;--acc:#e8661c;--acc2:#1d4e89;--ok:#1f7a3a;--okbg:#e7f5ec;--bad:#b42318;--badbg:#fdecea}
-@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#eceff2;--mute:#a1a8b1;--line:#30353b;--acc:#f08a4b;--acc2:#7fb0ec;--ok:#5fcf85;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:28px;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 20px}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
-nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px;color:var(--acc2)}
-.formula{font-size:18px;text-align:center;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,transparent);margin:10px 0}
-.formula b{color:var(--acc)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-.nl{font-style:italic}
-.tip{border-left:3px solid var(--acc2);padding:6px 12px;margin:10px 0;color:var(--ink);background:color-mix(in srgb,var(--acc2) 7%,transparent);border-radius:0 8px 8px 0}
-.neg{font-weight:700;color:var(--acc);font-style:normal}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:640px){.grid2{grid-template-columns:1fr}}
-input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
-input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--bad);background:var(--badbg)}
-.btn{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-.btn.sec{background:transparent;color:var(--acc)}
-.q{padding:10px 0;border-bottom:1px solid var(--line)}
-.q:last-child{border-bottom:0}
-.fb{font-size:14px;margin-top:4px;min-height:1em}
-.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
-.choice button{font:inherit;padding:6px 14px;margin-right:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.choice button.ok{background:var(--okbg);border-color:var(--ok)}.choice button.bad{background:var(--badbg);border-color:var(--bad)}
-.score{font-weight:600;color:var(--acc2)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.filter input{width:100%}
-.long{width:100%!important;max-width:460px}
-.slots{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-style:italic;margin-top:6px}
-.slot{font:inherit;font-style:normal;font-size:12px;width:26px;height:26px;border-radius:50%;border:1px dashed var(--line);background:var(--bg);color:var(--mute);cursor:pointer;padding:0}
-.slot:hover{border-color:var(--acc);color:var(--acc)}
-.slot.ok{background:var(--okbg);border:1px solid var(--ok);color:var(--ok);width:auto;padding:0 8px;border-radius:999px;font-weight:700}
-.slot.bad{background:var(--badbg);border:1px solid var(--bad);color:var(--bad)}
-.slots span{padding:0 3px}
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1><span class="dt-o">Geen, niet &amp; wel</span></h1>
-<p class="sub">Negation: <span class="nl">ik heb <b>geen</b> auto, ik zie de auto <b>niet</b>, maar ik heb <b>wel</b> een fiets</span>. Lesson, quick reference and five practice drills.</p>
-
-<nav id="nav">
-  <button data-s="lesson" class="on">1 · Lesson</button>
-  <button data-s="ref">2 · Quick reference</button>
-  <button data-s="p1">Drill A · geen or niet?</button>
-  <button data-s="p2">Drill B · Make it negative</button>
-  <button data-s="p3">Drill C · Where does niet go?</button>
-  <button data-s="p4">Drill D · nooit, niemand…</button>
-  <button data-s="p5">Drill E · wel</button>
-  <button data-s="gloss">📖 Glossary</button>
+<header>
+  <h1>Geen, niet &amp; wel</h1>
+  <p class="sub">Negation: <span class="nl">ik heb geen auto</span>, <span class="nl">ik zie de auto niet</span>, <span class="nl">maar ik heb wel een fiets</span>. When to use geen or niet, where niet goes, how wel works, practice drills, a quick reference and a glossary.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-order" aria-controls="order" aria-selected="false">2 · Where niet goes</button>
+  <button role="tab" id="t-wel" aria-controls="wel" aria-selected="false">3 · Wel &amp; more</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">4 · Practise</button>
+  <button role="tab" id="t-ref" aria-controls="ref" aria-selected="false">5 · Quick reference</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">6 · Glossary</button>
 </nav>
 
-<!-- LESSON -->
-<section id="lesson" class="on">
-<div class="card">
-<h2>1. The core rule</h2>
-<div class="formula"><b>geen</b> = "no / not a / not any" → negates a <b>noun</b> that has <b>een</b> or <b>no article</b><br><b>niet</b> = "not" → negates <b>everything else</b></div>
-<p>Ask one question: <i>is there an indefinite noun I'm negating?</i> If yes → <b>geen</b>. If no → <b>niet</b>.</p>
-</div>
-
-<div class="card">
-<h2>2. When to use geen</h2>
-<table>
-<tr><th>Situation</th><th>Positive</th><th>Negative</th></tr>
-<tr><td>Noun with <b>een</b> (een → geen)</td><td class="nl">Ik heb een auto.</td><td class="nl">Ik heb <span class="neg">geen</span> auto.</td></tr>
-<tr><td>Uncountable noun, no article</td><td class="nl">Ik drink koffie.</td><td class="nl">Ik drink <span class="neg">geen</span> koffie.</td></tr>
-<tr><td>Plural noun, no article</td><td class="nl">Wij hebben kinderen.</td><td class="nl">Wij hebben <span class="neg">geen</span> kinderen.</td></tr>
-<tr><td>Profession / nationality after <i>zijn</i></td><td class="nl">Ik ben student.</td><td class="nl">Ik ben <span class="neg">geen</span> student.</td></tr>
-<tr><td>Language as object</td><td class="nl">Hij spreekt Frans.</td><td class="nl">Hij spreekt <span class="neg">geen</span> Frans.</td></tr>
-</table>
-<h3>Fixed expressions with geen</h3>
-<p class="nl">geen tijd · geen zin (in) · geen honger · geen dorst · geen idee · geen probleem · geen geld</p>
-<div class="tip"><b>geen</b> never changes form: <span class="nl">geen boek, geen boeken, geen melk</span>. It sits exactly where <i>een</i> would be.</div>
-</div>
-
-<div class="card">
-<h2>3. When to use niet</h2>
-<div class="grid2">
-<div><h3>Verbs</h3><span class="nl">Ik werk <span class="neg">niet</span>.<br>Ik heb <span class="neg">niet</span> geslapen.</span></div>
-<div><h3>Adjectives & adverbs</h3><span class="nl">Het is <span class="neg">niet</span> koud.<br>Hij rijdt <span class="neg">niet</span> snel.</span></div>
-<div><h3>Definite nouns (de, het, dit, die, mijn…)</h3><span class="nl">Ik zie de man <span class="neg">niet</span>.<br>Dat is <span class="neg">niet</span> mijn fiets.</span></div>
-<div><h3>Names & pronouns</h3><span class="nl">Ik ken Anna <span class="neg">niet</span>.<br>Ik begrijp het <span class="neg">niet</span>.</span></div>
-</div>
-<div class="tip">Same noun, different article: <span class="nl">Ik heb <b>geen</b> boek</span> (I don't have a book) vs. <span class="nl">Ik heb <b>het</b> boek <b>niet</b></span> (I don't have the book).</div>
-<p style="font-size:14px;color:var(--mute)">Contrast exception: <span class="nl">Ik wil <b>niet</b> een appel, maar een peer</span> — with <i>niet … maar</i> you stress the contrast, so <i>niet een</i> is possible. As a default, stick with <i>geen</i>.</p>
-</div>
-
-<div class="card">
-<h2>4. Where does niet go?</h2>
-<p><b>geen</b> is easy: it replaces <i>een</i>. <b>niet</b> moves around. Default: <b>at the end</b> of the clause, but it jumps <b>in front of</b> certain parts.</p>
-<table>
-<tr><th>Rule</th><th>Example</th></tr>
-<tr><td><b>End</b> of the main clause (after a definite object or pronoun)</td><td class="nl">Ik ken hem <span class="neg">niet</span>. Ik lees het boek <span class="neg">niet</span>.</td></tr>
-<tr><td><b>After</b> time words (vandaag, morgen, gisteren)</td><td class="nl">Ik werk morgen <span class="neg">niet</span>.</td></tr>
-<tr><td><b>Before</b> an adjective / predicate</td><td class="nl">Het huis is <span class="neg">niet</span> groot.</td></tr>
-<tr><td><b>Before</b> an adverb of manner</td><td class="nl">Ze spreekt <span class="neg">niet</span> goed Nederlands.</td></tr>
-<tr><td><b>Before</b> a place / preposition phrase</td><td class="nl">Ik woon <span class="neg">niet</span> in Amsterdam. Hij is <span class="neg">niet</span> thuis.</td></tr>
-<tr><td><b>Before</b> the participle or infinitive at the end</td><td class="nl">Ik heb het <span class="neg">niet</span> gedaan. Ik kan <span class="neg">niet</span> komen.</td></tr>
-<tr><td><b>Before</b> a separable prefix</td><td class="nl">Ik bel je <span class="neg">niet</span> op.</td></tr>
-<tr><td>Subordinate clause: <b>before</b> the verb(s) at the end</td><td class="nl">…omdat ik <span class="neg">niet</span> kom. …dat hij het <span class="neg">niet</span> gedaan heeft.</td></tr>
-</table>
-<div class="tip">Rule of thumb: put <b>niet</b> at the end, then slide it left past anything that "belongs" to the verb at the end (participle, infinitive, prefix, adjective, place).</div>
-</div>
-
-<div class="card">
-<h2>5. Beyond geen and niet</h2>
-<table>
-<tr><th>Dutch</th><th>English</th><th>Example</th></tr>
-<tr><td class="nl"><b>nooit</b></td><td>never</td><td class="nl">Ik rook nooit.</td></tr>
-<tr><td class="nl"><b>niets / niks</b></td><td>nothing</td><td class="nl">Ik heb niets gegeten.</td></tr>
-<tr><td class="nl"><b>niemand</b></td><td>nobody</td><td class="nl">Niemand weet het.</td></tr>
-<tr><td class="nl"><b>nergens</b></td><td>nowhere</td><td class="nl">Ik kan mijn sleutels nergens vinden.</td></tr>
-<tr><td class="nl"><b>niet meer</b></td><td>no longer, not anymore</td><td class="nl">Ik woon daar niet meer.</td></tr>
-<tr><td class="nl"><b>geen … meer</b></td><td>no more, not any more</td><td class="nl">Er is geen koffie meer.</td></tr>
-<tr><td class="nl"><b>nog niet</b></td><td>not yet</td><td class="nl">Ik ben nog niet klaar.</td></tr>
-<tr><td class="nl"><b>nog geen</b></td><td>no … yet</td><td class="nl">We hebben nog geen kinderen.</td></tr>
-<tr><td class="nl"><b>ook niet / ook geen</b></td><td>not … either</td><td class="nl">Ik ook niet. Ik heb ook geen auto.</td></tr>
-<tr><td class="nl"><b>helemaal niet / helemaal geen</b></td><td>not at all / none at all</td><td class="nl">Dat is helemaal niet waar.</td></tr>
-</table>
-<div class="tip">Dutch uses only <b>one</b> negative per clause: <span class="nl">Ik heb niets gezien</span>, never <span class="nl">*Ik heb niet niets gezien</span>.</div>
-</div>
-
-<div class="card">
-<h2>6. wel: the positive partner of niet and geen</h2>
-<p><b>wel</b> is the opposite of <i>niet / geen</i>. A plain positive sentence doesn't need it. You add <b>wel</b> to stress the positive when there's a <b>contrast</b> or a <b>contradiction</b> with something negative.</p>
-<h3>Contrast: not this, but that</h3>
-<table>
-<tr><td class="nl">Ik heb <span class="neg">geen</span> auto, maar <span class="neg">wel</span> een fiets.</td><td>I don't have a car, but I do have a bike.</td></tr>
-<tr><td class="nl">Ik drink <span class="neg">geen</span> koffie, maar <span class="neg">wel</span> thee.</td><td>I don't drink coffee, but I do drink tea.</td></tr>
-<tr><td class="nl">Hij komt vandaag <span class="neg">niet</span>, maar morgen <span class="neg">wel</span>.</td><td>He's not coming today, but he is tomorrow.</td></tr>
-<tr><td class="nl">Ik ken Anna <span class="neg">niet</span>, maar haar broer <span class="neg">wel</span>.</td><td>I don't know Anna, but I do know her brother.</td></tr>
-</table>
-<h3>Contradiction: "yes I did!"</h3>
-<table>
-<tr><td class="nl">— Je hebt het niet gedaan!<br>— Ik heb het <span class="neg">wel</span> gedaan!</td><td>— You didn't do it!<br>— I did do it!</td></tr>
-<tr><td class="nl">— Ben je niet moe?<br>— <span class="neg">Jawel</span>, ik ben <span class="neg">wel</span> moe.</td><td>— Aren't you tired?<br>— Yes, I am.</td></tr>
-</table>
-<div class="tip">Say <b>jawel</b> (not <i>ja</i>) for "yes" in answer to a <b>negative</b> question or statement: <span class="nl">Heb je geen honger? — Jawel!</span> To agree with the negative, say <b>nee</b>: <span class="nl">Nee, ik heb geen honger.</span></div>
-<h3>Where does wel go?</h3>
-<p><b>wel</b> goes where <b>niet</b> would go: <span class="nl">Ik heb het <b>niet</b> gedaan ↔ Ik heb het <b>wel</b> gedaan</span>; <span class="nl">Het is <b>niet</b> koud ↔ Het is <b>wel</b> koud</span>. With nouns, <b>geen</b> becomes <b>wel een</b>, or just <b>wel</b> when there's no article: <span class="nl">geen auto → wel een auto</span>, <span class="nl">geen koffie → wel koffie</span>.</p>
-<h3>Other common uses</h3>
-<table>
-<tr><td class="nl">Ik denk het <b>wel</b>. / Ik denk het <b>niet</b>.</td><td>I think so. / I don't think so.</td></tr>
-<tr><td class="nl">Het komt <b>wel</b> goed.</td><td>It'll be fine.</td></tr>
-<tr><td class="nl">Het is <b>wel</b> duur.</td><td>It is rather expensive (concession / softener).</td></tr>
-</table>
-</div>
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>One question decides it</h2>
+      <p><b>geen</b> means “no / not a / not any”. It negates a <b>noun</b> that has <b>een</b> or <b>no article</b>.</p>
+      <p><b>niet</b> means “not”. It negates <b>everything else</b>.</p>
+      <p>So ask: <i>is there an indefinite noun I’m negating?</i> Yes → <b>geen</b>. No → <b>niet</b>.</p>
+    </div>
+    <div>
+      <ul class="ex">
+        <li><span class="nl">Ik heb <span class="pt">geen</span> boek.</span><small>I don’t have a book.</small></li>
+        <li><span class="nl">Ik heb het boek <span class="pt">niet</span>.</span><small>I don’t have the book.</small></li>
+        <li><span class="nl">Ik heb geen auto, maar <span class="pt">wel</span> een fiets.</span><small>I don’t have a car, but I do have a bike.</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>When to use geen</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Situation</th><th>Positive</th><th>Negative</th></tr></thead>
+        <tbody>
+          <tr><td>Noun with <b>een</b></td><td class="nl">Ik heb een auto.</td><td class="nl">Ik heb <span class="neg">geen</span> auto.</td></tr>
+          <tr><td>Uncountable noun, no article</td><td class="nl">Ik drink koffie.</td><td class="nl">Ik drink <span class="neg">geen</span> koffie.</td></tr>
+          <tr><td>Plural noun, no article</td><td class="nl">Wij hebben kinderen.</td><td class="nl">Wij hebben <span class="neg">geen</span> kinderen.</td></tr>
+          <tr><td>Profession or nationality after <i>zijn</i></td><td class="nl">Ik ben student.</td><td class="nl">Ik ben <span class="neg">geen</span> student.</td></tr>
+          <tr><td>Language as object</td><td class="nl">Hij spreekt Frans.</td><td class="nl">Hij spreekt <span class="neg">geen</span> Frans.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip"><b>geen</b> never changes form (<span class="nl">geen boek, geen boeken, geen melk</span>) and sits exactly where <i>een</i> would be.</p>
+      <p class="muted" style="margin-top:10px">Fixed expressions: <span class="nl">geen tijd · geen zin (in) · geen honger · geen dorst · geen idee · geen probleem · geen geld</span></p>
+    </div>
+    <div class="card">
+      <h3>When to use niet</h3>
+      <ul class="ex">
+        <li><span class="nl">Ik werk <span class="neg">niet</span>. · Ik heb <span class="neg">niet</span> geslapen.</span><small>Verbs</small></li>
+        <li><span class="nl">Het is <span class="neg">niet</span> koud. · Hij rijdt <span class="neg">niet</span> snel.</span><small>Adjectives and adverbs</small></li>
+        <li><span class="nl">Ik zie de man <span class="neg">niet</span>. · Dat is <span class="neg">niet</span> mijn fiets.</span><small>Definite nouns (de, het, dit, die, mijn…)</small></li>
+        <li><span class="nl">Ik ken Anna <span class="neg">niet</span>. · Ik begrijp het <span class="neg">niet</span>.</span><small>Names and pronouns</small></li>
+      </ul>
+      <p class="muted" style="margin-top:10px">Contrast exception: <span class="nl">Ik wil niet een appel, maar een peer</span>. With <i>niet … maar</i> you stress the contrast, so <i>niet een</i> is possible. As a default, use <i>geen</i>.</p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="order">Next: where niet goes →</button></div>
 </section>
 
-<!-- QUICK REFERENCE -->
-<section id="ref">
-<div class="card">
-<h2>Decision flow</h2>
-<ol>
-<li>Are you negating a <b>noun</b>?
-  <ul><li>With <b>een</b> or <b>no article</b> → <b>geen</b> (in the place of <i>een</i>)</li>
-  <li>With <b>de / het / dit / dat / die / mijn…</b>, or a name / pronoun → <b>niet</b></li></ul></li>
-<li>Negating anything else (verb, adjective, adverb, place, whole sentence) → <b>niet</b></li>
-<li>Stressing the positive against a negative? → <b>wel</b> (same position as niet; geen → wel een)</li>
-<li>Place <b>niet</b>: end of clause → move it left in front of participle / infinitive / prefix / adjective / manner adverb / place phrase. Time words stay in front of niet.</li>
-</ol>
-</div>
-<div class="card">
-<h2>Side-by-side examples</h2>
-<div class="filter"><input type="text" id="search" placeholder="Search Dutch or English…"></div>
-<table id="refTable"><thead><tr><th>Positive</th><th>Negative</th><th>Why</th></tr></thead><tbody></tbody></table>
-</div>
+<section class="panel" id="order" role="tabpanel" aria-labelledby="t-order" hidden>
+  <h2>Where does niet go?</h2>
+  <p><b>geen</b> is easy: it replaces <i>een</i>. <b>niet</b> moves around. Its default spot is the <b>end</b> of the clause, but it jumps <b>in front of</b> certain parts.</p>
+  <div class="card">
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Rule</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>End</b> of the main clause (after a definite object or pronoun)</td><td class="nl">Ik ken hem <span class="neg">niet</span>. Ik lees het boek <span class="neg">niet</span>.</td></tr>
+        <tr><td><b>After</b> time words (vandaag, morgen, gisteren)</td><td class="nl">Ik werk morgen <span class="neg">niet</span>.</td></tr>
+        <tr><td><b>Before</b> an adjective or predicate</td><td class="nl">Het huis is <span class="neg">niet</span> groot.</td></tr>
+        <tr><td><b>Before</b> an adverb of manner</td><td class="nl">Ze spreekt <span class="neg">niet</span> goed Nederlands.</td></tr>
+        <tr><td><b>Before</b> a place or preposition phrase</td><td class="nl">Ik woon <span class="neg">niet</span> in Amsterdam. Hij is <span class="neg">niet</span> thuis.</td></tr>
+        <tr><td><b>Before</b> the participle or infinitive at the end</td><td class="nl">Ik heb het <span class="neg">niet</span> gedaan. Ik kan <span class="neg">niet</span> komen.</td></tr>
+        <tr><td><b>Before</b> a separable prefix</td><td class="nl">Ik bel je <span class="neg">niet</span> op.</td></tr>
+        <tr><td>Subordinate clause: <b>before</b> the verb(s) at the end</td><td class="nl">…omdat ik <span class="neg">niet</span> kom. …dat hij het <span class="neg">niet</span> gedaan heeft.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip">Rule of thumb: put <b>niet</b> at the end, then slide it left past anything that belongs to the verb at the end (participle, infinitive, prefix, adjective, place).</p>
+  </div>
+  <div class="row"><button class="btn" data-go="wel">Next: wel &amp; more →</button></div>
 </section>
 
-<!-- DRILL A -->
-<section id="p1">
-<div class="card">
-<h2>Drill A · geen or niet?</h2>
-<p class="sub">Pick the right word for the gap.</p>
-<div id="p1q"></div>
-<div class="row" style="margin-top:12px"><button class="btn sec" id="p1reset">Reset</button><span class="score" id="p1score"></span></div>
-</div>
+<section class="panel" id="wel" role="tabpanel" aria-labelledby="t-wel" hidden>
+  <h2>Beyond geen and niet</h2>
+  <div class="card">
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Dutch</th><th>English</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="nl">nooit</td><td>never</td><td class="nl">Ik rook nooit.</td></tr>
+        <tr><td class="nl">niets / niks</td><td>nothing</td><td class="nl">Ik heb niets gegeten.</td></tr>
+        <tr><td class="nl">niemand</td><td>nobody</td><td class="nl">Niemand weet het.</td></tr>
+        <tr><td class="nl">nergens</td><td>nowhere</td><td class="nl">Ik kan mijn sleutels nergens vinden.</td></tr>
+        <tr><td class="nl">niet meer</td><td>no longer, not anymore</td><td class="nl">Ik woon daar niet meer.</td></tr>
+        <tr><td class="nl">geen … meer</td><td>no more, not any more</td><td class="nl">Er is geen koffie meer.</td></tr>
+        <tr><td class="nl">nog niet</td><td>not yet</td><td class="nl">Ik ben nog niet klaar.</td></tr>
+        <tr><td class="nl">nog geen</td><td>no … yet</td><td class="nl">We hebben nog geen kinderen.</td></tr>
+        <tr><td class="nl">ook niet / ook geen</td><td>not … either</td><td class="nl">Ik ook niet. Ik heb ook geen auto.</td></tr>
+        <tr><td class="nl">helemaal niet / helemaal geen</td><td>not at all / none at all</td><td class="nl">Dat is helemaal niet waar.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip">Dutch uses only <b>one</b> negative per clause: <span class="nl">Ik heb niets gezien</span>, never <span class="nl no">Ik heb niet niets gezien</span>.</p>
+  </div>
+  <h2 style="margin-top:24px">Wel: the positive partner</h2>
+  <p><b>wel</b> is the opposite of <i>niet / geen</i>. A plain positive sentence doesn’t need it. Add <b>wel</b> to stress the positive when there is a <b>contrast</b> or a <b>contradiction</b>.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Contrast: not this, but that</h3>
+      <ul class="ex"><li><span class="nl">Ik drink <span class="neg">geen</span> koffie, maar <span class="neg">wel</span> thee.</span><small>I don’t drink coffee, but I do drink tea.</small></li><li><span class="nl">Hij komt vandaag <span class="neg">niet</span>, maar morgen <span class="neg">wel</span>.</span><small>He’s not coming today, but he is tomorrow.</small></li><li><span class="nl">Ik ken Anna <span class="neg">niet</span>, maar haar broer <span class="neg">wel</span>.</span><small>I don’t know Anna, but I do know her brother.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Contradiction: “yes I did!”</h3>
+      <ul class="ex"><li><span class="nl">— Je hebt het niet gedaan! — Ik heb het <span class="neg">wel</span> gedaan!</span><small>— You didn’t do it! — I did do it!</small></li><li><span class="nl">— Ben je niet moe? — <span class="neg">Jawel</span>, ik ben <span class="neg">wel</span> moe.</span><small>— Aren’t you tired? — Yes, I am.</small></li></ul>
+      <p class="tip">Say <b>jawel</b> (not <i>ja</i>) for “yes” to a <b>negative</b> question: <span class="nl">Heb je geen honger? — Jawel!</span> To agree with the negative, say <b>nee</b>: <span class="nl">Nee, ik heb geen honger.</span></p></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Where does wel go?</h3><p>Where <b>niet</b> would go: <span class="nl">Ik heb het niet gedaan ↔ Ik heb het wel gedaan</span>. With nouns, <b>geen</b> becomes <b>wel een</b>, or just <b>wel</b> without an article: <span class="nl">geen auto → wel een auto</span>, <span class="nl">geen koffie → wel koffie</span>.</p></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Other common uses</h3>
+      <ul class="ex"><li><span class="nl">Ik denk het wel. / Ik denk het niet.</span><small>I think so. / I don’t think so.</small></li><li><span class="nl">Het komt wel goed.</span><small>It’ll be fine.</small></li><li><span class="nl">Het is wel duur.</span><small>It is rather expensive. (softener)</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
 </section>
 
-<!-- DRILL B -->
-<section id="p2">
-<div class="card">
-<h2>Drill B · Make it negative</h2>
-<p class="sub">Type the whole sentence in the negative using <b>geen</b> or <b>niet</b>. Press Enter to check one, or check all at the end.</p>
-<div id="p2q"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="p2check">Check all</button><button class="btn sec" id="p2reset">Reset</button><span class="score" id="p2score"></span></div>
-</div>
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
 </section>
 
-<!-- DRILL C -->
-<section id="p3">
-<div class="card">
-<h2>Drill C · Where does niet go?</h2>
-<p class="sub">Click the circle where <b>niet</b> belongs. One try per sentence.</p>
-<div id="p3q"></div>
-<div class="row" style="margin-top:12px"><button class="btn sec" id="p3reset">Reset</button><span class="score" id="p3score"></span></div>
-</div>
+<section class="panel" id="ref" role="tabpanel" aria-labelledby="t-ref" hidden>
+  <h2>Quick reference</h2>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Negating a noun?</h3><p>With <b>een</b> or <b>no article</b> → <b>geen</b> (in the place of <i>een</i>). With <b>de / het / dit / dat / die / mijn…</b>, a name or a pronoun → <b>niet</b>.</p></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Anything else?</h3><p>Verb, adjective, adverb, place or the whole sentence → <b>niet</b>.</p></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Stressing the positive?</h3><p>Against a negative → <b>wel</b>, in the same position as niet; <i>geen</i> becomes <i>wel een</i>.</p></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Placing niet</h3><p>End of the clause, then move it left in front of a participle, infinitive, prefix, adjective, manner adverb or place phrase. Time words stay in front of niet.</p></div></div>
+  </div>
+  <h3 style="margin-top:20px">Side by side</h3>
+  <input class="search" id="q" type="search" placeholder="Search in Dutch or English…" aria-label="Search examples">
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Positive</th><th>Negative</th><th>Why</th></tr></thead>
+    <tbody id="vt"></tbody>
+  </table></div>
+  <p class="muted" id="vcount"></p>
 </section>
 
-<!-- DRILL D -->
-<section id="p4">
-<div class="card">
-<h2>Drill D · nooit, niets, niemand, nergens…</h2>
-<p class="sub">Fill the gap with the Dutch for the English hint.</p>
-<div id="p4q"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="p4check">Check all</button><button class="btn sec" id="p4reset">Reset</button><span class="score" id="p4score"></span></div>
-</div>
-</section>
-
-<!-- DRILL E -->
-<section id="p5">
-<div class="card">
-<h2>Drill E · wel, niet or geen?</h2>
-<p class="sub">Pick the word that fits. Watch for contrasts (<i>maar wel</i>) and contradictions (<i>jawel</i>).</p>
-<div id="p5q"></div>
-<div class="row" style="margin-top:12px"><button class="btn sec" id="p5reset">Reset</button><span class="score" id="p5score"></span></div>
-</div>
-</section>
-
-<!-- GLOSSARY -->
-<section id="gloss">
-<div class="card">
-<h2>Glossary</h2>
-<p class="sub" style="margin-bottom:10px">Every word used in the lesson and drills. Search in Dutch or English, or filter by type.</p>
-<div class="filter"><input type="text" id="gSearch" placeholder="Search…"></div>
-<div class="filter" id="gCats"></div>
-<table id="gTable"><thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead><tbody></tbody></table>
-</div>
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Glossary</h2>
+  <p class="muted">Every word used in the lesson and drills. Search in Dutch or English, or filter by type.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the glossary">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
 </section>
 </div>
 
 <script>
-const norm=s=>s.toLowerCase().replace(/[.,?!]/g,"").replace(/\s+/g," ").trim();
-
-// nav
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
-  window.scrollTo({top:0});
-});
-
-// Reference table
+{
 const REF=[
 ["Ik heb een auto.","Ik heb geen auto.","een + noun → geen"],
 ["Ik drink koffie.","Ik drink geen koffie.","noun without article → geen"],
@@ -281,12 +300,6 @@ const REF=[
 ["Ik heb wel een fiets.","Ik heb geen auto, maar wel een fiets.","contrast: geen … maar wel"],
 ["Ik heb het wel gedaan.","Ik heb het niet gedaan.","wel ↔ niet, same position"],
 ["Ik denk het wel.","Ik denk het niet.","I think so / I don't think so"]];
-function renderRef(f=""){const t=norm(f);
-  document.querySelector("#refTable tbody").innerHTML=REF.filter(r=>!t||r.some(x=>norm(x).includes(t)))
-   .map(r=>`<tr><td class="nl">${r[0].replace(/\b(wel)\b/gi,'<span class="neg">$1</span>')}</td><td class="nl">${r[1].replace(/\b(geen|niet|niets|niemand|nooit|wel)\b/gi,'<span class="neg">$1</span>')}</td><td style="color:var(--mute);font-size:14px">${r[2]}</td></tr>`).join("");}
-renderRef();document.getElementById("search").oninput=e=>renderRef(e.target.value);
-
-// Drill A
 const A=[["Ik heb ___ auto.","geen","een auto → geen auto"],["Ik heb de auto ___ gezien.","niet","definite noun (de auto)"],
 ["Hij drinkt ___ koffie.","geen","noun without article"],["Het weer is ___ mooi.","niet","adjective"],
 ["Wij hebben ___ kinderen.","geen","plural without article"],["Ik ken die man ___.","niet","definite noun (die man)"],
@@ -297,21 +310,6 @@ const A=[["Ik heb ___ auto.","geen","een auto → geen auto"],["Ik heb de auto _
 ["Ik heb ___ honger.","geen","fixed expression: geen honger"],["Ik begrijp het ___.","niet","pronoun (het)"],
 ["We gaan ___ naar het feest.","niet","place / direction phrase"],["Ik heb ___ broer.","geen","een broer → geen broer"],
 ["Jan is ___ thuis.","niet","place (thuis)"],["Ik heb ___ idee.","geen","fixed expression: geen idee"]];
-let aS=0,aD=0;
-function buildA(){aS=0;aD=0;
-  document.getElementById("p1q").innerHTML=A.map((q,i)=>`<div class="q"><div class="nl">${q[0]}</div><div class="choice row" style="margin-top:6px"><button data-i="${i}" data-v="geen">geen</button><button data-i="${i}" data-v="niet">niet</button></div><div class="fb" id="afb${i}"></div></div>`).join("");
-  document.querySelectorAll("#p1q .choice button").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,q=A[i],wrap=b.parentElement;if(wrap.dataset.done)return;wrap.dataset.done=1;aD++;
-    const ok=b.dataset.v===q[1];if(ok)aS++;b.classList.add(ok?"ok":"bad");
-    if(!ok)wrap.querySelector(`[data-v="${q[1]}"]`).classList.add("ok");
-    const fb=document.getElementById("afb"+i);fb.className="fb "+(ok?"ok":"bad");
-    fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0].replace("___","<b>"+q[1]+"</b>")}</span> · ${q[2]}`;
-    document.getElementById("p1score").textContent=`${aS} / ${aD} correct`+(aD===A.length?" · done!":"");
-  });
-  document.getElementById("p1score").textContent="";}
-document.getElementById("p1reset").onclick=buildA;buildA();
-
-// Drill B
 const B=[["Ik heb een fiets.",["Ik heb geen fiets."],"een → geen"],
 ["Ik lees het boek.",["Ik lees het boek niet."],"definite object → niet at the end"],
 ["Hij is ziek.",["Hij is niet ziek."],"before adjective"],
@@ -330,18 +328,6 @@ const B=[["Ik heb een fiets.",["Ik heb geen fiets."],"een → geen"],
 ["Ik weet het.",["Ik weet het niet."],"pronoun → niet at the end"],
 ["Ik denk dat hij komt.",["Ik denk dat hij niet komt.","Ik denk niet dat hij komt."],"subordinate clause: before final verb (or negate denken)"],
 ["Gisteren heb ik gewerkt.",["Gisteren heb ik niet gewerkt."],"before participle"]];
-function buildB(){
-  document.getElementById("p2q").innerHTML=B.map((q,i)=>`<div class="q"><div class="nl">${q[0]}</div><div class="row" style="margin-top:6px"><input type="text" class="long" id="b${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="fb" id="bfb${i}"></div></div>`).join("");
-  B.forEach((q,i)=>document.getElementById("b"+i).addEventListener("keydown",e=>{if(e.key==="Enter")checkB(i)}));
-  document.getElementById("p2score").textContent="";}
-function checkB(i){const q=B[i],el=document.getElementById("b"+i),fb=document.getElementById("bfb"+i);
-  if(!el.value.trim()){el.className="long";fb.textContent="";return null}
-  const ok=q[1].some(a=>norm(a)===norm(el.value));el.className="long "+(ok?"ok":"bad");fb.className="fb "+(ok?"ok":"bad");
-  fb.innerHTML=(ok?"✓ ":"✗ "+`<span class="nl">${q[1][0]}</span> · `)+q[2];return ok}
-document.getElementById("p2check").onclick=()=>{let c=0,n=0;B.forEach((_,i)=>{const r=checkB(i);if(r!==null){n++;if(r)c++}});document.getElementById("p2score").textContent=`${c} / ${B.length} correct`+(n<B.length?` (${B.length-n} blank)`:"")};
-document.getElementById("p2reset").onclick=buildB;buildB();
-
-// Drill C (gap index = position before token i; tokens.length = end)
 const C=[[["Ik","zie","de","man"],4,"definite object → end"],
 [["Het","huis","is","groot"],3,"before adjective"],
 [["Ik","heb","het","gedaan"],3,"before participle"],
@@ -358,23 +344,6 @@ const C=[[["Ik","zie","de","man"],4,"definite object → end"],
 [["Ik","vind","het","leuk"],3,"before adjective"],
 [["Ik","heb","gisteren","gewerkt"],3,"after time word, before participle"],
 [["We","kunnen","het","huis","kopen"],4,"before infinitive"]];
-let cS=0,cD=0;
-function buildC(){cS=0;cD=0;
-  document.getElementById("p3q").innerHTML=C.map((q,i)=>{let h="";q[0].forEach((w,j)=>{h+=`<button class="slot" data-i="${i}" data-g="${j}">·</button><span>${w}</span>`});
-    h+=`<button class="slot" data-i="${i}" data-g="${q[0].length}">·</button><span>.</span>`;
-    return `<div class="q"><div class="slots" id="c${i}">${h}</div><div class="fb" id="cfb${i}"></div></div>`}).join("");
-  document.querySelectorAll("#p3q .slot").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,q=C[i],wrap=document.getElementById("c"+i);if(wrap.dataset.done)return;wrap.dataset.done=1;cD++;
-    const g=+b.dataset.g,ok=g===q[1];if(ok)cS++;
-    if(!ok){b.classList.add("bad");b.textContent="✗"}
-    const right=wrap.querySelector(`[data-g="${q[1]}"]`);right.classList.add("ok");right.textContent="niet";
-    const fb=document.getElementById("cfb"+i);fb.className="fb "+(ok?"ok":"bad");fb.textContent=(ok?"✓ ":"✗ ")+q[2];
-    document.getElementById("p3score").textContent=`${cS} / ${cD} correct`+(cD===C.length?" · done!":"");
-  });
-  document.getElementById("p3score").textContent="";}
-document.getElementById("p3reset").onclick=buildC;buildC();
-
-// Drill D
 const D=[["Ik heb ___ gezien.","nobody",["niemand"]],["Ik heb ___ gegeten.","nothing",["niets","niks"]],
 ["Hij is ___ te laat.","never",["nooit"]],["Ik kan mijn sleutels ___ vinden.","nowhere",["nergens"]],
 ["Ik woon ___ in Rotterdam.","no longer",["niet meer"]],["Er is ___ koffie meer.","no",["geen"]],
@@ -383,20 +352,6 @@ const D=[["Ik heb ___ gezien.","nobody",["niemand"]],["Ik heb ___ gegeten.","not
 ["Ik heb ___ zin.","no … at all",["helemaal geen"]],["Ik rook ___.","not anymore",["niet meer"]],
 ["Ze heeft ___ gezegd.","nothing",["niets","niks"]],["___ weet het.","nobody",["niemand"]],
 ["Hij gaat ___ op vakantie.","never",["nooit"]],["Ik heb ___ geld meer.","no",["geen"]]];
-function buildD(){
-  document.getElementById("p4q").innerHTML=D.map((q,i)=>{const p=q[0].split("___");
-    return `<div class="q"><div class="row nl">${p[0]}<input type="text" id="d${i}" style="width:140px" autocomplete="off" autocapitalize="off" spellcheck="false">${p[1]} <span style="color:var(--mute);font-style:normal">(${q[1]})</span></div><div class="fb" id="dfb${i}"></div></div>`}).join("");
-  D.forEach((q,i)=>document.getElementById("d"+i).addEventListener("keydown",e=>{if(e.key==="Enter")checkD(i)}));
-  document.getElementById("p4score").textContent="";}
-function checkD(i){const q=D[i],el=document.getElementById("d"+i),fb=document.getElementById("dfb"+i);
-  if(!el.value.trim()){el.className="";fb.textContent="";return null}
-  const ok=q[2].includes(norm(el.value));el.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
-  const ans=q[2].join(" / ");let s=q[0].replace("___","<b>"+q[2][0]+"</b>");if(s.startsWith("<b>"))s=s.replace(/<b>(.)/,(m,c)=>"<b>"+c.toUpperCase());
-  fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${s}</span>`+(q[2].length>1?` (also: ${ans})`:"");return ok}
-document.getElementById("p4check").onclick=()=>{let c=0,n=0;D.forEach((_,i)=>{const r=checkD(i);if(r!==null){n++;if(r)c++}});document.getElementById("p4score").textContent=`${c} / ${D.length} correct`+(n<D.length?` (${D.length-n} blank)`:"")};
-document.getElementById("p4reset").onclick=buildD;buildD();
-
-// Drill E
 const W3=["wel","niet","geen"],JA=["ja","jawel","nee"];
 const E=[["Ik heb geen kat, maar ___ een hond.","wel","contrast: geen … maar wel"],
 ["Hij komt vandaag niet, maar morgen ___.","wel","contrast: niet … maar wel"],
@@ -418,23 +373,7 @@ const E=[["Ik heb geen kat, maar ___ een hond.","wel","contrast: geen … maar w
 ["— Ben je moe? — ___, ik ben moe.","ja","yes to a positive question → ja",JA],
 ["— Heb je geen honger? — ___, ik heb geen honger.","nee","agreeing with the negative → nee",JA],
 ["— Hou je niet van kaas? — ___! Ik hou wel van kaas.","jawel","contradicting a negative question → jawel",JA]];
-let eS=0,eD=0;
-function buildE(){eS=0;eD=0;
-  document.getElementById("p5q").innerHTML=E.map((q,i)=>`<div class="q"><div class="nl">${q[0]}</div><div class="choice row" style="margin-top:6px">${(q[3]||W3).map(v=>`<button data-i="${i}" data-v="${v}">${v}</button>`).join("")}</div><div class="fb" id="efb${i}"></div></div>`).join("");
-  document.querySelectorAll("#p5q .choice button").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,q=E[i],wrap=b.parentElement;if(wrap.dataset.done)return;wrap.dataset.done=1;eD++;
-    const ok=b.dataset.v===q[1];if(ok)eS++;b.classList.add(ok?"ok":"bad");
-    if(!ok)wrap.querySelector(`[data-v="${q[1]}"]`).classList.add("ok");
-    let fill=q[1];if(/— ___/.test(q[0]))fill=fill[0].toUpperCase()+fill.slice(1);
-    const fb=document.getElementById("efb"+i);fb.className="fb "+(ok?"ok":"bad");
-    fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0].replace("___","<b>"+fill+"</b>")}</span> · ${q[2]}`;
-    document.getElementById("p5score").textContent=`${eS} / ${eD} correct`+(eD===E.length?" · done!":"");
-  });
-  document.getElementById("p5score").textContent="";}
-document.getElementById("p5reset").onclick=buildE;buildE();
-
-// Glossary
-const G=[
+const GLOSS=[
 ["de ontkenning","negation","grammar"],["geen","no, not a, not any","negation"],["niet","not","negation"],["nooit","never","negation"],
 ["niets / niks","nothing","negation"],["niemand","nobody, no one","negation"],["nergens","nowhere","negation"],["niet meer","no longer, not anymore","negation"],
 ["geen … meer","no more, not any more","negation"],["nog niet","not yet","negation"],["nog geen","no … yet","negation"],["ook niet / ook geen","not … either","negation"],
@@ -460,34 +399,144 @@ const G=[
 ["snel","fast","adjective"],["goed","good, well","adjective"],["klaar","ready, finished","adjective"],["waar","true","adjective"],["te laat","too late","adjective"],
 ["naar","to, towards","other"],["in","in","other"],["thuis","at home","other"],["omdat","because","other"],["maar","but","other"],["ook","also, too","other"],
 ["er","there","other"],["haar","her","pronoun"],["je (possessive)","your","pronoun"],["op","on","other"],["op vakantie","on holiday","other"],["meer","more","other"],["nog","still, yet","other"],["een","a, an","other"]];
-const cats=["all",...new Set(G.map(g=>g[2]))];let gCat="all";
-document.getElementById("gCats").innerHTML=cats.map(c=>`<button data-c="${c}" style="font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">${c}</button>`).join("");
-function renderG(){const t=norm(document.getElementById("gSearch").value);
-  document.querySelectorAll("#gCats button").forEach(b=>{const on=b.dataset.c===gCat;b.style.background=on?"var(--acc)":"var(--card)";b.style.color=on?"#fff":"var(--ink)"});
-  document.querySelector("#gTable tbody").innerHTML=G.filter(g=>(gCat==="all"||g[2]===gCat)&&(!t||g[0].toLowerCase().includes(t)||g[1].toLowerCase().includes(t)))
-   .sort((a,b)=>a[0].replace(/^(de|het) /,"").localeCompare(b[0].replace(/^(de|het) /,"")))
-   .map(g=>`<tr><td class="nl"><b>${g[0]}</b></td><td>${g[1]}</td><td style="color:var(--mute);font-size:13px">${g[2]}</td></tr>`).join("");}
-document.querySelectorAll("#gCats button").forEach(b=>b.onclick=()=>{gCat=b.dataset.c;renderG()});
-document.getElementById("gSearch").oninput=renderG;renderG();
-</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--mute:var(--vsoft);--line:var(--vline);--acc:var(--vacc);--acc2:var(--vfam);--ok:var(--vok);--okbg:var(--voks);--bad:var(--vbad);--badbg:var(--vbads)}
-.wrap>h1,.wrap>h1 *{color:#fff}
-.wrap>h1 .dt-o{color:var(--vacc)}
-.wrap>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
-.wrap>.sub,.wrap>.lede,.wrap>.eyebrow,.wrap>.sub *,.wrap>.lede *{color:var(--vhead)}
-.wrap>.lede a{color:#fff}
-nav#nav{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
-nav#nav button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
-nav#nav button:hover{background:rgba(255,255,255,.1)}
-nav#nav button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
-nav#nav button.on,nav#nav button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
-.wrap>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
-.wrap>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
-@media(max-width:600px){
-nav#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-nav#nav button{padding:10px 12px;font-size:14px}
-.wrap>section{border-radius:0 0 16px 16px}
+const fill=(q,a)=>q.replace(/(^|— )___/,(m,p)=>p+a.charAt(0).toUpperCase()+a.slice(1)).replace('___',a);
+const DRILLS=[
+ {key:'a',label:'Geen or niet?',make:()=>A.map(q=>({t:'mc',q:q[0],opts:['geen','niet'],a:q[1]==='geen'?0:1,why:q[2],whyAlways:true}))},
+ {key:'b',label:'Make it negative',make:()=>B.map(q=>({t:'gap',p:q[0],parts:[q[1]],wide:true,hint:'Type the whole sentence in the negative.',why:q[2]}))},
+ {key:'c',label:'Where does niet go?',make:()=>C.map(q=>({t:'slot',words:q[0],at:q[1],word:'niet',hint:'Tap the spot where niet belongs.',why:q[2]}))},
+ {key:'d',label:'Nooit, niemand, nergens…',make:()=>D.map(q=>{const p=q[0].split('___');return {t:'gap',parts:[p[0],q[2],p[1]],hint:'English: '+q[1]}})},
+ {key:'e',label:'Wel, niet or geen?',make:()=>E.map(q=>{const o=q[3]||W3;return {t:'mc',q:q[0],opts:o,a:o.indexOf(q[1]),show:fill(q[0],q[1]),why:q[2],whyAlways:true}})}
+];
+function renderList(){const q=norm($('q').value);const rows=REF.filter(r=>!q||norm(r.join(' ')).includes(q));
+  $('vt').innerHTML=rows.map(r=>'<tr><td class="nl">'+esc(r[0])+'</td><td class="nl">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')||'<tr><td colspan="3">Nothing found.</td></tr>';
+  $('vcount').textContent=rows.length+(rows.length===1?' example':' examples');}
+setTimeout(()=>{$('q').addEventListener('input',renderList);renderList()});
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
 }
 
-.wrap{max-width:1180px!important;padding-inline:max(4vw,14px)!important}</style></body>
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+</body>
 </html>

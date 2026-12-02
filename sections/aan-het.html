@@ -2,153 +2,247 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dutch teacher: zijn + aan het + infinitief</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zijn + aan het</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{
-  --bg:#fbf8f3; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#e7e1d7;
-  --accent:#e2621b; --accent-soft:#fdeee4; --ok:#1f8a4c; --ok-soft:#e5f5ec; --bad:#c2352b; --bad-soft:#fbe9e7;
-  --blue:#2457a6; --blue-soft:#e8eef9;
-}
-@media (prefers-color-scheme: dark){
-  :root{--bg:#16181c; --card:#1f2227; --ink:#eceff3; --muted:#a0a7b1; --line:#30343b;
-  --accent:#ff8a4c; --accent-soft:#3a2619; --ok:#4cc27f; --ok-soft:#173023; --bad:#ff7a6e; --bad-soft:#3a1d1a; --blue:#7fa6ea; --blue-soft:#1d2a40;}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.15;margin:0 0 6px}
-h2{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin:0 0 12px}
-h3{font-size:1rem;margin:20px 0 6px}
-.sub{color:var(--muted);margin:0 0 22px}
-.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
-.chip{padding:6px 12px;border-radius:999px;font-weight:600;font-size:.95rem}
-.c1{background:var(--blue-soft);color:var(--blue)}
-.c2{background:var(--accent-soft);color:var(--accent)}
-.c3{background:var(--ok-soft);color:var(--ok)}
-.plus{color:var(--muted);font-weight:600}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line)}
-nav button{background:none;border:0;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
-.ex{margin:6px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
-.ex .en{display:block;color:var(--muted);font-size:.88rem}
-.z{color:var(--blue);font-weight:600}.a{color:var(--accent);font-weight:600}.i{color:var(--ok);font-weight:600}
-.no{border-left-color:var(--bad);background:var(--bad-soft)}
-.tip{background:var(--blue-soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.95rem}
-.q{font-size:1.15rem;margin:4px 0 14px}
-.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin-bottom:8px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.bar>div{height:100%;background:var(--accent);transition:width .3s}
-input[type=text]{width:100%;font:inherit;font-size:1.05rem;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input[type=text]:focus{outline:none;border-color:var(--accent)}
-.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.opts{display:flex;gap:8px;flex-wrap:wrap}
-.opt{font:inherit;font-size:1.05rem;padding:10px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-width:70px}
-.opt:hover{border-color:var(--accent)}
-.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
-.fb.ok{display:block;background:var(--ok-soft);color:var(--ok)}
-.fb.bad{display:block;background:var(--bad-soft);color:var(--bad)}
-.fb small{display:block;color:var(--ink);opacity:.85;margin-top:4px;font-size:.92rem}
-.slot{min-height:54px;border:1.5px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.tile{font:inherit;padding:7px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
-.tile:hover{border-color:var(--accent)}
-.prefix{color:var(--muted);font-style:italic}
-.done{text-align:center;padding:20px 0}
-.done .big{font-family:Fraunces,serif;font-size:2.4rem;color:var(--accent)}
-.hide{display:none}
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1><span class="dt-o">Zijn + aan het</span></h1>
-  <p class="sub">Zijn + aan het + infinitive: the Dutch way to say you're <em>in the middle of</em> doing something.</p>
-  <div class="formula">
-    <span class="chip c1">zijn (conjugated)</span><span class="plus">+</span>
-    <span class="chip c2">aan het</span><span class="plus">+</span>
-    <span class="chip c3">infinitive (at the end)</span>
+<header>
+  <h1>Zijn + aan het</h1>
+  <p class="sub">Zijn + aan het + infinitive: the Dutch way to say you’re <i>in the middle of</i> doing something, as in <span class="nl">Ik ben aan het koken</span>. How to build it, where words go, when not to use it, practice drills and a verb list.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-order" aria-controls="order" aria-selected="false">2 · Word order</button>
+  <button role="tab" id="t-when" aria-controls="when" aria-selected="false">3 · When not to use it</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">4 · Practise</button>
+  <button role="tab" id="t-list" aria-controls="list" aria-selected="false">5 · Verb list</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Busy doing something</h2>
+      <p>It stresses that an action is <b>ongoing right now</b>, or was ongoing at a moment in the past, like English <i>“I am cooking”</i>.</p>
+      <div class="formula"><span class="chip">zijn (conjugated)</span><span class="op">+</span><span class="chip p">aan het</span><span class="op">+</span><span class="chip">infinitive (at the end)</span></div>
+    </div>
+    <div>
+      <ul class="ex">
+        <li><span class="nl">Ik <span class="pt">ben aan het</span> koken.</span><small>I’m cooking (right now).</small></li>
+        <li><span class="nl">Het <span class="pt">is aan het</span> regenen.</span><small>It’s raining.</small></li>
+        <li><span class="nl">Ik <span class="pt">was aan het</span> fietsen toen het begon te regenen.</span><small>I was cycling when it started to rain.</small></li>
+      </ul>
+    </div>
   </div>
-
-  <nav id="tabs">
-    <button data-t="learn" class="on">Learn</button>
-    <button data-t="forms">1 · Forms of zijn</button>
-    <button data-t="order">2 · Word order</button>
-    <button data-t="rewrite">3 · Rewrite</button>
-    <button data-t="judge">4 · Right or wrong?</button>
-  </nav>
-
-  <!-- LEARN -->
-  <section id="learn">
+  <div class="grid">
     <div class="card">
-      <h2>What it means</h2>
-      <p>It stresses that an action is <strong>ongoing right now</strong> (or was ongoing at a moment in the past), like English <em>“I am cooking”</em>.</p>
-      <div class="ex"><span class="z">Ik ben</span> <span class="a">aan het</span> <span class="i">koken</span>.<span class="en">I'm cooking (right now).</span></div>
-      <div class="tip">Dutch present tense alone can also mean “I'm cooking”: <em>Ik kook</em> is fine. <em>Aan het</em> just makes the “in progress” idea explicit. Use it when you want to emphasise that something is happening at this moment.</div>
-    </div>
-
-    <div class="card">
-      <h2>Step 1: conjugate zijn</h2>
+      <h3>Step 1: conjugate zijn</h3>
       <table>
-        <tr><th>Subject</th><th>Present</th><th>Past</th></tr>
-        <tr><td>ik</td><td>ben</td><td>was</td></tr>
-        <tr><td>jij / je</td><td>bent <span style="color:var(--muted)">(ben jij? in questions)</span></td><td>was</td></tr>
-        <tr><td>u</td><td>bent</td><td>was</td></tr>
-        <tr><td>hij / zij / het</td><td>is</td><td>was</td></tr>
-        <tr><td>wij / jullie / zij</td><td>zijn</td><td>waren</td></tr>
+        <thead><tr><th>Subject</th><th>Present</th><th>Past</th></tr></thead>
+        <tbody>
+          <tr><td>ik</td><td class="nl">ben</td><td class="nl">was</td></tr>
+          <tr><td>jij / je</td><td class="nl">bent <span class="muted">(ben jij? in questions)</span></td><td class="nl">was</td></tr>
+          <tr><td>u</td><td class="nl">bent</td><td class="nl">was</td></tr>
+          <tr><td>hij / zij / het</td><td class="nl">is</td><td class="nl">was</td></tr>
+          <tr><td>wij / jullie / zij</td><td class="nl">zijn</td><td class="nl">waren</td></tr>
+        </tbody>
       </table>
-      <div class="ex"><span class="z">Ik was</span> <span class="a">aan het</span> <span class="i">fietsen</span> toen het begon te regenen.<span class="en">I was cycling when it started to rain.</span></div>
     </div>
-
     <div class="card">
-      <h2>Step 2: where things go</h2>
-      <h3>Objects go <em>before</em> “aan het”</h3>
-      <div class="ex"><span class="z">Ik ben</span> een boek <span class="a">aan het</span> <span class="i">lezen</span>.<span class="en">I'm reading a book.</span></div>
-      <div class="ex no">✗ Ik ben aan het lezen een boek.</div>
-
-      <h3>Separable verbs stay in one piece</h3>
-      <div class="ex"><span class="z">Hij is</span> zijn kamer <span class="a">aan het</span> <span class="i">opruimen</span>.<span class="en">He's tidying his room. (opruimen, not ruimen … op)</span></div>
-
-      <h3>Reflexive pronouns also go before “aan het”</h3>
-      <div class="ex"><span class="z">Wij zijn</span> ons <span class="a">aan het</span> <span class="i">omkleden</span>.<span class="en">We're getting changed.</span></div>
-
-      <h3>Questions: zijn moves to the front</h3>
-      <div class="ex">Wat <span class="z">ben</span> je <span class="a">aan het</span> <span class="i">doen</span>?<span class="en">What are you doing?</span></div>
-
-      <h3>Subordinate clauses: zijn goes to the very end</h3>
-      <div class="ex">Ik bel later, omdat ik <span class="a">aan het</span> <span class="i">werken</span> <span class="z">ben</span>.<span class="en">I'll call later, because I'm working.</span></div>
+      <h3>Step 2: aan het + infinitive</h3>
+      <p><span class="nl">aan het</span> never changes, and the verb goes to the end as an <b>infinitive</b> (the dictionary form).</p>
+      <ul class="ex">
+        <li><span class="nl">Wij <span class="pt">zijn</span> aan het <span class="pt">eten</span>.</span><small>We’re eating.</small></li>
+        <li><span class="nl">Jullie <span class="pt">waren</span> aan het <span class="pt">spelen</span>.</span><small>You were playing.</small></li>
+      </ul>
     </div>
-
     <div class="card">
-      <h2>When <em>not</em> to use it</h2>
-      <p>Only use it for <strong>activities</strong>. Verbs that describe a state, possession or feeling don't take <em>aan het</em>:</p>
-      <p><em>weten, kennen, hebben, zijn, houden van, willen, begrijpen, bezitten…</em></p>
-      <div class="ex no">✗ Ik ben het antwoord aan het weten.</div>
-      <div class="ex">✓ Ik <strong>weet</strong> het antwoord.</div>
-      <div class="tip"><strong>Related pattern:</strong> when a body position matters, Dutch often uses <em>zitten / staan / liggen / lopen + te + infinitief</em> instead: <em>Ik <strong>zit te</strong> lezen</em> (I'm sitting reading), <em>Hij <strong>ligt te</strong> slapen</em>.</div>
+      <h3>Do I need it?</h3>
+      <p>The plain present tense can also mean “I’m cooking”: <span class="nl">Ik kook</span> is fine. <i>Aan het</i> makes the “in progress” idea explicit. Use it when you want to stress that something is happening <b>at this moment</b>.</p>
     </div>
-    <div class="row"><button class="btn" onclick="go('forms')">Start practising →</button></div>
-  </section>
+  </div>
+  <div class="row"><button class="btn" data-go="order">Next: word order →</button></div>
+</section>
 
-  <section id="forms" class="hide"><div class="card" id="formsBox"></div></section>
-  <section id="order" class="hide"><div class="card" id="orderBox"></div></section>
-  <section id="rewrite" class="hide"><div class="card" id="rewriteBox"></div></section>
-  <section id="judge" class="hide"><div class="card" id="judgeBox"></div></section>
+<section class="panel" id="order" role="tabpanel" aria-labelledby="t-order" hidden>
+  <h2>Where things go</h2>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Objects go before aan het</h3>
+      <ul class="ex"><li><span class="nl">Ik ben <span class="pt">een boek</span> aan het lezen.</span><small>I’m reading a book.</small></li><li><span class="nl no">Ik ben aan het lezen een boek.</span></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Separable verbs stay in one piece</h3>
+      <ul class="ex"><li><span class="nl">Hij is zijn kamer aan het <span class="pt">opruimen</span>.</span><small>He’s tidying his room. (opruimen, not ruimen … op)</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Reflexive pronouns go before aan het too</h3>
+      <ul class="ex"><li><span class="nl">Wij zijn <span class="pt">ons</span> aan het omkleden.</span><small>We’re getting changed.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Questions: zijn moves to the front</h3>
+      <ul class="ex"><li><span class="nl">Wat <span class="pt">ben</span> je aan het doen?</span><small>What are you doing?</small></li></ul></div></div>
+    <div class="card rule"><span class="n">5</span><div><h3>Subordinate clauses: zijn goes to the very end</h3>
+      <ul class="ex"><li><span class="nl">Ik bel later, omdat ik aan het werken <span class="pt">ben</span>.</span><small>I’ll call later, because I’m working.</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="when">Next: when not to use it →</button></div>
+</section>
+
+<section class="panel" id="when" role="tabpanel" aria-labelledby="t-when" hidden>
+  <h2>Only for activities</h2>
+  <p>Verbs that describe a <b>state</b>, <b>possession</b> or <b>feeling</b> don’t take <i>aan het</i>. Use the normal present tense instead.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Not with these</h3>
+      <p class="nl">weten, kennen, hebben, zijn, houden van, willen, begrijpen, bezitten…</p>
+      <ul class="ex">
+        <li><span class="nl no">Ik ben het antwoord aan het weten.</span></li>
+        <li><span class="nl">Ik <span class="pt">weet</span> het antwoord.</span><small>I know the answer.</small></li>
+        <li><span class="nl">Hij <span class="pt">houdt</span> van chocola.</span><small>He loves chocolate. (not: is aan het houden)</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Related: zitten / staan / liggen / lopen + te</h3>
+      <p>When the body position matters, Dutch often uses a position verb + <b>te</b> + infinitive instead:</p>
+      <ul class="ex">
+        <li><span class="nl">Ik <span class="pt">zit te</span> lezen.</span><small>I’m (sitting) reading.</small></li>
+        <li><span class="nl">Hij <span class="pt">ligt te</span> slapen.</span><small>He’s (lying) asleep.</small></li>
+      </ul>
+      <p class="muted" style="margin-top:8px">More on this in the lesson <b>Zitten, staan, liggen</b>.</p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has up to 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="list" role="tabpanel" aria-labelledby="t-list" hidden>
+  <h2>Which verbs work with aan het?</h2>
+  <p class="muted"><span class="tag">activity</span> works with aan het · <span class="tag b">state</span> use the normal present tense instead</p>
+  <input class="search" id="q" type="search" placeholder="Search in Dutch or English…" aria-label="Search verbs">
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Infinitive</th><th>English</th><th>Type</th><th>Example</th></tr></thead>
+    <tbody id="vt"></tbody>
+  </table></div>
+  <p class="muted" id="vcount"></p>
+</section>
 </div>
 
 <script>
-const norm = s => s.toLowerCase().replace(/[.,!?¿¡"“”]/g,'').replace(/\s+/g,' ').trim();
-const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-
-// ---------- DATA ----------
-const FORMS = [
+{
+const FORMS=[
   {q:"Ik ___ aan het koken.", a:["ben"], opts:["ben","bent","is","zijn"]},
   {q:"Jij ___ aan het slapen.", a:["bent"], opts:["ben","bent","is","zijn"]},
   {q:"___ jij aan het werken?", a:["Ben"], opts:["Ben","Bent","Is","Zijn"], why:"With inversion (verb before jij/je) the -t drops: ben jij."},
@@ -160,8 +254,7 @@ const FORMS = [
   {q:"Toen je belde, ___ wij aan het eten.", a:["waren"], opts:["was","zijn","waren","waart"], why:"Past tense plural: wij waren."},
   {q:"Ze belt later, omdat ze aan het werken ___.", a:["is"], opts:["is","zijn","ben","heeft"], why:"In an omdat-clause zijn goes to the end, but the form stays the same: ze … is."},
 ];
-
-const ORDER = [
+const ORDER=[
   {pre:"", words:"Ik ben een boek aan het lezen", en:"I'm reading a book."},
   {pre:"", words:"Wat ben je aan het doen", en:"What are you doing?", q:true},
   {pre:"", words:"Ze waren de keuken aan het schoonmaken", en:"They were cleaning the kitchen."},
@@ -170,8 +263,7 @@ const ORDER = [
   {pre:"", words:"Wij zijn ons aan het omkleden", en:"We're getting changed."},
   {pre:"", words:"Mijn buren zijn aan het verhuizen", en:"My neighbours are moving house."},
 ];
-
-const REWRITE = [
+const REWRITE=[
   {from:"Ik werk.", a:["Ik ben aan het werken"]},
   {from:"We koken.", a:["We zijn aan het koken","Wij zijn aan het koken"]},
   {from:"Zij leest een krant.", a:["Zij is een krant aan het lezen","Ze is een krant aan het lezen"], why:"The object (een krant) goes before aan het."},
@@ -181,8 +273,7 @@ const REWRITE = [
   {from:"Jullie spelen buiten.", a:["Jullie zijn buiten aan het spelen","Jullie zijn aan het spelen buiten"], why:"Most natural: Jullie zijn buiten aan het spelen."},
   {from:"Ik bel haar niet, omdat ze studeert.", a:["Ik bel haar niet, omdat ze aan het studeren is","Ik bel haar niet omdat ze aan het studeren is"], why:"Subordinate clause: zijn moves to the very end."},
 ];
-
-const JUDGE = [
+const JUDGE=[
   {s:"Het is aan het regenen.", ok:true, why:"Raining is an ongoing activity, so this is perfect."},
   {s:"Ik ben het antwoord aan het weten.", ok:false, why:"Weten is a state, not an activity → Ik weet het antwoord."},
   {s:"We zijn aan het verhuizen.", ok:true, why:"Moving house is an activity in progress."},
@@ -194,145 +285,155 @@ const JUDGE = [
   {s:"Ik was aan het douchen toen je belde.", ok:true, why:"Past progressive with was. Correct."},
   {s:"Hij is moe aan het zijn.", ok:false, why:"Zijn itself never takes aan het → Hij is moe."},
 ];
+const DRILLS=[
+ {key:'forms',label:'Forms of zijn',make:()=>FORMS.map(q=>({t:'mc',q:q.q,opts:q.opts,a:q.opts.indexOf(q.a[0]),why:q.why||''}))},
+ {key:'order',label:'Word order',make:()=>ORDER.map(q=>({t:'order',pre:q.pre,tokens:q.words.split(' '),end:q.q?'?':'.',hint:'Build the sentence: '+q.en}))},
+ {key:'rewrite',label:'Rewrite with aan het',make:()=>REWRITE.map(q=>({t:'gap',p:q.from,parts:[q.a],wide:true,hint:'Rewrite the sentence with zijn + aan het.',why:q.why||''}))},
+ {key:'judge',label:'Right or wrong?',make:()=>JUDGE.map(q=>({t:'mc',q:q.s,opts:['Correct','Wrong'],a:q.ok?0:1,show:q.s,why:q.why,whyAlways:true,hint:'Is this sentence correct?'}))}
+];
+// [infinitive, english, activity?, example]
+const VL=[
+['koken','to cook',1,'Ik ben aan het koken.'],['eten','to eat',1,'Wij zijn aan het eten.'],['werken','to work',1,'Hij is aan het werken.'],
+['lezen','to read',1,'Ze is een boek aan het lezen.'],['schrijven','to write',1,'Ik ben een mail aan het schrijven.'],['studeren','to study',1,'Ze is aan het studeren.'],
+['slapen','to sleep',1,'De baby is aan het slapen.'],['spelen','to play',1,'De kinderen zijn buiten aan het spelen.'],['fietsen','to cycle',1,'Ik was aan het fietsen.'],
+['regenen','to rain',1,'Het is aan het regenen.'],['sneeuwen','to snow',1,'Het is aan het sneeuwen.'],['douchen','to shower',1,'Ik was aan het douchen toen je belde.'],
+['schoonmaken','to clean',1,'Ze zijn de keuken aan het schoonmaken.'],['opruimen','to tidy up',1,'Hij is zijn kamer aan het opruimen.'],['verhuizen','to move house',1,'We zijn aan het verhuizen.'],
+['zich omkleden','to get changed',1,'We zijn ons aan het omkleden.'],['wachten','to wait',1,'Ik ben op de bus aan het wachten.'],['bellen','to phone',1,'Ze is met haar moeder aan het bellen.'],
+['doen','to do',1,'Wat ben je aan het doen?'],['leren','to learn',1,'Ik ben Nederlands aan het leren.'],
+['weten','to know (a fact)',0,'Ik weet het antwoord.'],['kennen','to know (a person, place)',0,'Ik ken haar.'],['hebben','to have',0,'Ze heeft een auto.'],
+['zijn','to be',0,'Hij is moe.'],['houden van','to love, like',0,'Hij houdt van chocola.'],['willen','to want',0,'Ik wil naar huis.'],
+['begrijpen','to understand',0,'Ik begrijp het.'],['bezitten','to own',0,'Ze bezit twee huizen.'],['kosten','to cost',0,'Het kost tien euro.'],['lijken op','to look like',0,'Hij lijkt op zijn vader.']
+];
+function renderList(){const q=norm($('q').value);const rows=VL.filter(r=>!q||norm(r[0]+' '+r[1]+' '+r[3]+' '+(r[2]?'activity':'state')).includes(q));
+  $('vt').innerHTML=rows.map(r=>'<tr><td class="nl">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+(r[2]?'<span class="tag">activity</span>':'<span class="tag b">state</span>')+'</td><td class="nl">'+esc(r[3])+'</td></tr>').join('')||'<tr><td colspan="4">No verbs found.</td></tr>';
+  $('vcount').textContent=rows.length+(rows.length===1?' verb':' verbs');}
+setTimeout(()=>{$('q').addEventListener('input',renderList);renderList()});
 
-// ---------- ENGINE ----------
-const state = {};
-function header(id, i, n){
-  return `<div class="prog"><span>Question ${Math.min(i+1,n)} of ${n}</span><span>Score: ${state[id].score}</span></div><div class="bar"><div style="width:${i/n*100}%"></div></div>`;
-}
-function finish(box, id, n, restart){
-  const s = state[id].score;
-  const msg = s===n ? "Perfect! 🎉" : s>=n*0.7 ? "Well done!" : "Keep practising, you can do it!";
-  box.innerHTML = `<div class="done"><div class="big">${s} / ${n}</div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" onclick="${restart}()">Try again</button></div></div>`;
-}
-function feedback(ok, right, why){
-  const cls = ok ? 'ok' : 'bad';
-  const head = ok ? '✓ Correct!' : `✗ Not quite. Answer: <strong>${esc(right)}</strong>`;
-  return `<div class="fb ${cls}">${head}${why?`<small>${esc(why)}</small>`:''}</div>`;
-}
 
-// 1 Forms
-function startForms(){ state.forms={i:0,score:0,items:shuffle(FORMS)}; renderForms(); }
-function renderForms(){
-  const box=document.getElementById('formsBox'), st=state.forms, n=st.items.length;
-  if(st.i>=n) return finish(box,'forms',n,'startForms');
-  const it=st.items[st.i];
-  box.innerHTML = `<h2>Pick the right form of zijn</h2>${header('forms',st.i,n)}
-  <p class="q">${esc(it.q).replace('___','<strong style="color:var(--accent)">___</strong>')}</p>
-  <div class="opts">${it.opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="fbF"></div>`;
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const ok = it.a.includes(b.textContent);
-    if(ok) st.score++;
-    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(it.a.includes(x.textContent)) x.style.borderColor='var(--ok)';});
-    if(!ok) b.style.borderColor='var(--bad)';
-    document.getElementById('fbF').innerHTML = feedback(ok, it.q.replace('___',it.a[0]), it.why) + `<div class="row"><button class="btn" id="nx">Next →</button></div>`;
-    document.getElementById('nx').onclick=()=>{st.i++;renderForms();};
-  });
-}
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 
-// 2 Order
-function startOrder(){ state.order={i:0,score:0,items:shuffle(ORDER)}; renderOrder(); }
-function renderOrder(){
-  const box=document.getElementById('orderBox'), st=state.order, n=st.items.length;
-  if(st.i>=n) return finish(box,'order',n,'startOrder');
-  const it=st.items[st.i], words=it.words.split(' ');
-  let pool = shuffle(words.map((w,k)=>({w,k}))); if(pool.map(p=>p.w).join(' ')===it.words) pool=pool.reverse();
-  let picked=[];
-  const punct = it.q?'?':'.';
-  box.innerHTML = `<h2>Tap the words in the right order</h2>${header('order',st.i,n)}
-  <p class="q" style="color:var(--muted)">“${esc(it.en)}”</p>
-  <div class="slot" id="slot"></div><div class="slot" id="pool" style="border-style:solid;background:var(--bg)"></div>
-  <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="clr">Clear</button></div><div id="fbO"></div>`;
-  const draw=()=>{
-    document.getElementById('slot').innerHTML = (it.pre?`<span class="prefix">${esc(it.pre)}</span>`:'') + picked.map((p,j)=>`<button class="tile" data-j="${j}">${esc(p.w)}</button>`).join('') + (picked.length===words.length?`<span>${punct}</span>`:'');
-    document.getElementById('pool').innerHTML = pool.map((p,j)=>`<button class="tile" data-j="${j}">${esc(p.w)}</button>`).join('') || '<span style="color:var(--muted);font-size:.9rem">All words placed</span>';
-    document.querySelectorAll('#pool .tile').forEach(t=>t.onclick=()=>{picked.push(pool.splice(+t.dataset.j,1)[0]);draw();});
-    document.querySelectorAll('#slot .tile').forEach(t=>t.onclick=()=>{pool.push(picked.splice(+t.dataset.j,1)[0]);draw();});
-  };
-  draw();
-  document.getElementById('clr').onclick=()=>{pool=pool.concat(picked);picked=[];draw();};
-  document.getElementById('chk').onclick=()=>{
-    if(picked.length<words.length) return;
-    const ok = norm(picked.map(p=>p.w).join(' '))===norm(it.words);
-    if(ok) st.score++;
-    const full = (it.pre?it.pre+' ':'')+it.words+punct;
-    document.getElementById('chk').disabled=true; document.getElementById('clr').disabled=true;
-    document.getElementById('fbO').innerHTML = feedback(ok, full) + `<div class="row"><button class="btn" id="nx">Next →</button></div>`;
-    document.getElementById('nx').onclick=()=>{st.i++;renderOrder();};
-  };
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
 }
 
-// 3 Rewrite
-function startRewrite(){ state.rewrite={i:0,score:0,items:shuffle(REWRITE)}; renderRewrite(); }
-function renderRewrite(){
-  const box=document.getElementById('rewriteBox'), st=state.rewrite, n=st.items.length;
-  if(st.i>=n) return finish(box,'rewrite',n,'startRewrite');
-  const it=st.items[st.i];
-  box.innerHTML = `<h2>Rewrite with zijn + aan het</h2>${header('rewrite',st.i,n)}
-  <p class="q">${esc(it.from)}</p>
-  <input type="text" id="inp" placeholder="Type the progressive version…" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="skip">Show answer</button></div><div id="fbR"></div>`;
-  const inp=document.getElementById('inp'); inp.focus();
-  const check=(skipped)=>{
-    const ok = !skipped && it.a.some(a=>norm(a)===norm(inp.value));
-    if(ok) st.score++;
-    inp.disabled=true; document.getElementById('chk').disabled=true; document.getElementById('skip').disabled=true;
-    const punct = it.from.trim().endsWith('?')?'?':'.';
-    document.getElementById('fbR').innerHTML = feedback(ok, it.a[0]+punct, it.why) + `<div class="row"><button class="btn" id="nx">Next →</button></div>`;
-    const nx=document.getElementById('nx'); nx.focus(); nx.onclick=()=>{st.i++;renderRewrite();};
-  };
-  document.getElementById('chk').onclick=()=>{ if(inp.value.trim()) check(false); };
-  document.getElementById('skip').onclick=()=>check(true);
-  inp.onkeydown=e=>{ if(e.key==='Enter' && inp.value.trim()) check(false); };
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
 }
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
 
-// 4 Judge
-function startJudge(){ state.judge={i:0,score:0,items:shuffle(JUDGE)}; renderJudge(); }
-function renderJudge(){
-  const box=document.getElementById('judgeBox'), st=state.judge, n=st.items.length;
-  if(st.i>=n) return finish(box,'judge',n,'startJudge');
-  const it=st.items[st.i];
-  box.innerHTML = `<h2>Is this sentence correct?</h2>${header('judge',st.i,n)}
-  <p class="q">${esc(it.s)}</p>
-  <div class="opts"><button class="opt" data-v="1">✓ Correct</button><button class="opt" data-v="0">✗ Wrong</button></div><div id="fbJ"></div>`;
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const ok = (b.dataset.v==='1')===it.ok;
-    if(ok) st.score++;
-    box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-    b.style.borderColor = ok?'var(--ok)':'var(--bad)';
-    document.getElementById('fbJ').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok?'✓ Right!':'✗ Not quite.'} This sentence is <strong>${it.ok?'correct':'wrong'}</strong>.<small>${esc(it.why)}</small></div><div class="row"><button class="btn" id="nx">Next →</button></div>`;
-    document.getElementById('nx').onclick=()=>{st.i++;renderJudge();};
-  });
 }
-
-// ---------- TABS ----------
-const starters={forms:startForms,order:startOrder,rewrite:startRewrite,judge:startJudge};
-function go(t){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['learn','forms','order','rewrite','judge'].forEach(s=>document.getElementById(s).classList.toggle('hide',s!==t));
-  if(starters[t] && !state[t]) starters[t]();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--muted:var(--vsoft);--line:var(--vline);--accent:var(--vacc);--accent-soft:var(--vaccs);--ok:var(--vok);--ok-soft:var(--voks);--bad:var(--vbad);--bad-soft:var(--vbads);--blue:var(--vfam);--blue-soft:var(--vfams)}
-.wrap>h1,.wrap>h1 *{color:#fff}
-.wrap>h1 .dt-o{color:var(--vacc)}
-.wrap>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
-.wrap>.sub,.wrap>.lede,.wrap>.eyebrow,.wrap>.sub *,.wrap>.lede *{color:var(--vhead)}
-.wrap>.lede a{color:#fff}
-nav#tabs{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
-nav#tabs button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
-nav#tabs button:hover{background:rgba(255,255,255,.1)}
-nav#tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
-nav#tabs button.on,nav#tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
-.wrap>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
-.wrap>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
-@media(max-width:600px){
-nav#tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-nav#tabs button{padding:10px 12px;font-size:14px}
-.wrap>section{border-radius:0 0 16px 16px}
-}
-
-.wrap{max-width:1180px!important;padding-inline:max(4vw,14px)!important}</style></body>
+</body>
 </html>

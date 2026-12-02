@@ -2,216 +2,293 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voltooid tegenwoordige tijd</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--mute:#5f6670;--line:#e6e1da;--acc:#e8661c;--acc2:#1d4e89;--ok:#1f7a3a;--okbg:#e7f5ec;--bad:#b42318;--badbg:#fdecea}
-@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#eceff2;--mute:#a1a8b1;--line:#30353b;--acc:#f08a4b;--acc2:#7fb0ec;--ok:#5fcf85;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:28px;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 20px}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
-nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px;color:var(--acc2)}
-.formula{font-size:18px;text-align:center;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,transparent);margin:10px 0}
-.formula b{color:var(--acc)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-.nl{font-style:italic}
-.tip{border-left:3px solid var(--acc2);padding:6px 12px;margin:10px 0;color:var(--ink);background:color-mix(in srgb,var(--acc2) 7%,transparent);border-radius:0 8px 8px 0}
-.kof{font-weight:700;letter-spacing:.05em;color:var(--acc)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:640px){.grid2{grid-template-columns:1fr}}
-.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
-.pill.z{background:color-mix(in srgb,var(--acc) 22%,transparent)}
-input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
-input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--bad);background:var(--badbg)}
-.btn{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-.btn.sec{background:transparent;color:var(--acc)}
-.q{padding:10px 0;border-bottom:1px solid var(--line)}
-.q:last-child{border-bottom:0}
-.fb{font-size:14px;margin-top:4px;min-height:1em}
-.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
-.choice button{font:inherit;padding:6px 14px;margin-right:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.choice button.ok{background:var(--okbg);border-color:var(--ok)}.choice button.bad{background:var(--badbg);border-color:var(--bad)}
-.score{font-weight:600;color:var(--acc2)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.flash{text-align:center;padding:28px 10px}
-.flash .inf{font-size:32px;font-weight:700}
-.flash .meaning{color:var(--mute);margin-bottom:14px}
-.flash input{width:220px;font-size:18px;text-align:center}
-.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.filter input{width:100%}
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1><span class="dt-o">Voltooid tegenwoordige tijd</span></h1>
-<p class="sub">The present perfect (v.t.t., often called the <i>perfectum</i>), the default past tense in everyday Dutch: <span class="nl">ik heb gewerkt, ik ben gegaan</span>. Lesson, irregular verb list and four practice drills.</p>
-
-<nav id="nav">
-  <button data-s="lesson" class="on">1 · Lesson</button>
-  <button data-s="irreg">2 · Irregular verbs</button>
-  <button data-s="p1">Drill A · Regular</button>
-  <button data-s="p2">Drill B · hebben/zijn</button>
-  <button data-s="p3">Drill C · Irregular cards</button>
-  <button data-s="p4">Drill D · Sentences</button>
-  <button data-s="gloss">📖 Glossary</button>
+<header>
+  <h1>Voltooid tegenwoordige tijd</h1>
+  <p class="sub">The present perfect (v.t.t., often called the <i>perfectum</i>), the default past tense in everyday Dutch: <span class="nl">ik heb gewerkt</span>, <span class="nl">ik ben gegaan</span>. How to build it, hebben or zijn, practice drills, an irregular verb list and a glossary.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-hz" aria-controls="hz" aria-selected="false">2 · Hebben or zijn</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">3 · Practise</button>
+  <button role="tab" id="t-list" aria-controls="list" aria-selected="false">4 · Verb list</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">5 · Glossary</button>
 </nav>
 
-<!-- LESSON -->
-<section id="lesson" class="on">
-<div class="card">
-<h2>1. The formula</h2>
-<div class="formula">subject + <b>hebben / zijn</b> (conjugated, position 2) + … + <b>voltooid deelwoord</b> (at the end)</div>
-<p>Use it for completed actions, especially in speech. It's the default past tense in everyday Dutch (the <span class="nl">imperfectum</span>, <span class="nl">ik werkte</span>, is more for storytelling).</p>
-<table>
-<tr><th></th><th>hebben</th><th>zijn</th></tr>
-<tr><td>ik</td><td>heb</td><td>ben</td></tr>
-<tr><td>jij / u</td><td>hebt / heeft (u)</td><td>bent</td></tr>
-<tr><td>hij / zij / het</td><td>heeft</td><td>is</td></tr>
-<tr><td>wij / jullie / zij</td><td>hebben</td><td>zijn</td></tr>
-</table>
-<div class="tip">Inversion: <span class="nl">heb jij</span> → <span class="nl">heb je</span> (no -t), e.g. <span class="nl">Heb je gegeten?</span></div>
-</div>
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Helper verb + past participle</h2>
+      <p>Use it for completed actions, especially when talking. It is the default past tense in everyday Dutch; the simple past (<span class="nl">ik werkte</span>) is more for stories and descriptions.</p>
+      <div class="formula"><span class="chip">subject</span><span class="op">+</span><span class="chip p">hebben / zijn</span><span class="op">+ … +</span><span class="chip p">past participle</span></div>
+      <p class="muted">The helper verb is conjugated and comes second; the past participle (<i>voltooid deelwoord</i>) goes to the end.</p>
+    </div>
+    <div>
+      <ul class="ex">
+        <li><span class="nl">Ik <span class="pt">heb</span> gisteren hard <span class="pt">gewerkt</span>.</span><small>I worked hard yesterday.</small></li>
+        <li><span class="nl">We <span class="pt">zijn</span> naar Utrecht <span class="pt">gegaan</span>.</span><small>We went to Utrecht.</small></li>
+        <li><span class="nl"><span class="pt">Heb</span> je al <span class="pt">gegeten</span>?</span><small>Have you eaten yet?</small></li>
+      </ul>
+    </div>
+  </div>
 
-<div class="card">
-<h2>2. Regular verbs: ge- + stem + t/d</h2>
-<ol>
-<li>Find the stem: infinitive minus <b>-en</b>, then fix spelling (<span class="nl">maken → maak</span>, <span class="nl">zetten → zet</span>, <span class="nl">reizen → reis</span>, <span class="nl">leven → leef</span>).</li>
-<li>Add <b>ge-</b> in front.</li>
-<li>Add <b>-t</b> or <b>-d</b>: look at the last letter of the stem <i>before</i> any v→f / z→s change. If it's in <span class="kof">'t KoFSCHiP</span> (t, k, f, s, ch, p) → <b>-t</b>. Otherwise → <b>-d</b>.</li>
-<li>Stem already ends in t or d? Add nothing extra.</li>
-</ol>
-<table>
-<tr><th>Infinitive</th><th>Stem</th><th>Participle</th><th>Why</th></tr>
-<tr><td>werken</td><td>werk</td><td><b>gewerkt</b></td><td>k → -t</td></tr>
-<tr><td>fietsen</td><td>fiets</td><td><b>gefietst</b></td><td>s → -t</td></tr>
-<tr><td>wonen</td><td>woon</td><td><b>gewoond</b></td><td>n → -d</td></tr>
-<tr><td>leren</td><td>leer</td><td><b>geleerd</b></td><td>r → -d</td></tr>
-<tr><td>reizen</td><td>reis</td><td><b>gereisd</b></td><td>original z → -d</td></tr>
-<tr><td>leven</td><td>leef</td><td><b>geleefd</b></td><td>original v → -d</td></tr>
-<tr><td>wachten</td><td>wacht</td><td><b>gewacht</b></td><td>ends in t: nothing added</td></tr>
-<tr><td>antwoorden</td><td>antwoord</td><td><b>geantwoord</b></td><td>ends in d: nothing added</td></tr>
-</table>
-<h3>No ge- with unstressed prefixes</h3>
-<p><b>be-, ge-, her-, ver-, ont-, er-</b> → no extra ge-: <span class="nl">betalen → betaald, vertellen → verteld, herhalen → herhaald, ontmoeten → ontmoet, gebeuren → gebeurd</span>.</p>
-<h3>Separable verbs: ge- goes in the middle</h3>
-<p><span class="nl">opbellen → op<b>ge</b>beld, meenemen → mee<b>ge</b>nomen, afmaken → af<b>ge</b>maakt, opstaan → op<b>ge</b>staan</span></p>
-</div>
-
-<div class="card">
-<h2>3. hebben or zijn?</h2>
-<p>Most verbs take <b>hebben</b>. Use <b>zijn</b> for:</p>
-<div class="grid2">
-<div><h3>Change of place (with direction)</h3><span class="nl">gaan, komen, vertrekken, vallen, verhuizen, aankomen</span></div>
-<div><h3>Change of state</h3><span class="nl">worden, beginnen, sterven, groeien, stijgen, gebeuren, trouwen, vergeten*</span></div>
-<div><h3>Plus these two</h3><span class="nl">zijn → ik ben geweest<br>blijven → ik ben gebleven</span></div>
-<div><h3>Motion verbs: it depends</h3><span class="nl">lopen, fietsen, zwemmen, rijden, vliegen</span>: <b>hebben</b> for the activity, <b>zijn</b> with a destination.</div>
-</div>
-<div class="tip"><span class="nl">Ik <b>heb</b> een uur gefietst.</span> (activity) vs. <span class="nl">Ik <b>ben</b> naar huis gefietst.</span> (to a destination)</div>
-<p style="font-size:14px;color:var(--mute)">* <span class="nl">Ik ben zijn naam vergeten</span> (slipped my mind) is standard; <span class="nl">ik heb … vergeten</span> appears for leaving something behind.</p>
-</div>
-
-<div class="card">
-<h2>4. Word order</h2>
-<table>
-<tr><th>Clause</th><th>Example</th></tr>
-<tr><td>Main</td><td class="nl">Ik <b>heb</b> gisteren een boek <b>gelezen</b>.</td></tr>
-<tr><td>Inversion</td><td class="nl">Gisteren <b>heb</b> ik een boek <b>gelezen</b>.</td></tr>
-<tr><td>Question</td><td class="nl"><b>Heb</b> je het boek <b>gelezen</b>?</td></tr>
-<tr><td>Subordinate</td><td class="nl">…omdat ik een boek <b>heb gelezen</b> / <b>gelezen heb</b>.</td></tr>
-</table>
-</div>
-
-<div class="card">
-<h2>5. Irregular verbs: the patterns</h2>
-<p>Strong verbs end in <b>-en</b> and usually change vowel. Learn them in groups:</p>
-<table>
-<tr><th>Vowel change</th><th>Examples</th></tr>
-<tr><td>ij → ee</td><td class="nl">schrijven → geschreven, blijven → gebleven, kijken → gekeken, rijden → gereden, krijgen → gekregen</td></tr>
-<tr><td>ie / ui → oo</td><td class="nl">kiezen → gekozen, vliegen → gevlogen, sluiten → gesloten, schieten → geschoten, verliezen → verloren</td></tr>
-<tr><td>i → o</td><td class="nl">drinken → gedronken, zingen → gezongen, vinden → gevonden, beginnen → begonnen</td></tr>
-<tr><td>e → o</td><td class="nl">helpen → geholpen, sterven → gestorven, zwemmen → gezwommen, nemen → genomen, spreken → gesproken</td></tr>
-<tr><td>vowel unchanged</td><td class="nl">lezen → gelezen, geven → gegeven, slapen → geslapen, lopen → gelopen, vallen → gevallen, komen → gekomen</td></tr>
-<tr><td>-cht (mixed)</td><td class="nl">kopen → gekocht, zoeken → gezocht, denken → gedacht, brengen → gebracht</td></tr>
-<tr><td>truly irregular</td><td class="nl">zijn → geweest, hebben → gehad, doen → gedaan, gaan → gegaan, staan → gestaan, zien → gezien, eten → gegeten</td></tr>
-</table>
-<p style="margin-top:12px">Full searchable list in tab <b>2 · Irregular verbs</b>.</p>
-</div>
+  <div class="grid">
+    <div class="card">
+      <h3>Conjugating the helper verbs</h3>
+      <table>
+        <thead><tr><th></th><th>hebben</th><th>zijn</th></tr></thead>
+        <tbody>
+          <tr><td>ik</td><td class="nl">heb</td><td class="nl">ben</td></tr>
+          <tr><td>jij / u</td><td class="nl">hebt · heeft (u)</td><td class="nl">bent</td></tr>
+          <tr><td>hij / zij / het</td><td class="nl">heeft</td><td class="nl">is</td></tr>
+          <tr><td>wij / jullie / zij</td><td class="nl">hebben</td><td class="nl">zijn</td></tr>
+        </tbody>
+      </table>
+      <p class="tip">Inversion drops the -t: <span class="nl">heb jij</span> → <span class="nl">Heb je gegeten?</span></p>
+    </div>
+    <div class="card">
+      <h3>Regular verbs: ge- + stem + t or d</h3>
+      <ol class="steps">
+        <li>Find the stem: infinitive minus <b>-en</b>, fixing the spelling (<span class="nl">maken → maak</span>, <span class="nl">zetten → zet</span>, <span class="nl">reizen → reis</span>, <span class="nl">leven → leef</span>).</li>
+        <li>Put <b>ge-</b> in front.</li>
+        <li>Add <b>-t</b> if the last letter (before any v→f or z→s change) is in <b>’t kofschip</b> (t, k, f, s, ch, p); otherwise <b>-d</b>.</li>
+        <li>Stem already ends in t or d? Add nothing.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Examples</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Infinitive</th><th>Stem</th><th>Participle</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">werken</td><td>werk</td><td class="nl">gewerkt</td><td>k → -t</td></tr>
+          <tr><td class="nl">fietsen</td><td>fiets</td><td class="nl">gefietst</td><td>s → -t</td></tr>
+          <tr><td class="nl">wonen</td><td>woon</td><td class="nl">gewoond</td><td>n → -d</td></tr>
+          <tr><td class="nl">leren</td><td>leer</td><td class="nl">geleerd</td><td>r → -d</td></tr>
+          <tr><td class="nl">reizen</td><td>reis</td><td class="nl">gereisd</td><td>original z → -d</td></tr>
+          <tr><td class="nl">leven</td><td>leef</td><td class="nl">geleefd</td><td>original v → -d</td></tr>
+          <tr><td class="nl">wachten</td><td>wacht</td><td class="nl">gewacht</td><td>ends in t: nothing added</td></tr>
+          <tr><td class="nl">antwoorden</td><td>antwoord</td><td class="nl">geantwoord</td><td>ends in d: nothing added</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>No ge- after be-, ge-, her-, ver-, ont-, er-</h3>
+      <p>These prefixes are never stressed, so there is no extra ge-:</p>
+      <ul class="ex">
+        <li><span class="nl">betalen → betaald · vertellen → verteld</span></li>
+        <li><span class="nl">herhalen → herhaald · ontmoeten → ontmoet · gebeuren → gebeurd</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Separable verbs: ge- in the middle</h3>
+      <ul class="ex">
+        <li><span class="nl">opbellen → op<span class="pt">ge</span>beld</span></li>
+        <li><span class="nl">meenemen → mee<span class="pt">ge</span>nomen</span></li>
+        <li><span class="nl">afmaken → af<span class="pt">ge</span>maakt · opstaan → op<span class="pt">ge</span>staan</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Irregular verbs</h3>
+      <p>Strong verbs end in <b>-en</b> and often change their vowel: <span class="nl">schrijven → geschreven</span>, <span class="nl">drinken → gedronken</span>, <span class="nl">kopen → gekocht</span>. They come in patterns; see the <b>Verb list</b> tab.</p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="hz">Next: hebben or zijn →</button></div>
 </section>
 
-<!-- IRREGULAR LIST -->
-<section id="irreg">
-<div class="card">
-<h2>Irregular verb list</h2>
-<p class="sub" style="margin-bottom:10px"><span class="pill z">zijn</span> = takes zijn · <span class="pill">h/z</span> = hebben for activity, zijn with destination</p>
-<div class="filter"><input type="text" id="search" placeholder="Search Dutch or English…"></div>
-<table id="irregTable"><thead><tr><th>Infinitive</th><th>English</th><th>Participle</th><th>Aux</th></tr></thead><tbody></tbody></table>
-</div>
+<section class="panel" id="hz" role="tabpanel" aria-labelledby="t-hz" hidden>
+  <h2>Hebben or zijn?</h2>
+  <p>Most verbs take <b>hebben</b>. A smaller group takes <b>zijn</b>.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Change of place (with a direction)</h3><p class="nl">gaan, komen, vertrekken, vallen, verhuizen, aankomen</p>
+      <ul class="ex"><li><span class="nl">Ze <span class="pt">is</span> om acht uur <span class="pt">vertrokken</span>.</span><small>She left at eight.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Change of state</h3><p class="nl">worden, beginnen, sterven, groeien, stijgen, gebeuren, trouwen, vergeten*</p>
+      <ul class="ex"><li><span class="nl">Het <span class="pt">is</span> koud <span class="pt">geworden</span>.</span><small>It has turned cold.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Plus zijn and blijven</h3>
+      <ul class="ex"><li><span class="nl">Ik <span class="pt">ben</span> in Spanje <span class="pt">geweest</span>.</span><small>I have been to Spain.</small></li><li><span class="nl">We <span class="pt">zijn</span> thuis <span class="pt">gebleven</span>.</span><small>We stayed at home.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Motion verbs: it depends</h3><p><span class="nl">lopen, fietsen, zwemmen, rijden, vliegen</span>: <b>hebben</b> for the activity, <b>zijn</b> with a destination.</p>
+      <ul class="ex"><li><span class="nl">Ik <span class="pt">heb</span> een uur <span class="pt">gefietst</span>.</span><small>I cycled for an hour. (activity)</small></li><li><span class="nl">Ik <span class="pt">ben</span> naar huis <span class="pt">gefietst</span>.</span><small>I cycled home. (destination)</small></li></ul></div></div>
+  </div>
+  <p class="muted">* <span class="nl">Ik ben zijn naam vergeten</span> (it slipped my mind) is standard; <span class="nl">ik heb … vergeten</span> is used for leaving something behind.</p>
+  <div class="card">
+    <h3>Word order</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Clause</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Main clause</td><td class="nl">Ik <span class="pt">heb</span> gisteren een boek <span class="pt">gelezen</span>.</td></tr>
+        <tr><td>Inversion</td><td class="nl">Gisteren <span class="pt">heb</span> ik een boek <span class="pt">gelezen</span>.</td></tr>
+        <tr><td>Question</td><td class="nl"><span class="pt">Heb</span> je het boek <span class="pt">gelezen</span>?</td></tr>
+        <tr><td>Subordinate clause</td><td class="nl">…omdat ik een boek <span class="pt">heb gelezen</span> / <span class="pt">gelezen heb</span>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
 </section>
 
-<!-- DRILL A -->
-<section id="p1">
-<div class="card">
-<h2>Drill A · Build the regular participle</h2>
-<p class="sub">Type the voltooid deelwoord. Watch for 't kofschip, prefixes and separable verbs.</p>
-<div id="p1q"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="p1check">Check all</button><button class="btn sec" id="p1reset">Reset</button><span class="score" id="p1score"></span></div>
-</div>
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
 </section>
 
-<!-- DRILL B -->
-<section id="p2">
-<div class="card">
-<h2>Drill B · hebben or zijn?</h2>
-<p class="sub">Pick the auxiliary. The feedback shows the conjugated form.</p>
-<div id="p2q"></div>
-<div class="row" style="margin-top:12px"><button class="btn sec" id="p2reset">Reset</button><span class="score" id="p2score"></span></div>
-</div>
+<section class="panel" id="list" role="tabpanel" aria-labelledby="t-list" hidden>
+  <h2>Irregular verbs</h2>
+  <p class="muted">Strong verbs come in groups. Learning the pattern makes the list much shorter.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Vowel change</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>ij → ee</td><td class="nl">schrijven → geschreven, blijven → gebleven, kijken → gekeken, rijden → gereden, krijgen → gekregen</td></tr>
+      <tr><td>ie / ui → oo</td><td class="nl">kiezen → gekozen, vliegen → gevlogen, sluiten → gesloten, schieten → geschoten, verliezen → verloren</td></tr>
+      <tr><td>i → o</td><td class="nl">drinken → gedronken, zingen → gezongen, vinden → gevonden, beginnen → begonnen</td></tr>
+      <tr><td>e → o</td><td class="nl">helpen → geholpen, sterven → gestorven, zwemmen → gezwommen, nemen → genomen, spreken → gesproken</td></tr>
+      <tr><td>vowel unchanged</td><td class="nl">lezen → gelezen, geven → gegeven, slapen → geslapen, lopen → gelopen, vallen → gevallen, komen → gekomen</td></tr>
+      <tr><td>-cht (mixed)</td><td class="nl">kopen → gekocht, zoeken → gezocht, denken → gedacht, brengen → gebracht</td></tr>
+      <tr><td>truly irregular</td><td class="nl">zijn → geweest, hebben → gehad, doen → gedaan, gaan → gegaan, staan → gestaan, zien → gezien, eten → gegeten</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:22px">Search the list</h3>
+  <p class="muted"><span class="tag b">zijn</span> takes zijn · <span class="tag b">hebben/zijn</span> hebben for the activity, zijn with a destination · no tag: hebben</p>
+  <input class="search" id="q" type="search" placeholder="Search in Dutch or English…" aria-label="Search verbs">
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Infinitive</th><th>English</th><th>Past participle</th><th>Example</th></tr></thead>
+    <tbody id="vt"></tbody>
+  </table></div>
+  <p class="muted" id="vcount"></p>
 </section>
 
-<!-- DRILL C -->
-<section id="p3">
-<div class="card flash">
-<h2>Drill C · Irregular flashcards</h2>
-<p class="sub">Type the participle and press Enter. Missed verbs come back later.</p>
-<div class="inf" id="fcInf"></div>
-<div class="meaning" id="fcMean"></div>
-<div class="row" style="justify-content:center"><input type="text" id="fcIn" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="fcGo">Check</button></div>
-<div class="fb" id="fcFb" style="margin-top:10px"></div>
-<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" id="fcSkip">Show answer</button><span class="score" id="fcScore"></span></div>
-</div>
-</section>
-
-<!-- DRILL D -->
-<section id="p4">
-<div class="card">
-<h2>Drill D · Complete the sentence</h2>
-<p class="sub">Fill in the conjugated auxiliary and the participle of the verb in brackets.</p>
-<div id="p4q"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="p4check">Check all</button><button class="btn sec" id="p4reset">Reset</button><span class="score" id="p4score"></span></div>
-</div>
-</section>
-<!-- GLOSSARY -->
-<section id="gloss">
-<div class="card">
-<h2>Glossary</h2>
-<p class="sub" style="margin-bottom:10px">Every word used in the lesson and drills. Search in Dutch or English, or filter by type.</p>
-<div class="filter"><input type="text" id="gSearch" placeholder="Search…"></div>
-<div class="filter" id="gCats"></div>
-<table id="gTable"><thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead><tbody></tbody></table>
-</div>
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Glossary</h2>
+  <p class="muted">Every word used in the lesson and drills. Search in Dutch or English, or filter by type.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the glossary">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
 </section>
 </div>
 
 <script>
+{
 const IRR=[
 ["zijn","to be","geweest","z"],["hebben","to have","gehad","h"],["gaan","to go","gegaan","z"],["komen","to come","gekomen","z"],
 ["doen","to do","gedaan","h"],["staan","to stand","gestaan","h"],["zien","to see","gezien","h"],["eten","to eat","gegeten","h"],
@@ -227,28 +304,6 @@ const IRR=[
 ["laten","to let, leave","gelaten","h"],["vragen","to ask","gevraagd","h"],["zeggen","to say","gezegd","h"],["lachen","to laugh","gelachen","h"],
 ["breken","to break","gebroken","h"],["trekken","to pull","getrokken","h"]
 ];
-
-const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]$/,"");
-const auxLabel={h:'<span class="pill">hebben</span>',z:'<span class="pill z">zijn</span>',hz:'<span class="pill">h/z</span>'};
-
-// nav
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
-  window.scrollTo({top:0});
-  if(b.dataset.s==="p3")document.getElementById("fcIn").focus();
-});
-
-// irregular table
-function renderTable(f=""){
-  const t=norm(f);
-  document.querySelector("#irregTable tbody").innerHTML=[...IRR].sort((a,b)=>a[0].localeCompare(b[0]))
-   .filter(r=>!t||r[0].includes(t)||r[1].toLowerCase().includes(t)||r[2].includes(t))
-   .map(r=>`<tr><td class="nl">${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${auxLabel[r[3]]}</td></tr>`).join("");
-}
-renderTable();document.getElementById("search").oninput=e=>renderTable(e.target.value);
-
-// Drill A
 const A=[["werken","gewerkt","werk → k is in 't kofschip → -t"],["wonen","gewoond","woon → n → -d"],["maken","gemaakt","maak → k → -t"],
 ["leren","geleerd","leer → r → -d"],["fietsen","gefietst","fiets → s → -t"],["reizen","gereisd","original z (not s) → -d"],
 ["leven","geleefd","original v (not f) → -d"],["wachten","gewacht","stem ends in t → nothing added"],["antwoorden","geantwoord","stem ends in d → nothing added"],
@@ -256,19 +311,6 @@ const A=[["werken","gewerkt","werk → k is in 't kofschip → -t"],["wonen","ge
 ["verhuizen","verhuisd","ver- prefix → no ge-; original z → -d"],["herhalen","herhaald","her- prefix → no ge-"],["ontmoeten","ontmoet","ont- prefix, stem ends in t"],
 ["opbellen","opgebeld","separable: op + ge + beld"],["afmaken","afgemaakt","separable: af + ge + maakt"],["koken","gekookt","kook → k → -t"],
 ["horen","gehoord","hoor → r → -d"],["dansen","gedanst","dans → s → -t"],["studeren","gestudeerd","studeer → r → -d"],["stoppen","gestopt","stop → p → -t"]];
-function buildA(){
-  document.getElementById("p1q").innerHTML=A.map((q,i)=>`<div class="q"><div class="row"><span style="min-width:110px" class="nl"><b>${q[0]}</b></span><input type="text" id="a${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="fb" id="afb${i}"></div></div>`).join("");
-  A.forEach((q,i)=>document.getElementById("a"+i).addEventListener("keydown",e=>{if(e.key==="Enter")checkA(i)}));
-  document.getElementById("p1score").textContent="";
-}
-function checkA(i){const q=A[i],el=document.getElementById("a"+i),fb=document.getElementById("afb"+i);
-  if(!el.value.trim()){el.className="";fb.textContent="";return null}
-  const ok=norm(el.value)===q[1];el.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
-  fb.textContent=(ok?"✓ ":"✗ "+q[1]+" · ")+q[2];return ok}
-document.getElementById("p1check").onclick=()=>{let c=0,n=0;A.forEach((_,i)=>{const r=checkA(i);if(r!==null){n++;if(r)c++}});document.getElementById("p1score").textContent=`${c} / ${A.length} correct`+(n<A.length?` (${A.length-n} blank)`:"")};
-document.getElementById("p1reset").onclick=buildA;buildA();
-
-// Drill B
 const B=[["Ik ___ naar huis gelopen.","z","ben","destination (naar huis) → zijn"],["Ik ___ twee uur gelopen.","h","heb","activity, no destination → hebben"],
 ["Het concert ___ om acht uur begonnen.","z","is","beginnen → zijn"],["Hij ___ van de trap gevallen.","z","is","vallen → zijn"],
 ["Ik ___ mijn huiswerk gemaakt.","h","heb","most verbs → hebben"],["Jullie ___ te laat gekomen.","z","zijn","komen → zijn"],
@@ -278,44 +320,6 @@ const B=[["Ik ___ naar huis gelopen.","z","ben","destination (naar huis) → zij
 ["Ik ___ hem gisteren ontmoet.","h","heb","ontmoeten → hebben"],["Wat ___ er gebeurd?","z","is","gebeuren → zijn"],
 ["Wij ___ thuis gebleven.","z","zijn","blijven → zijn"],["Jij ___ veel gelachen.","h","hebt","lachen → hebben"],
 ["Ze ___ vorig jaar getrouwd.","z","zijn","trouwen → zijn"],["Ik ___ de hele nacht geslapen.","h","heb","slapen → hebben"]];
-let bScore=0,bDone=0;
-function buildB(){bScore=0;bDone=0;
-  document.getElementById("p2q").innerHTML=B.map((q,i)=>`<div class="q"><div class="nl">${q[0]}</div><div class="choice row" style="margin-top:6px"><button data-i="${i}" data-v="h">hebben</button><button data-i="${i}" data-v="z">zijn</button></div><div class="fb" id="bfb${i}"></div></div>`).join("");
-  document.querySelectorAll("#p2q .choice button").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,q=B[i],wrap=b.parentElement;if(wrap.dataset.done)return;wrap.dataset.done=1;bDone++;
-    const ok=b.dataset.v===q[1];if(ok)bScore++;b.classList.add(ok?"ok":"bad");
-    if(!ok)wrap.querySelector(`[data-v="${q[1]}"]`).classList.add("ok");
-    const fb=document.getElementById("bfb"+i);fb.className="fb "+(ok?"ok":"bad");
-    fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0].replace("___","<b>"+q[2]+"</b>")}</span> · ${q[3]}`;
-    document.getElementById("p2score").textContent=`${bScore} / ${bDone} correct`+(bDone===B.length?" · done!":"");
-  });
-  document.getElementById("p2score").textContent="";
-}
-document.getElementById("p2reset").onclick=buildB;buildB();
-
-// Drill C flashcards
-let deck=[],cur=null,fcRight=0,fcTotal=0,answered=false;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function nextCard(){if(!deck.length)deck=shuffle([...IRR]);cur=deck.shift();answered=false;
-  document.getElementById("fcInf").textContent=cur[0];document.getElementById("fcMean").textContent=cur[1];
-  const inp=document.getElementById("fcIn");inp.value="";inp.className="";document.getElementById("fcFb").innerHTML="";
-  document.getElementById("fcGo").textContent="Check";}
-function auxFull(a){return a==="z"?"ik ben":a==="h"?"ik heb":"ik heb / ben"}
-function checkCard(reveal){
-  if(answered){nextCard();document.getElementById("fcIn").focus();return}
-  const inp=document.getElementById("fcIn"),fb=document.getElementById("fcFb");
-  if(!reveal&&!inp.value.trim())return;
-  const ok=!reveal&&norm(inp.value)===cur[2];fcTotal++;if(ok)fcRight++;else deck.splice(Math.min(3,deck.length),0,cur);
-  inp.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
-  fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${auxFull(cur[3])} <b>${cur[2]}</b></span>`+(cur[3]==="hz"?" (zijn with a destination)":"");
-  answered=true;document.getElementById("fcGo").textContent="Next →";
-  document.getElementById("fcScore").textContent=`${fcRight} / ${fcTotal}`;
-}
-document.getElementById("fcIn").addEventListener("keydown",e=>{if(e.key==="Enter")checkCard(false)});
-document.getElementById("fcGo").onclick=()=>checkCard(false);document.getElementById("fcSkip").onclick=()=>checkCard(true);
-nextCard();
-
-// Drill D
 const D=[["Ik","gisteren pizza","eten","heb","gegeten"],["Wij","naar Utrecht","gaan","zijn","gegaan"],["Zij","de hele dag","werken","heeft","gewerkt"],
 ["Hij","om acht uur","vertrekken","is","vertrokken"],["Jullie","een mooie film","zien","hebben","gezien"],["De baby","lang","slapen","heeft","geslapen"],
 ["Mijn opa","vorig jaar","sterven","is","gestorven"],["We","samen koffie","drinken","hebben","gedronken"],["Het","koud","worden","is","geworden"],
@@ -323,19 +327,7 @@ const D=[["Ik","gisteren pizza","eten","heb","gegeten"],["Wij","naar Utrecht","g
 ["Wij","in 2020","verhuizen","zijn","verhuisd"],["Ik","het niet","begrijpen","heb","begrepen"],["Jij","naar Amsterdam","fietsen","bent","gefietst"],
 ["Ze","een lange brief","schrijven","heeft","geschreven"],["Ik","een week ziek","zijn","ben","geweest"],["Hij","zijn sleutels","verliezen","heeft","verloren"],
 ["Wij","dat boek al","lezen","hebben","gelezen"],["Jij","me goed","helpen","hebt","geholpen"]];
-function buildD(){
-  document.getElementById("p4q").innerHTML=D.map((q,i)=>`<div class="q"><div class="row nl">${q[0]} <input type="text" id="d${i}a" style="width:90px" autocomplete="off" autocapitalize="off" spellcheck="false"> ${q[1]} <input type="text" id="d${i}b" autocomplete="off" autocapitalize="off" spellcheck="false">. <span style="color:var(--mute)">(${q[2]})</span></div><div class="fb" id="dfb${i}"></div></div>`).join("");
-  document.getElementById("p4score").textContent="";
-}
-function checkD(i){const q=D[i],a=document.getElementById(`d${i}a`),b=document.getElementById(`d${i}b`),fb=document.getElementById("dfb"+i);
-  if(!a.value.trim()&&!b.value.trim()){fb.textContent="";a.className=b.className="";return null}
-  const oa=norm(a.value)===q[3],ob=norm(b.value)===q[4];a.className=oa?"ok":"bad";b.className=ob?"ok":"bad";
-  const ok=oa&&ob;fb.className="fb "+(ok?"ok":"bad");fb.innerHTML=(ok?"✓ ":"✗ ")+`<span class="nl">${q[0]} <b>${q[3]}</b> ${q[1]} <b>${q[4]}</b>.</span>`;return ok}
-document.getElementById("p4check").onclick=()=>{let c=0;D.forEach((_,i)=>{if(checkD(i))c++});document.getElementById("p4score").textContent=`${c} / ${D.length} correct`};
-document.getElementById("p4reset").onclick=buildD;buildD();
-
-// Glossary
-const G=[
+const GLOSS=[
 ["voltooid tegenwoordige tijd","present perfect tense (the perfectum)","grammar"],["voltooid deelwoord","past participle","grammar"],
 ["hulpwerkwoord","auxiliary verb (hebben / zijn)","grammar"],["werkwoord","verb","grammar"],["infinitief","infinitive (e.g. werken)","grammar"],
 ["stam","stem (e.g. werk)","grammar"],["regelmatig","regular","grammar"],["onregelmatig","irregular","grammar"],
@@ -368,36 +360,147 @@ const G=[
 ["mooi","beautiful, nice","other"],["nieuw","new","other"],["koud","cold","other"],["ziek","sick, ill","other"],["niet","not","other"],
 ["wat","what","other"],["er","there (in 'Wat is er gebeurd?')","other"],["omdat","because","other"],["een","a, an","other"],["de / het","the","other"]
 ];
-const known=new Set(G.map(g=>g[0]));
-IRR.forEach(r=>{if(!known.has(r[0]))G.push([r[0],r[1],"verb (irregular)"])});
-const cats=["all",...new Set(G.map(g=>g[2]))];let gCat="all";
-document.getElementById("gCats").innerHTML=cats.map(c=>`<button class="choice" data-c="${c}" style="font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">${c}</button>`).join("");
-function renderG(){const t=norm(document.getElementById("gSearch").value);
-  document.querySelectorAll("#gCats button").forEach(b=>{const on=b.dataset.c===gCat;b.style.background=on?"var(--acc)":"var(--card)";b.style.color=on?"#fff":"var(--ink)"});
-  document.querySelector("#gTable tbody").innerHTML=G.filter(g=>(gCat==="all"||g[2]===gCat)&&(!t||g[0].toLowerCase().includes(t)||g[1].toLowerCase().includes(t)))
-   .sort((a,b)=>a[0].replace(/^(de|het) /,"").localeCompare(b[0].replace(/^(de|het) /,"")))
-   .map(g=>`<tr><td class="nl"><b>${g[0]}</b></td><td>${g[1]}</td><td style="color:var(--mute);font-size:13px">${g[2]}</td></tr>`).join("");}
-document.querySelectorAll("#gCats button").forEach(b=>b.onclick=()=>{gCat=b.dataset.c;renderG()});
-document.getElementById("gSearch").oninput=renderG;renderG();
-</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css"><style id="dt-theme">:root:root:root:root{--bg:var(--vtint);--card:var(--vcard);--ink:var(--vink);--mute:var(--vsoft);--line:var(--vline);--acc:var(--vacc);--acc2:var(--vfam);--ok:var(--vok);--okbg:var(--voks);--bad:var(--vbad);--badbg:var(--vbads)}
-.wrap>h1,.wrap>h1 *{color:#fff}
-.wrap>h1 .dt-o{color:var(--vacc)}
-.wrap>h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:0;font-weight:700}
-.wrap>.sub,.wrap>.lede,.wrap>.eyebrow,.wrap>.sub *,.wrap>.lede *{color:var(--vhead)}
-.wrap>.lede a{color:#fff}
-nav#nav{display:flex;flex-wrap:wrap;gap:4px;border:0;background:transparent;padding:0;margin:20px 0 0;position:static;border-radius:0;box-shadow:none}
-nav#nav button{all:unset;cursor:pointer;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff;flex:none;margin:0}
-nav#nav button:hover{background:rgba(255,255,255,.1)}
-nav#nav button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
-nav#nav button.on,nav#nav button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
-.wrap>section{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
-.wrap>section .card{border-radius:16px;border:1px solid var(--vline);box-shadow:none}
-@media(max-width:600px){
-nav#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-nav#nav button{padding:10px 12px;font-size:14px}
-.wrap>section{border-radius:0 0 16px 16px}
+{const known=new Set(GLOSS.map(g=>g[0]));IRR.forEach(r=>{if(!known.has(r[0]))GLOSS.push([r[0],r[1],'verb (irregular)'])});}
+const AUX={h:'ik heb',z:'ik ben',hz:'ik heb / ik ben'};
+const DRILLS=[
+ {key:'reg',label:'Regular participles',make:()=>A.map(q=>({t:'gap',q:q[0],parts:[[q[1]]],hint:'Type the past participle.',why:q[2],whyAlways:true}))},
+ {key:'hz',label:'Hebben or zijn?',make:()=>B.map(q=>({t:'mc',q:q[0],opts:['hebben','zijn'],a:q[1]==='h'?0:1,show:q[0].replace('___',q[2]),why:q[3],whyAlways:true}))},
+ {key:'irr',label:'Irregular participles',make:()=>IRR.map(r=>({t:'gap',q:r[0],parts:[[r[2]]],hint:r[1],why:AUX[r[3]]+' '+r[2]+(r[3]==='hz'?' (zijn with a destination)':''),whyAlways:true}))},
+ {key:'sent',label:'Complete the sentence',make:()=>D.map(q=>({t:'gap',parts:[q[0]+' ',[q[3]],' '+q[1]+' ',[q[4]],'.'],hint:'Helper verb + past participle of '+q[2]}))}
+];
+// verb list
+const EXV={zijn:'Ik ben ziek geweest.',hebben:'Ik heb griep gehad.',gaan:'We zijn naar huis gegaan.',komen:'Ze is te laat gekomen.',eten:'Ik heb pizza gegeten.',drinken:'We hebben koffie gedronken.',lezen:'Ik heb dat boek gelezen.',schrijven:'Hij heeft een brief geschreven.',blijven:'Wij zijn thuis gebleven.',worden:'Het is koud geworden.',lopen:'Ik heb een uur gelopen. / Ik ben naar huis gelopen.',kopen:'Ze heeft een fiets gekocht.',vergeten:'Ik ben zijn naam vergeten.'};
+function renderList(){const q=norm($('q').value);const rows=[...IRR].sort((a,b)=>a[0].localeCompare(b[0])).filter(r=>!q||norm(r.join(' ')).includes(q));
+  const tag={z:' <span class="tag b">zijn</span>',hz:' <span class="tag b">hebben/zijn</span>',h:''};
+  $('vt').innerHTML=rows.map(r=>'<tr><td class="nl">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="nl">'+esc(r[2])+tag[r[3]]+'</td><td>'+esc(EXV[r[0]]||((r[3]==='z'?'ik ben ':'ik heb ')+r[2]))+'</td></tr>').join('')||'<tr><td colspan="4">No verbs found.</td></tr>';
+  $('vcount').textContent=rows.length+(rows.length===1?' verb':' verbs');}
+setTimeout(()=>{$('q').addEventListener('input',renderList);renderList()});
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
 }
 
-.wrap{max-width:1180px!important;padding-inline:max(4vw,14px)!important}</style></body>
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+</body>
 </html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onvoltooid verleden tijd</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Onvoltooid verleden tijd</h1>
+  <p class="sub">The simple past (o.v.t., also called the <i>imperfectum</i>): <span class="nl">ik werkte</span>, <span class="nl">ik ging</span>, <span class="nl">ik was</span>. How to form it, when Dutch speakers use it instead of the perfect, practice drills and a list of strong and irregular verbs.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Weak verbs</button>
+  <button role="tab" id="t-strong" aria-controls="strong" aria-selected="false">2 · Strong verbs</button>
+  <button role="tab" id="t-when" aria-controls="when" aria-selected="false">3 · When to use it</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">4 · Practise</button>
+  <button role="tab" id="t-list" aria-controls="list" aria-selected="false">5 · Verb list</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Regular (weak) verbs: stem + -te or -de</h2>
+      <p>Most verbs are <b>weak</b>: take the stem (the ik-form) and add <b>-te</b> for singular, <b>-ten</b> for plural. Some verbs take <b>-de / -den</b> instead.</p>
+      <p>Which one? Look at the <b>last letter of the stem</b>. If it is in <b>’t kofschip</b> (t, k, f, s, ch, p), add <b>-te</b>. Otherwise add <b>-de</b>.</p>
+    </div>
+    <div>
+      <div class="split" aria-label="t kofschip"><span class="chip p">’t</span><span class="chip p">k</span><span class="chip">o</span><span class="chip p">f</span><span class="chip p">s</span><span class="chip p">ch</span><span class="chip">i</span><span class="chip p">p</span></div>
+      <p class="muted" style="margin-top:8px">Only the consonants count: t, k, f, s, ch, p. Some books write <b>’t ex-kofschip</b> to add x (fixen → fixte).</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>-te / -ten</h3>
+      <table>
+        <thead><tr><th>Infinitive</th><th>Stem</th><th>ik, jij, hij</th><th>wij, jullie, zij</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">werken</td><td>werk</td><td class="nl">werkte</td><td class="nl">werkten</td></tr>
+          <tr><td class="nl">maken</td><td>maak</td><td class="nl">maakte</td><td class="nl">maakten</td></tr>
+          <tr><td class="nl">fietsen</td><td>fiets</td><td class="nl">fietste</td><td class="nl">fietsten</td></tr>
+          <tr><td class="nl">lachen</td><td>lach</td><td class="nl">lachte</td><td class="nl">lachten</td></tr>
+          <tr><td class="nl">stoppen</td><td>stop</td><td class="nl">stopte</td><td class="nl">stopten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>-de / -den</h3>
+      <table>
+        <thead><tr><th>Infinitive</th><th>Stem</th><th>ik, jij, hij</th><th>wij, jullie, zij</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">wonen</td><td>woon</td><td class="nl">woonde</td><td class="nl">woonden</td></tr>
+          <tr><td class="nl">spelen</td><td>speel</td><td class="nl">speelde</td><td class="nl">speelden</td></tr>
+          <tr><td class="nl">bellen</td><td>bel</td><td class="nl">belde</td><td class="nl">belden</td></tr>
+          <tr><td class="nl">leren</td><td>leer</td><td class="nl">leerde</td><td class="nl">leerden</td></tr>
+          <tr><td class="nl">horen</td><td>hoor</td><td class="nl">hoorde</td><td class="nl">hoorden</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Three traps</h3>
+      <div class="rule"><span class="n">1</span><div><p><b>v and z count as v and z</b>, even though the stem is spelled with f and s. Check the <i>infinitive</i>: <span class="nl">leven → leefde</span>, <span class="nl">verhuizen → verhuisde</span>, <span class="nl">reizen → reisde</span>.</p></div></div>
+      <div class="rule"><span class="n">2</span><div><p><b>Stem ends in t or d?</b> You still add -te or -de, so you get a double letter: <span class="nl">praten → praatte</span>, <span class="nl">antwoorden → antwoordde</span>.</p></div></div>
+      <div class="rule"><span class="n">3</span><div><p><b>One form for ik, jij, hij, u.</b> No -t for jij or hij in the past: <span class="nl">jij werkte</span>, <span class="nl">hij woonde</span>.</p></div></div>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="strong">Next: strong verbs →</button></div>
+</section>
+
+<section class="panel" id="strong" role="tabpanel" aria-labelledby="t-strong" hidden>
+  <h2>Strong and irregular verbs: a new vowel</h2>
+  <p>Many of the most common verbs are <b>strong</b>: the vowel changes and there is <b>no ending</b> in the singular. The plural adds <b>-en</b>. These have to be learned, but the most frequent twenty cover most of daily speech.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Singular: just the new form</h3>
+      <ul class="ex">
+        <li><span class="nl">Ik <span class="pt">ging</span> naar huis.</span><small>gaan · I went home.</small></li>
+        <li><span class="nl">Hij <span class="pt">kwam</span> te laat.</span><small>komen · He came late.</small></li>
+        <li><span class="nl">Jij <span class="pt">zag</span> het ook.</span><small>zien · You saw it too.</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plural: add -en (and mind the spelling)</h3>
+      <ul class="ex">
+        <li><span class="nl">gaf → <span class="pt">gaven</span></span><small>f becomes v</small></li>
+        <li><span class="nl">las → <span class="pt">lazen</span></span><small>s becomes z</small></li>
+        <li><span class="nl">nam → <span class="pt">namen</span> · zat → <span class="pt">zaten</span></span><small>normal spelling rules: open syllable or double consonant</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The big three</h3>
+      <table>
+        <thead><tr><th>Verb</th><th>Singular</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">zijn</td><td class="nl">was</td><td class="nl">waren</td></tr>
+          <tr><td class="nl">hebben</td><td class="nl">had</td><td class="nl">hadden</td></tr>
+          <tr><td class="nl">gaan</td><td class="nl">ging</td><td class="nl">gingen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Modal verbs</h3>
+      <table>
+        <thead><tr><th>Verb</th><th>Singular</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">kunnen</td><td class="nl">kon</td><td class="nl">konden</td></tr>
+          <tr><td class="nl">willen</td><td class="nl">wilde / wou</td><td class="nl">wilden</td></tr>
+          <tr><td class="nl">moeten</td><td class="nl">moest</td><td class="nl">moesten</td></tr>
+          <tr><td class="nl">mogen</td><td class="nl">mocht</td><td class="nl">mochten</td></tr>
+          <tr><td class="nl">zullen</td><td class="nl">zou</td><td class="nl">zouden</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Irregular in other ways</h3>
+      <p>A few verbs take a <b>-t</b> or change completely:</p>
+      <p class="nl" style="margin:0">denken → dacht · brengen → bracht · kopen → kocht · zoeken → zocht · weten → wist · zeggen → zei (zeiden)</p>
+    </div>
+    <div class="card">
+      <h3>Separable verbs still split</h3>
+      <ul class="ex">
+        <li><span class="nl">Ik <span class="pt">belde</span> hem gisteren <span class="pt">op</span>.</span><small>I called him yesterday.</small></li>
+        <li><span class="nl">De trein <span class="pt">kwam</span> te laat <span class="pt">aan</span>.</span><small>The train arrived late.</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="when">Next: when to use it →</button></div>
+</section>
+
+<section class="panel" id="when" role="tabpanel" aria-labelledby="t-when" hidden>
+  <h2>Simple past or perfect?</h2>
+  <p>Both talk about the past. In everyday conversation the <b>perfect</b> (<span class="nl">ik heb gewerkt</span>) is the default for single finished events. The <b>simple past</b> is used to <b>describe</b> and to <b>tell a story</b>.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Habits and situations in the past</h3><p>What used to be the case, often with <span class="nl">vroeger</span> (in the past) or <span class="nl">toen</span> (back then).</p>
+      <ul class="ex"><li><span class="nl">Vroeger <span class="pt">woonde</span> ik in een klein dorp.</span><small>I used to live in a small village.</small></li><li><span class="nl">Als kind <span class="pt">fietste</span> ik elke dag naar school.</span><small>As a child I cycled to school every day.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Background and description</h3><p>The weather, how you felt, what was going on.</p>
+      <ul class="ex"><li><span class="nl">Het <span class="pt">regende</span> en ik <span class="pt">was</span> moe.</span><small>It was raining and I was tired.</small></li><li><span class="nl">Er <span class="pt">stonden</span> veel mensen op het perron.</span><small>There were lots of people on the platform.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Telling a story</h3><p>Open with the perfect, then carry on in the simple past.</p>
+      <ul class="ex"><li><span class="nl">Ik <span class="pt">heb</span> gisteren iets geks <span class="pt">meegemaakt</span>. Ik <span class="pt">stond</span> bij de bushalte en ineens <span class="pt">kwam</span> er een paard voorbij.</span><small>Something odd happened to me yesterday. I was at the bus stop and suddenly a horse went by.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3><i>Toen</i> = when (one time in the past)</h3><p>A sentence with <span class="nl">toen</span> almost always uses the simple past. Remember the verb goes to the end of the toen-clause.</p>
+      <ul class="ex"><li><span class="nl">Toen ik in Nederland <span class="pt">aankwam</span>, <span class="pt">sprak</span> ik geen Nederlands.</span><small>When I arrived in the Netherlands, I didn’t speak Dutch.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">5</span><div><h3><i>zijn, hebben</i> and modals</h3><p>With these the simple past is usually preferred, even in conversation.</p>
+      <ul class="ex"><li><span class="nl">Ik <span class="pt">was</span> gisteren ziek.</span><small>I was ill yesterday. (more natural than “ik ben ziek geweest”)</small></li><li><span class="nl">We <span class="pt">moesten</span> lang wachten.</span><small>We had to wait a long time.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">6</span><div><h3>Single finished event: perfect</h3><p>For “what did you do?” news in conversation, use the perfect.</p>
+      <ul class="ex"><li><span class="nl">Wat <span class="pt">heb</span> je dit weekend <span class="pt">gedaan</span>? — Ik <span class="pt">heb</span> mijn ouders <span class="pt">bezocht</span>.</span><small>What did you do this weekend? — I visited my parents.</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" role="radiogroup" aria-label="Drill">
+      <label><input type="radio" name="mode" value="weak" checked> Weak verbs (-te / -de)</label>
+      <label><input type="radio" name="mode" value="strong"> Strong &amp; irregular verbs</label>
+      <label><input type="radio" name="mode" value="mc"> Pick the right form</label>
+      <label><input type="radio" name="mode" value="mix"> Everything mixed</label>
+    </div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="list" role="tabpanel" aria-labelledby="t-list" hidden>
+  <h2>Strong and irregular verbs</h2>
+  <p class="muted">The most common ones, with the simple past (singular and plural) and the perfect. <b>zijn</b> or <b>hebben/zijn</b> marks the helper verb in the perfect; otherwise it is <i>hebben</i>.</p>
+  <input class="search" id="q" type="search" placeholder="Search in Dutch or English…" aria-label="Search verbs">
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Infinitive</th><th>English</th><th>Past singular</th><th>Past plural</th><th>Perfect</th></tr></thead>
+    <tbody id="vt"></tbody>
+  </table></div>
+  <p class="muted" id="vcount"></p>
+</section>
+</div>
+
+<script>
+{
+// [infinitive, english, past sg, past pl, participle, helper]
+const V=[
+['beginnen','to begin','begon','begonnen','begonnen','zijn'],
+['blijven','to stay','bleef','bleven','gebleven','zijn'],
+['brengen','to bring','bracht','brachten','gebracht',''],
+['denken','to think','dacht','dachten','gedacht',''],
+['doen','to do','deed','deden','gedaan',''],
+['drinken','to drink','dronk','dronken','gedronken',''],
+['eten','to eat','at','aten','gegeten',''],
+['gaan','to go','ging','gingen','gegaan','zijn'],
+['geven','to give','gaf','gaven','gegeven',''],
+['hebben','to have','had','hadden','gehad',''],
+['helpen','to help','hielp','hielpen','geholpen',''],
+['houden','to hold; (van) to love','hield','hielden','gehouden',''],
+['kiezen','to choose','koos','kozen','gekozen',''],
+['kijken','to look, watch','keek','keken','gekeken',''],
+['komen','to come','kwam','kwamen','gekomen','zijn'],
+['kopen','to buy','kocht','kochten','gekocht',''],
+['krijgen','to get, receive','kreeg','kregen','gekregen',''],
+['kunnen','can, to be able to','kon','konden','gekund',''],
+['lezen','to read','las','lazen','gelezen',''],
+['liggen','to lie (be lying)','lag','lagen','gelegen',''],
+['lopen','to walk','liep','liepen','gelopen','hebben/zijn'],
+['moeten','must, to have to','moest','moesten','gemoeten',''],
+['mogen','may, to be allowed to','mocht','mochten','gemogen',''],
+['nemen','to take','nam','namen','genomen',''],
+['rijden','to drive, ride','reed','reden','gereden','hebben/zijn'],
+['schrijven','to write','schreef','schreven','geschreven',''],
+['slapen','to sleep','sliep','sliepen','geslapen',''],
+['spreken','to speak','sprak','spraken','gesproken',''],
+['staan','to stand','stond','stonden','gestaan',''],
+['vallen','to fall','viel','vielen','gevallen','zijn'],
+['vergeten','to forget','vergat','vergaten','vergeten','hebben/zijn'],
+['vinden','to find; to think (opinion)','vond','vonden','gevonden',''],
+['vliegen','to fly','vloog','vlogen','gevlogen','hebben/zijn'],
+['vragen','to ask','vroeg','vroegen','gevraagd',''],
+['weten','to know','wist','wisten','geweten',''],
+['willen','to want','wilde / wou','wilden','gewild',''],
+['worden','to become','werd','werden','geworden','zijn'],
+['zeggen','to say','zei','zeiden','gezegd',''],
+['zien','to see','zag','zagen','gezien',''],
+['zijn','to be','was','waren','geweest','zijn'],
+['zitten','to sit','zat','zaten','gezeten',''],
+['zoeken','to look for','zocht','zochten','gezocht',''],
+['zullen','shall, will','zou','zouden','—',''],
+['zwemmen','to swim','zwom','zwommen','gezwommen','hebben/zijn']
+];
+// gap items: [before, [answers], after, infinitive, english, why]
+const WEAK=[
+['Gisteren ',['werkte'],' ik tot zes uur.','werken','Yesterday I worked until six.','werk ends in k (’t kofschip) → -te.'],
+['We ',['woonden'],' vroeger in een flat.','wonen','We used to live in a flat.','woon ends in n → -de; plural -den.'],
+['Hij ',['fietste'],' elke dag naar zijn werk.','fietsen','He cycled to work every day.','fiets ends in s → -te.'],
+['Ik ',['belde'],' mijn moeder elke zondag.','bellen','I called my mother every Sunday.','bel ends in l → -de.'],
+['Toen ik klein was, ',['speelde'],' ik veel buiten.','spelen','When I was little, I played outside a lot.','speel ends in l → -de.'],
+['De kinderen ',['lachten'],' om de clown.','lachen','The children laughed at the clown.','lach ends in ch → -te; plural -ten.'],
+['Ze ',['leefde'],' tien jaar in Brazilië.','leven','She lived in Brazil for ten years.','The infinitive has a v (leven), and v is not in ’t kofschip → -de.'],
+['We ',['verhuisden'],' in 2019 naar Utrecht.','verhuizen','We moved to Utrecht in 2019.','The infinitive has a z (verhuizen) → -de; plural -den.'],
+['Hij ',['praatte'],' heel snel.','praten','He talked very fast.','praat ends in t → -te, giving a double t.'],
+['Ze ',['antwoordde'],' niet op mijn vraag.','antwoorden','She didn’t answer my question.','antwoord ends in d → -de, giving a double d.'],
+['Jullie ',['maakten'],' veel lawaai.','maken','You (all) made a lot of noise.','maak ends in k → -te; plural -ten.'],
+['Ik ',['leerde'],' Nederlands op een avondschool.','leren','I learned Dutch at an evening school.','leer ends in r → -de.'],
+['Het ',['regende'],' de hele dag.','regenen','It rained all day.','regen ends in n → -de.'],
+['De bus ',['stopte'],' niet bij onze halte.','stoppen','The bus didn’t stop at our stop.','stop ends in p → -te.'],
+['Mijn ouders ',['reisden'],' graag.','reizen','My parents liked to travel.','The infinitive has a z (reizen) → -de; plural -den.'],
+['Ik ',['wachtte'],' twintig minuten op de trein.','wachten','I waited twenty minutes for the train.','wacht ends in t → -te, giving a double t.'],
+['We ',['hoorden'],' een vreemd geluid.','horen','We heard a strange noise.','hoor ends in r → -de; plural -den.'],
+['Hij ',['kookte'],' elke avond.','koken','He cooked every evening.','kook ends in k → -te.']
+];
+const STRONG=[
+['Ik ',['ging'],' gisteren naar de markt.','gaan','I went to the market yesterday.'],
+['Hij ',['kwam'],' te laat op zijn werk.','komen','He was late for work.'],
+['We ',['waren'],' erg moe.','zijn','We were very tired.'],
+['Ik ',['had'],' geen tijd.','hebben','I didn’t have time.'],
+['Ze ',['zag'],' haar vriendin in de stad.','zien','She saw her friend in town.'],
+['De kinderen ',['aten'],' pannenkoeken.','eten','The children ate pancakes.'],
+['Ik ',['nam'],' de trein naar Amsterdam.','nemen','I took the train to Amsterdam.'],
+['Mijn buren ',['gaven'],' een feestje.','geven','My neighbours threw a party.'],
+['Hij ',['schreef'],' een lange brief.','schrijven','He wrote a long letter.'],
+['We ',['lazen'],' de krant bij het ontbijt.','lezen','We read the newspaper at breakfast.'],
+['Ik ',['sprak'],' toen nog geen Nederlands.','spreken','I didn’t speak Dutch yet back then.'],
+['Ze ',['zat'],' de hele dag achter de computer.','zitten','She sat at the computer all day.'],
+['Hij ',['kreeg'],' een cadeau.','krijgen','He got a present.'],
+['We ',['bleven'],' thuis vanwege de regen.','blijven','We stayed home because of the rain.'],
+['Ik ',['dacht'],' dat het dinsdag was.','denken','I thought it was Tuesday.'],
+['Ze ',['kocht'],' een nieuwe fiets.','kopen','She bought a new bike.'],
+['Ik ',['wist'],' het antwoord niet.','weten','I didn’t know the answer.'],
+['Hij ',['zei'],' niets.','zeggen','He didn’t say anything.'],
+['Ik ',['kon'],' niet komen.','kunnen','I couldn’t come.'],
+['We ',['moesten'],' lang wachten.','moeten','We had to wait a long time.'],
+['Ze ',['wilde','wou'],' naar huis.','willen','She wanted to go home.'],
+['Ik ',['vond'],' mijn sleutels niet.','vinden','I couldn’t find my keys.'],
+['Hij ',['liep'],' naar de supermarkt.','lopen','He walked to the supermarket.'],
+['De les ',['begon'],' om negen uur.','beginnen','The lesson started at nine.']
+];
+// mc: [prompt, [options], correct, why]
+const MC=[
+['leven → ik …',['leefte','leefde','leevde'],1,'The infinitive has a v, which is not in ’t kofschip → leefde.'],
+['verhuizen → wij …',['verhuisten','verhuisden','verhuizden'],1,'The infinitive has a z → -den: verhuisden (z becomes s in the stem).'],
+['praten → hij …',['praate','praatde','praatte'],2,'Stem praat ends in t (’t kofschip) → -te: praatte.'],
+['antwoorden → ik …',['antwoordte','antwoordde','antwoorde'],1,'Stem antwoord ends in d → -de: antwoordde.'],
+['zijn → jullie …',['waren','wassen','zijnden'],0,'Zijn is irregular: was / waren.'],
+['geven → zij (plural) …',['gaffen','gafen','gaven'],2,'Gaf → gaven: f becomes v in the plural.'],
+['lezen → wij …',['lasen','lazen','lezden'],1,'Las → lazen: s becomes z in the plural.'],
+['werken → jij …',['werkte','werktet','werkt'],0,'No -t for jij in the past: jij werkte.'],
+['kopen → ik …',['koopte','kocht','kochte'],1,'Kopen is irregular: kocht / kochten.'],
+['zitten → wij …',['zatten','zaten','zitten'],1,'Zat → zaten: the plural has a long a, so it is written with a single t.'],
+['zeggen → zij (plural) …',['zeiden','zegden','zeien'],0,'Zeggen: zei / zeiden.'],
+['When I was a child, I lived in Spain.',['Toen ik een kind was, woonde ik in Spanje.','Toen ik een kind ben geweest, heb ik in Spanje gewoond.','Toen ik een kind was, woon ik in Spanje.'],0,'Toen-sentences and descriptions of the past use the simple past.'],
+['It was raining and it was cold.',['Het heeft geregend en het is koud geweest.','Het regende en het was koud.','Het regent en het was koud.'],1,'Background and description: simple past.'],
+['I had to work late yesterday.',['Ik moet gisteren laat werken.','Ik moeste gisteren laat werken.','Ik moest gisteren laat werken.'],2,'Moeten: moest / moesten.']
+];
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+function renderList(){const q=norm($('q').value);const rows=V.filter(v=>!q||norm(v.join(' ')).includes(q));
+  $('vt').innerHTML=rows.map(v=>'<tr><td class="nl">'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td class="nl">'+esc(v[2])+'</td><td class="nl">'+esc(v[3])+'</td><td>'+esc(v[4])+(v[5]?' <span class="tag b">'+esc(v[5])+'</span>':'')+'</td></tr>').join('')||'<tr><td colspan="5">No verbs found.</td></tr>';
+  $('vcount').textContent=rows.length+(rows.length===1?' verb':' verbs');}
+$('q').addEventListener('input',renderList);renderList();
+
+const strongWhy=d=>{const v=V.find(x=>x[0]===d[3]);return v?'<b>'+esc(d[3])+'</b> is strong/irregular: <span class="nl">'+esc(v[2])+'</span> (singular), <span class="nl">'+esc(v[3])+'</span> (plural).':''};
+let R=null;
+function build(mode){
+  const mk={
+    weak:()=>shuffle(WEAK).slice(0,10).map(x=>({t:'gap',d:x,label:'Weak verbs',why:x[5]})),
+    strong:()=>shuffle(STRONG).slice(0,10).map(x=>({t:'gap',d:x,label:'Strong & irregular',why:strongWhy(x),html:true})),
+    mc:()=>shuffle(MC).slice(0,10).map(x=>({t:'mc',d:x,label:'Pick the right form'}))
+  };
+  if(mode==='mix')return shuffle([...mk.weak(),...mk.strong(),...mk.mc()]).slice(0,10);
+  return mk[mode]();
+}
+$('startBtn').addEventListener('click',()=>{const mode=document.querySelector('input[name=mode]:checked').value;R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()});
+
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i],q=$('quiz');let h='<div class="q">'+head();
+  if(it.t==='gap'){const d=it.d;
+    h+='<p class="prompt">'+esc(d[0])+'<input id="a1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">'+esc(d[2])+'</p>'
+      +'<p class="hint">Simple past of <b>'+esc(d[3])+'</b> · '+esc(d[4])+'</p>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="show">Show me</button></div>';
+  }else{const d=it.d;
+    h+='<p class="prompt">'+esc(d[0])+'</p><p class="hint">Which form is correct?</p><div class="opts">'+d[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }
+  h+='<div id="fb"></div></div>';q.innerHTML=h;
+  if(it.t==='gap'){const a1=$('a1');a1.focus({preventScroll:true});
+    a1.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check(false)}});
+    $('chk').addEventListener('click',()=>check(false));$('show').addEventListener('click',()=>check(true));}
+  else for(const b of q.querySelectorAll('.opt'))b.addEventListener('click',()=>pick(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function check(gaveUp){
+  const it=R.items[R.i],d=it.d,a1=$('a1');if(a1.disabled)return;
+  const ok=!gaveUp&&d[1].some(x=>norm(a1.value)===norm(x));
+  a1.classList.add(ok?'ok':'bad');a1.disabled=true;$('chk').disabled=$('show').disabled=true;
+  const sentence=d[0]+d[1][0]+d[2];
+  const why=it.html?it.why:esc(it.why||'');
+  record(ok,sentence);fb(ok,'<span class="nl">'+esc(sentence)+'</span><br><span class="muted">'+esc(d[4])+'</span>'+(ok?'':'<br>'+why));
+}
+function pick(i){
+  const d=R.items[R.i].d,btns=[...document.querySelectorAll('.opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===d[2];btns[d[2]].classList.add('ok');if(!ok)btns[i].classList.add('bad');record(ok,d[0]+' '+d[1][d[2]]);fb(ok,'<span class="nl">'+esc(d[1][d[2]])+'</span><br>'+esc(d[3]));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>{R={items:build(R.mode),i:0,score:0,miss:[],mode:R.mode};show()});
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+</script>
+</body>
+</html>

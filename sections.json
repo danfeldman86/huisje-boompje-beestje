@@ -2,8 +2,11 @@
 {"id": "zeg-het-maar", "group": "Woordenschat", "title": "Zeg het maar", "sub": "Everyday phrases for small talk and errands", "file": "sections/zeg-het-maar.html"},
 {"id": "werkwoorden", "group": "Woordenschat", "title": "Werkwoorden", "sub": "Verb trainer with spaced repetition", "file": "sections/verb-trainer.html"},
 {"id": "perfectum", "group": "Grammatica", "title": "Voltooid tegenwoordige tijd", "sub": "Default past tense in everyday Dutch", "file": "sections/perfectum.html"},
+{"id": "onvoltooid-verleden-tijd", "group": "Grammatica", "title": "Onvoltooid verleden tijd", "sub": "Simple past for stories and descriptions", "file": "sections/onvoltooid-verleden-tijd.html"},
 {"id": "ontkenning", "group": "Grammatica", "title": "Geen, niet & wel", "sub": "Negation", "file": "sections/negation.html"},
 {"id": "aan-het", "group": "Grammatica", "title": "Zijn + aan het", "sub": "Being in the middle of something", "file": "sections/aan-het.html"},
 {"id": "zitten-staan-liggen", "group": "Grammatica", "title": "Zitten, staan, liggen", "sub": "Where English just says “is”", "file": "sections/zitten-staan-liggen.html"},
+{"id": "scheidbare-werkwoorden", "group": "Grammatica", "title": "Scheidbare werkwoorden", "sub": "Verbs that split in two, like opbellen", "file": "sections/scheidbare-werkwoorden.html"},
+{"id": "imperatief", "group": "Grammatica", "title": "De imperatief", "sub": "Giving instructions and making requests", "file": "sections/imperatief.html"},
 {"id": "inburgering-a2", "group": "Examen", "title": "Inburgering A2", "sub": "Five exam-style practice modules", "file": "sections/inburgering-a2.html"}
 ]
