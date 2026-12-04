@@ -104,7 +104,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 <div class="wrap">
   <header>
     <h1><span class="dt-o">Zeg het maar</span></h1>
-    <p class="lede">Everyday Dutch for small talk, errands, and keeping a conversation going when you're lost.</p>
+    <p class="lede">Everyday Dutch for small talk, errands, getting around, work, home, the doctor and making plans, plus how to keep a conversation going when you're lost.</p>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -235,6 +235,77 @@ const P = [
  ['survival','Buying time & reacting','Geen probleem.','No problem.'],
  ['survival','Buying time & reacting','Dat maakt niet uit.','It doesn’t matter.'],
  ['survival','Buying time & reacting','Nou …','Well …','A hugely common opener and filler. Great for buying a second.'],
+ // ADDED: everyday life (appended so saved flashcard progress keeps matching)
+ ['errands','Café & restaurant','Ik heb gereserveerd op naam van …','I have a reservation under the name …'],
+ ['errands','Café & restaurant','Is dit vegetarisch?','Is this vegetarian?'],
+ ['errands','Café & restaurant','Doe maar een biertje.','I’ll have a beer.','Doe maar … is a casual way to order: “I’ll go for …”.'],
+ ['errands','Café & restaurant','Nog eentje, graag.','Another one, please.'],
+ ['errands','Café & restaurant','Het was heerlijk, dank u wel.','It was delicious, thank you.'],
+ ['errands','Shops & supermarket','Ik kijk alleen even rond.','I’m just looking.'],
+ ['errands','Shops & supermarket','Heeft u dit ook in een andere maat?','Do you have this in another size?'],
+ ['errands','Shops & supermarket','Mag ik dit even passen?','Can I try this on?'],
+ ['errands','Shops & supermarket','Nee, ik heb geen bonuskaart.','No, I don’t have a loyalty card.'],
+ ['errands','Shops & supermarket','Ik heb geen tas nodig.','I don’t need a bag.'],
+ ['errands','Shops & supermarket','Mag ik het bonnetje?','Can I have the receipt?'],
+ ['errands','Shops & supermarket','Kan ik dit ruilen?','Can I exchange this?'],
+ ['errands','Bakery & pharmacy','Ik kom mijn medicijnen ophalen.','I’m here to pick up my medicine.'],
+ ['daily','Getting around','Gaat deze tram naar het station?','Does this tram go to the station?'],
+ ['daily','Getting around','Waar moet ik uitstappen voor het museum?','Where do I get off for the museum?'],
+ ['daily','Getting around','Ik moet nog inchecken.','I still need to check in.','Inchecken / uitchecken = tapping your card or phone on the reader when you get on and off.'],
+ ['daily','Getting around','Is deze plek vrij?','Is this seat free?'],
+ ['daily','Getting around','Sorry, mag ik er even langs?','Sorry, can I get past?'],
+ ['daily','Getting around','De trein heeft vertraging.','The train is delayed.'],
+ ['daily','Getting around','Hoe kom ik bij de markt?','How do I get to the market?'],
+ ['daily','Getting around','Is het ver lopen?','Is it a long walk?'],
+ ['daily','Getting around','Mijn fiets is gestolen.','My bike has been stolen.'],
+ ['daily','Getting around','Ik heb een lekke band.','I have a flat tyre.'],
+ ['daily','At work','Goedemorgen allemaal!','Good morning, everyone!'],
+ ['daily','At work','Heb je even?','Have you got a minute?'],
+ ['daily','At work','Kunnen we dat morgen bespreken?','Can we discuss that tomorrow?'],
+ ['daily','At work','Ik zit nu in een vergadering.','I’m in a meeting right now.','You “sit” in a meeting: zitten, not zijn.'],
+ ['daily','At work','Ik ben er morgen niet.','I’m not in tomorrow.'],
+ ['daily','At work','Ik werk vandaag thuis.','I’m working from home today.'],
+ ['daily','At work','Ik stuur je straks een mailtje.','I’ll send you an email later.','Straks = later today, soon.'],
+ ['daily','At work','Wil iemand koffie?','Does anyone want coffee?'],
+ ['daily','At work','Eet smakelijk!','Enjoy your meal!','Said at the start of lunch, at work too.'],
+ ['daily','At work','Fijne avond, tot morgen!','Have a nice evening, see you tomorrow!'],
+ ['daily','Home & neighbours','Hoi, ik ben de nieuwe buurman. / buurvrouw.','Hi, I’m the new neighbour.','Buurman for a man, buurvrouw for a woman.'],
+ ['daily','Home & neighbours','Kunt u een pakketje voor mij aannemen?','Could you take in a parcel for me?'],
+ ['daily','Home & neighbours','Ik heb een pakketje voor u.','I have a parcel for you.'],
+ ['daily','Home & neighbours','Sorry voor het lawaai gisteren.','Sorry about the noise yesterday.'],
+ ['daily','Home & neighbours','Zou u de muziek wat zachter kunnen zetten?','Could you turn the music down a bit?'],
+ ['daily','Home & neighbours','De verwarming doet het niet.','The heating isn’t working.','… doet het niet = … isn’t working. Works for any machine.'],
+ ['daily','Home & neighbours','Er is een lekkage in de badkamer.','There’s a leak in the bathroom.'],
+ ['daily','Home & neighbours','Wanneer kan de monteur langskomen?','When can the repair person come by?'],
+ ['daily','Home & neighbours','Wanneer wordt het grofvuil opgehaald?','When is bulky rubbish collected?'],
+ ['daily','Home & neighbours','Ik ben een paar dagen weg.','I’m away for a few days.'],
+ ['daily','Doctor & health','Ik wil graag een afspraak maken bij de huisarts.','I’d like to make an appointment with the GP.'],
+ ['daily','Doctor & health','Ik voel me niet lekker.','I don’t feel well.'],
+ ['daily','Doctor & health','Ik heb al drie dagen koorts.','I’ve had a fever for three days.','Present tense + al again, like Ik woon hier al twee jaar.'],
+ ['daily','Doctor & health','Ik heb pijn in mijn rug.','My back hurts.'],
+ ['daily','Doctor & health','Ik ben allergisch voor penicilline.','I’m allergic to penicillin.'],
+ ['daily','Doctor & health','Ik heb me ziek gemeld.','I’ve called in sick.'],
+ ['daily','Doctor & health','Beterschap!','Get well soon!'],
+ ['daily','Phone & appointments','Met …','… speaking.','How you answer the phone: Met Alex. Also how you start a call.'],
+ ['daily','Phone & appointments','Ik bel over mijn afspraak.','I’m calling about my appointment.'],
+ ['daily','Phone & appointments','Ik wil mijn afspraak verzetten.','I’d like to reschedule my appointment.'],
+ ['daily','Phone & appointments','Kunt u dat even spellen?','Could you spell that?'],
+ ['daily','Phone & appointments','Mijn postcode is …','My postcode is …'],
+ ['daily','Phone & appointments','Ik heb een brief van de gemeente gekregen.','I got a letter from the council.'],
+ ['daily','Phone & appointments','Ik wil me op dit adres inschrijven.','I want to register at this address.'],
+ ['daily','Phone & appointments','Welke documenten moet ik meenemen?','Which documents should I bring?'],
+ ['daily','Phone & appointments','Kunt u mij terugbellen?','Can you call me back?'],
+ ['daily','Phone & appointments','Kan ik dat ook online regelen?','Can I sort that out online too?'],
+ ['daily','Making plans','Zin om iets te drinken?','Fancy a drink?'],
+ ['daily','Making plans','Wanneer heb je tijd?','When are you free?'],
+ ['daily','Making plans','Zullen we zaterdag afspreken?','Shall we meet up on Saturday?','Afspreken = to arrange to meet.'],
+ ['daily','Making plans','Hoe laat zullen we afspreken?','What time shall we meet?'],
+ ['daily','Making plans','Ik ben er over tien minuten.','I’ll be there in ten minutes.','Over = in (future). Geleden = ago.'],
+ ['daily','Making plans','Sorry, ik ben een beetje laat.','Sorry, I’m running a bit late.'],
+ ['daily','Making plans','Ik kan helaas niet.','Unfortunately I can’t make it.'],
+ ['daily','Making plans','Laat maar even weten.','Just let me know.'],
+ ['survival','Buying time & reacting','Bedankt voor je geduld.','Thanks for your patience.'],
+ ['survival','Buying time & reacting','Geeft niks, hoor.','No worries.','Hoor at the end softens it and makes it friendly.'],
 ].map((r,i)=>({id:i,cat:r[0],group:r[1],nl:r[2],en:r[3],note:r[4]||'',hear:!!r[5]}));
 
 // Dialogues: each step = their line + options [text, correct, why]
@@ -483,6 +554,120 @@ const D = [
    ['Even denken… ja, goed idee!',1,'Even denken buys you a second, and it’s fine to use it even when the answer is easy.'],
    ['Ja, ik heb een drankje gedaan.',0,'Past tense: “I had a drink”.'],
    ['Precies, gisteren.',0,'“Exactly, yesterday” doesn’t answer the question.']]},
+ ]},
+ {id:'tram',groups:['Getting around'],cat:'daily',title:'On the tram',who:'Passenger',desc:'Ask the way and check in.',steps:[
+  {nl:'Kan ik u ergens mee helpen? U kijkt een beetje zoekend.',en:'Can I help you? You look a bit lost.',opts:[
+   ['Ja, graag. Gaat deze tram naar het museum?',1,'Gaat deze tram naar …? = Does this tram go to …?'],
+   ['Ja, ik ben de tram.',0,'That says “I am the tram”.'],
+   ['Nee, dat was het.',0,'That’s what you say at the till.']]},
+  {nl:'Ja hoor. U moet uitstappen bij de halte Museumplein.',en:'Yes. You need to get off at the Museumplein stop.',opts:[
+   ['Is het nog ver?',1,'Nog ver? = still far? A natural follow-up.'],
+   ['Ik ben ver.',0,'That says “I am far”.'],
+   ['Uitstappen? Gefeliciteerd!',0,'Congratulations on getting off?']]},
+  {nl:'Nee, nog vier haltes. Heeft u wel ingecheckt?',en:'No, four more stops. Did you check in?',opts:[
+   ['O nee! Ik moet nog inchecken.',1,'Inchecken = tap your card or phone on the reader. Forgetting can get you a fine.'],
+   ['Ja, ik heb een lekke band.',0,'That means “I have a flat tyre”.'],
+   ['Ik woon hier al twee jaar.',0,'That doesn’t say whether you checked in.']]},
+  {nl:'Dat kan daar, bij de deur.',en:'You can do that over there, by the door.',opts:[
+   ['Dank u wel! Sorry, mag ik er even langs?',1,'Mag ik er even langs? = can I get past? Very useful on a busy tram.'],
+   ['Dank u wel! Mag ik dit even passen?',0,'Passen = try on (clothes). You want langs (past).'],
+   ['Graag gedaan!',0,'You say thanks; they say graag gedaan.']]},
+  {nl:'Natuurlijk. Veel plezier in het museum!',en:'Of course. Enjoy the museum!',opts:[
+   ['Dank u, fijne dag nog!',1,'Thanks + a wish back.'],
+   ['Beterschap!',0,'“Get well soon” to someone who isn’t ill.'],
+   ['Eet smakelijk!',0,'That’s for meals.']]},
+ ]},
+ {id:'huisarts',groups:['Doctor & health','Phone & appointments'],cat:'daily',title:'Calling the GP',who:'Assistant',desc:'Make an appointment by phone.',steps:[
+  {nl:'Huisartsenpraktijk De Linde, met Petra.',en:'De Linde GP practice, Petra speaking.',opts:[
+   ['Goedemorgen, met Alex. Ik wil graag een afspraak maken.',1,'Start with Met + your name, then say why you’re calling.'],
+   ['Goedemorgen, met Petra.',0,'Petra is the assistant. You’re Alex.'],
+   ['Hoi, doei!',0,'Hello and goodbye in one breath.']]},
+  {nl:'Wat zijn de klachten?',en:'What are the symptoms?',opts:[
+   ['Ik heb al drie dagen koorts en hoofdpijn.',1,'Present tense + al = have had … for.'],
+   ['Ik ben al drie dagen koorts.',0,'That says “I am fever”. You have it: ik heb koorts.'],
+   ['Ik ben allergisch voor noten.',0,'Useful to know, but not your symptoms.']]},
+  {nl:'Kunt u vanmiddag om kwart over drie komen?',en:'Can you come this afternoon at a quarter past three?',opts:[
+   ['Ja, dat kan. Om kwart over drie.',1,'Repeating the time back is a good check. Kwart over drie = 15:15.'],
+   ['Ja, om kwart voor drie.',0,'Kwart voor drie = 14:45. She said kwart over (15:15).'],
+   ['Ja, tot morgen.',0,'The appointment is this afternoon.']]},
+  {nl:'Wat is uw geboortedatum?',en:'What is your date of birth?',opts:[
+   ['Sorry, kunt u dat herhalen?',1,'Dutch on the phone is harder. Asking again is completely normal.'],
+   ['Kan ik pinnen?',0,'There’s nothing to pay on the phone.'],
+   ['Ik ben een beetje laat.',0,'That means “I’m a bit late”.']]},
+  {nl:'Uw geboortedatum. De dag dat u geboren bent.',en:'Your date of birth. The day you were born.',opts:[
+   ['Ah, twaalf mei negentienhonderdnegentig.',1,'Years before 2000 are said as nineteen-hundred-…: negentienhonderdnegentig = 1990.'],
+   ['Ah, ik ben geboren.',0,'True, but she needs the date.'],
+   ['Ah, mijn postcode.',0,'She asked for your date of birth, not your postcode.']]},
+  {nl:'Prima, dan zie ik u vanmiddag. Beterschap!',en:'Fine, see you this afternoon then. Get well soon!',opts:[
+   ['Dank u wel. Tot vanmiddag!',1,'Tot + a time = see you then.'],
+   ['U ook!',0,'“You too” after “get well soon”? She isn’t ill.'],
+   ['Proost!',0,'Not the moment.']]},
+ ]},
+ {id:'verwarming',groups:['Home & neighbours','Phone & appointments'],cat:'daily',title:'The heating is broken',who:'Landlord',desc:'Report a problem in your flat.',steps:[
+  {nl:'Hallo, met Mark.',en:'Hello, Mark speaking.',opts:[
+   ['Hoi Mark, met Alex van de tweede verdieping. De verwarming doet het niet.',1,'… doet het niet = … isn’t working.'],
+   ['Hoi Mark, de verwarming is niet.',0,'Not a full sentence. Say: De verwarming doet het niet.'],
+   ['Hoi Mark, gefeliciteerd!',0,'That’s not why you called.']]},
+  {nl:'O, vervelend! Sinds wanneer?',en:'Oh, annoying! Since when?',opts:[
+   ['Sinds gisteravond. Het is heel koud in huis.',1,'Sinds = since. Gisteravond = last night.'],
+   ['Over tien minuten.',0,'That’s in the future.'],
+   ['Sinds twee jaar.',0,'For two years with no heating? Gisteravond (last night) fits better.']]},
+  {nl:'Ik stuur een monteur. Bent u morgenochtend thuis?',en:'I’ll send a repair person. Are you home tomorrow morning?',opts:[
+   ['Ja, ik werk morgen thuis.',1,'Thuis werken = to work from home.'],
+   ['Ja, ik ben er morgen niet.',0,'“Yes, I’m not there tomorrow” contradicts itself.'],
+   ['Ja, mijn fiets is gestolen.',0,'Bad luck, but not relevant.']]},
+  {nl:'Top. Hij komt tussen negen en twaalf.',en:'Great. He’ll come between nine and twelve.',opts:[
+   ['Prima. Kan hij mij even bellen als hij onderweg is?',1,'Onderweg = on the way.'],
+   ['Prima, tot vanavond.',0,'He’s coming in the morning.'],
+   ['Ik kijk alleen even rond.',0,'That’s for browsing in a shop.']]},
+  {nl:'Doe ik. Sorry voor het ongemak!',en:'Will do. Sorry for the inconvenience!',opts:[
+   ['Geeft niks, hoor. Bedankt!',1,'Geeft niks = no worries.'],
+   ['Beterschap!',0,'That means “get well soon”.'],
+   ['Graag gedaan!',0,'He hasn’t thanked you.']]},
+ ]},
+ {id:'afspreken',groups:['Making plans','Chatting'],cat:'daily',title:'Drinks with a friend',who:'Friend',desc:'Make plans and turn up late.',steps:[
+  {nl:'Hé! Zin om zaterdag iets te drinken?',en:'Hey! Fancy a drink on Saturday?',opts:[
+   ['Ja, leuk! Hoe laat zullen we afspreken?',1,'Afspreken = to arrange to meet.'],
+   ['Ja, ik heb een drankje gedaan.',0,'Past tense: “I had a drink”.'],
+   ['Nee, ik heb geen tas nodig.',0,'That’s about a bag at the till.']]},
+  {nl:'Om vijf uur, bij het café op de hoek?',en:'At five, at the café on the corner?',opts:[
+   ['Ik kan helaas pas om zes uur. Is dat goed?',1,'Pas = not until. Helaas = unfortunately.'],
+   ['Om vijf uur? Ik ben een beetje laat.',0,'“I’m a bit late” is for when you’re already late.'],
+   ['Ik ben het café.',0,'That says “I am the café”.']]},
+  {nl:'Zes uur is prima. Laat maar weten als het later wordt.',en:'Six is fine. Let me know if it gets later.',opts:[
+   ['Doe ik. Tot zaterdag!',1,'Doe ik = will do. Tot + day = see you then.'],
+   ['Om mee te nemen.',0,'That’s the café takeaway phrase.'],
+   ['Beterschap!',0,'Your friend isn’t ill.']]},
+  {nl:'(Zaterdag) Waar ben je? Ik zit al binnen.',en:'(Saturday) Where are you? I’m already inside.',opts:[
+   ['Sorry, ik ben een beetje laat. Ik ben er over tien minuten.',1,'Over tien minuten = in ten minutes.'],
+   ['Sorry, ik ben er tien minuten geleden.',0,'Geleden = ago. You want over (in).'],
+   ['Ik zit in een vergadering.',0,'On a Saturday evening?']]},
+  {nl:'Geeft niks. Ik bestel alvast. Wat wil je?',en:'No worries. I’ll order already. What do you want?',opts:[
+   ['Doe maar een biertje. Dank je!',1,'Doe maar … = I’ll have … (casual).'],
+   ['Ik wil graag een afspraak maken.',0,'That’s for the GP.'],
+   ['Kan ik dit ruilen?',0,'That’s for returning things in a shop.']]},
+ ]},
+ {id:'werk',groups:['At work'],cat:'daily',title:'A busy day at work',who:'Colleague',desc:'Plan a meeting and say goodbye.',steps:[
+  {nl:'Goedemorgen! Heb je even?',en:'Good morning! Have you got a minute?',opts:[
+   ['Ja hoor, zeg het maar.',1,'Zeg het maar = go ahead, I’m listening.'],
+   ['Goedemorgen allemaal!',0,'That greets the whole room. It doesn’t answer the question.'],
+   ['Nee, dat was het.',0,'That’s what you say at the till.']]},
+  {nl:'Kunnen we vanmiddag de presentatie bespreken?',en:'Can we discuss the presentation this afternoon?',opts:[
+   ['Vanmiddag zit ik in een vergadering. Kan het morgen?',1,'Kan het morgen? = Could we do it tomorrow?'],
+   ['Vanmiddag ben ik een vergadering.',0,'That says “I am a meeting”. Say: ik zit in een vergadering.'],
+   ['Eet smakelijk!',0,'That’s for lunch.']]},
+  {nl:'Morgen werk ik thuis. Zullen we dan bellen?',en:'I’m working from home tomorrow. Shall we call then?',opts:[
+   ['Goed, ik stuur je straks een uitnodiging.',1,'Straks = later today. Uitnodiging = invitation.'],
+   ['Goed, tot gisteren!',0,'Gisteren = yesterday.'],
+   ['Is deze plek vrij?',0,'That’s for the tram.']]},
+  {nl:'Top. Wil je trouwens koffie? Ik ga even halen.',en:'Great. Do you want coffee, by the way? I’m going to get some.',opts:[
+   ['Ja, lekker! Zwart, graag.',1,'Zwart = black.'],
+   ['Ja, ik ben koffie.',0,'That says “I am coffee”.'],
+   ['Nee, ik heb geen bonuskaart.',0,'That’s for the supermarket.']]},
+  {nl:'(Om vijf uur) Ik ga ervandoor. Fijne avond!',en:'(At five) I’m off. Have a nice evening!',opts:[
+   ['Jij ook, tot morgen!',1,'Tot morgen works because you’re calling tomorrow.'],
+   ['Goedemorgen!',0,'That’s a morning greeting.'],
+   ['Beterschap!',0,'Your colleague isn’t ill.']]},
  ]},
 ];
 
