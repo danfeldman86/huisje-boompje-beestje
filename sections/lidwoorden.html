@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lidwoorden</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Lidwoorden</h1>
+  <p class="sub">Articles: <span class="nl">de</span>, <span class="nl">het</span> and <span class="nl">een</span>. When to use which, the rules that tell you whether a word is de or het, how articles change the words around them, practice drills and a word list of everyday nouns.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-rules" aria-controls="rules" aria-selected="false">2 · De or het?</button>
+  <button role="tab" id="t-use" aria-controls="use" aria-selected="false">3 · Using articles</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">4 · Practise</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">5 · Word list</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Two words for “the”, one for “a”</h2>
+      <p>Dutch has two definite articles, <b>de</b> and <b>het</b>, both meaning “the”. Every noun is either a <b>de-word</b> or a <b>het-word</b>. The indefinite article <b>een</b> (“a, an”) is the same for both.</p>
+      <p>About two thirds of all nouns are de-words. There is no complete rule, so the best habit is to <b>learn every noun with its article</b>: not <i>huis</i> but <i>het huis</i>.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th></th><th>de-word</th><th>het-word</th></tr></thead>
+        <tbody>
+          <tr><td>the (singular)</td><td class="nl">de tafel</td><td class="nl">het huis</td></tr>
+          <tr><td>a</td><td class="nl">een tafel</td><td class="nl">een huis</td></tr>
+          <tr><td>the (plural)</td><td class="nl">de tafels</td><td class="nl"><span class="pt">de</span> huizen</td></tr>
+          <tr><td>(some, any) plural</td><td class="nl">tafels</td><td class="nl">huizen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>All plurals take de</h3><p>Whatever the singular, the plural is always <b>de</b>.</p>
+      <ul class="ex"><li><span class="nl">het boek → <span class="pt">de</span> boeken</span><small>the book → the books</small></li><li><span class="nl">het kind → <span class="pt">de</span> kinderen</span><small>the child → the children</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Een has no plural</h3><p>“Some” or “any” in the plural: just leave the article out.</p>
+      <ul class="ex"><li><span class="nl">Ik heb een kat. → Ik heb katten.</span><small>I have a cat. → I have cats.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>No article at all</h3><p>Dutch, like English, often uses no article with uncountable things, and also with jobs after <i>zijn</i> or <i>worden</i>.</p>
+      <ul class="ex"><li><span class="nl">Ik drink koffie.</span><small>I drink coffee.</small></li><li><span class="nl">Ze is docent.</span><small>She is a teacher. (no een)</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Hij for de-words, het for het-words</h3><p>When you refer back to a thing, a de-word becomes <b>hij</b> (even though it’s not a person) and a het-word becomes <b>het</b>.</p>
+      <ul class="ex"><li><span class="nl">Waar is de sleutel? <span class="pt">Hij</span> ligt op tafel.</span><small>Where’s the key? It’s on the table.</small></li><li><span class="nl">Ken je het boek? <span class="pt">Het</span> is heel goed.</span><small>Do you know the book? It’s very good.</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="rules">Next: de or het? →</button></div>
+</section>
+
+<section class="panel" id="rules" role="tabpanel" aria-labelledby="t-rules" hidden>
+  <h2>Clues that tell you de or het</h2>
+  <p>These patterns cover a lot of nouns. For everything else, learn the word with its article.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Always <span class="tag b">het</span></h3>
+      <ul class="ex">
+        <li><span class="nl">het huis<span class="pt">je</span> · het boom<span class="pt">pje</span> · het bees<span class="pt">tje</span></span><small>Diminutives (-je, -tje, -pje, -kje, -etje), even when the base word is de: de boom → het boompje</small></li>
+        <li><span class="nl">het eten · het leven · het lezen</span><small>An infinitive used as a noun</small></li>
+        <li><span class="nl">het Nederlands · het Engels</span><small>Languages</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Usually <span class="tag b">het</span></h3>
+      <ul class="ex">
+        <li><span class="nl">het museum · het centrum · het moment · het document · het toerisme</span><small>Endings -um, -ment, -isme</small></li>
+        <li><span class="nl">het gesprek · het gebouw · het begin · het verhaal · het ontbijt</span><small>Many nouns starting with ge-, be-, ver-, ont- (but not with -ing or -heid at the end: de vergadering)</small></li>
+        <li><span class="nl">het goud · het hout · het papier · het glas</span><small>Materials and metals</small></li>
+        <li><span class="nl">het noorden · het zuiden</span><small>Points of the compass</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Always <span class="tag">de</span></h3>
+      <ul class="ex">
+        <li><span class="nl">de huizen · de kinderen</span><small>All plurals</small></li>
+        <li><span class="nl">de woning · de vrijheid · de universiteit · de informatie · de bakkerij</span><small>Endings -ing, -heid, -teit, -tie, -ij / -erij</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Usually <span class="tag">de</span></h3>
+      <ul class="ex">
+        <li><span class="nl">de man · de vrouw · de leraar · de buurman</span><small>People and professions (exceptions: het kind, het meisje)</small></li>
+        <li><span class="nl">de maandag · de zomer · de winter</span><small>Days and seasons</small></li>
+        <li><span class="nl">de liefde · de lengte · de vreugde</span><small>Abstract words ending in -de or -te</small></li>
+        <li><span class="nl">de Rijn · de Alpen</span><small>Rivers and mountains</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Compounds: the last part decides</h3>
+      <ul class="ex">
+        <li><span class="nl">het huis → <span class="pt">het</span> zieken<span class="pt">huis</span></span><small>the hospital</small></li>
+        <li><span class="nl">de kamer → <span class="pt">de</span> bad<span class="pt">kamer</span></span><small>the bathroom</small></li>
+        <li><span class="nl">het station → <span class="pt">het</span> bus<span class="pt">station</span></span><small>the bus station</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Not sure?</h3>
+      <p>Guess <b>de</b>: you’ll be right about two times out of three. Dictionaries mark het-words with <b>(het)</b> or <b>o</b> (onzijdig, neuter), and de-words with <b>(de)</b>, <b>m</b> or <b>v</b>.</p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="use">Next: using articles →</button></div>
+</section>
+
+<section class="panel" id="use" role="tabpanel" aria-labelledby="t-use" hidden>
+  <h2>De or het changes the words around it</h2>
+  <p>Knowing the article matters because other words follow it.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>This and that</h3>
+      <table><thead><tr><th></th><th>de-words &amp; plurals</th><th>het-words</th></tr></thead><tbody>
+        <tr><td>this / these</td><td class="nl">deze tafel · deze boeken</td><td class="nl">dit huis</td></tr>
+        <tr><td>that / those</td><td class="nl">die tafel · die boeken</td><td class="nl">dat huis</td></tr>
+      </tbody></table></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Adjective endings</h3><p>An adjective before a noun usually gets <b>-e</b>. The one exception: a <b>het-word</b> with <b>een</b> (or no article, or <i>geen</i>, <i>elk</i>, <i>welk</i>) in the singular.</p>
+      <table><thead><tr><th></th><th>de-word</th><th>het-word</th></tr></thead><tbody>
+        <tr><td>de / het</td><td class="nl">de grot<span class="pt">e</span> tafel</td><td class="nl">het grot<span class="pt">e</span> huis</td></tr>
+        <tr><td>een</td><td class="nl">een grot<span class="pt">e</span> tafel</td><td class="nl">een <span class="pt">groot</span> huis</td></tr>
+        <tr><td>plural</td><td class="nl">grot<span class="pt">e</span> tafels</td><td class="nl">grot<span class="pt">e</span> huizen</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin-top:8px">Spelling follows the usual rules: <span class="nl">groot → grote, wit → witte, duur → dure, rood → rode</span>.</p></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Which: welke or welk</h3>
+      <ul class="ex"><li><span class="nl"><span class="pt">Welke</span> trein neem je?</span><small>de-word: welke</small></li><li><span class="nl"><span class="pt">Welk</span> huis is van jou?</span><small>het-word singular: welk</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Referring back: hij, het, ze</h3>
+      <ul class="ex"><li><span class="nl">De fiets is nieuw. <span class="pt">Hij</span> is rood.</span><small>de-word → hij</small></li><li><span class="nl">Het huis is oud. <span class="pt">Het</span> is groot.</span><small>het-word → het</small></li><li><span class="nl">De schoenen zijn nieuw. <span class="pt">Ze</span> zijn duur.</span><small>plural → ze</small></li></ul></div></div>
+    <div class="card rule"><span class="n">5</span><div><h3>Er is / er zijn: een or nothing</h3>
+      <ul class="ex"><li><span class="nl">Er is <span class="pt">een</span> supermarkt in de straat.</span><small>There’s a supermarket in the street.</small></li><li><span class="nl">Er zijn veel winkels.</span><small>There are lots of shops.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">6</span><div><h3>Het is not always an article</h3><p><i>het</i> is also the pronoun “it”, and it starts set phrases about the weather and time: <span class="nl">Het regent. Het is drie uur.</span> That “het” has nothing to do with de- or het-words.</p></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Everyday nouns with their article</h2>
+  <p class="muted">Learn each noun together with de or het. Search in Dutch or English, or show only de-words or het-words.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the word list">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
+</section>
+</div>
+
+<script>
+{
+// word list: [article, noun, english]
+const W=[
+['de','man','man'],['de','vrouw','woman'],['de','jongen','boy'],['het','meisje','girl'],['het','kind','child'],['de','baby','baby'],
+['de','vriend','friend (m)'],['de','vriendin','friend (f)'],['de','collega','colleague'],['de','buurman','neighbour (m)'],['de','dokter','doctor'],['de','leraar','teacher'],
+['de','familie','(extended) family'],['het','gezin','family (household)'],['de','vader','father'],['de','moeder','mother'],['de','zoon','son'],['de','dochter','daughter'],
+['het','huis','house'],['het','appartement','flat, apartment'],['de','kamer','room'],['de','keuken','kitchen'],['de','badkamer','bathroom'],['de','deur','door'],
+['het','raam','window'],['het','dak','roof'],['de','muur','wall'],['de','tafel','table'],['de','stoel','chair'],['het','bed','bed'],
+['de','straat','street'],['de','stad','city, town'],['het','dorp','village'],['het','land','country'],['het','centrum','centre'],['het','park','park'],
+['het','plein','square'],['het','strand','beach'],['het','bos','forest'],['het','meer','lake'],['de','zee','sea'],['de','rivier','river'],
+['de','berg','mountain'],['het','noorden','north'],['het','station','station'],['het','busstation','bus station'],['de','trein','train'],['de','bus','bus'],
+['de','tram','tram'],['de','auto','car'],['de','fiets','bike'],['het','ziekenhuis','hospital'],['het','museum','museum'],['het','kantoor','office'],
+['het','bedrijf','company'],['de','winkel','shop'],['de','supermarkt','supermarket'],['de','markt','market'],['het','restaurant','restaurant'],['het','café','café, pub'],
+['het','hotel','hotel'],['de','school','school'],['de','universiteit','university'],['de','les','lesson'],['het','examen','exam'],['het','diploma','diploma'],
+['de','gemeente','municipality'],['de','politie','police'],['de','informatie','information'],['het','formulier','form'],['het','paspoort','passport'],['het','rijbewijs','driving licence'],
+['het','adres','address'],['het','telefoonnummer','phone number'],['de','telefoon','phone'],['de','computer','computer'],['de','sleutel','key'],['de','tas','bag'],
+['de','jas','coat'],['de','schoen','shoe'],['de','broek','trousers'],['het','geld','money'],['de','rekening','bill, account'],['de','prijs','price'],
+['het','werk','work'],['de','baan','job'],['het','salaris','salary'],['het','contract','contract'],['de','vergadering','meeting'],['de','afspraak','appointment'],
+['het','gesprek','conversation'],['het','verhaal','story'],['het','probleem','problem'],['het','idee','idea'],['de','vraag','question'],['het','antwoord','answer'],
+['het','woord','word'],['de','taal','language'],['het','Nederlands','Dutch (language)'],['de','krant','newspaper'],['de','brief','letter'],['het','boek','book'],
+['de','film','film'],['de','muziek','music'],['het','lied','song'],['het','spel','game'],['het','nieuws','news'],['de','foto','photo'],
+['de','dag','day'],['de','week','week'],['de','maand','month'],['het','jaar','year'],['het','uur','hour'],['het','moment','moment'],
+['de','ochtend','morning'],['de','avond','evening'],['de','nacht','night'],['het','weekend','weekend'],['de','zomer','summer'],['de','winter','winter'],
+['de','tijd','time'],['het','weer','weather'],['de','zon','sun'],['de','regen','rain'],['de','wind','wind'],['het','begin','beginning'],
+['het','einde','end'],['het','ontbijt','breakfast'],['de','lunch','lunch'],['het','eten','food'],['het','brood','bread'],['de','kaas','cheese'],
+['het','vlees','meat'],['het','fruit','fruit'],['de','appel','apple'],['het','ei','egg'],['de','soep','soup'],['de','koffie','coffee'],
+['de','thee','tea'],['de','melk','milk'],['het','water','water'],['het','bier','beer'],['de','wijn','wine'],['het','glas','glass'],
+['het','bord','plate'],['het','mes','knife'],['de','vork','fork'],['de','lepel','spoon'],['het','lichaam','body'],['het','hoofd','head'],
+['het','gezicht','face'],['het','oog','eye'],['het','oor','ear'],['de','neus','nose'],['de','mond','mouth'],['het','haar','hair'],
+['de','hand','hand'],['de','arm','arm'],['het','been','leg'],['de','voet','foot'],['het','hart','heart'],['de','gezondheid','health'],
+['de','hond','dog'],['de','kat','cat'],['het','paard','horse'],['de','koe','cow'],['het','dier','animal'],['de','vogel','bird'],
+['de','boom','tree'],['het','boompje','little tree'],['de','bloem','flower'],['het','hout','wood'],['het','papier','paper'],['het','goud','gold'],
+['de','vrijheid','freedom'],['de','liefde','love'],['de','wereld','world'],['het','leven','life'],['het','feest','party'],['het','gebouw','building']
+];
+const GLOSS=W.map(w=>[w[0]+' '+w[1],w[2],w[0]+'-word']);
+const PEOPLE=new Set(['man','vrouw','jongen','vriend','vriendin','collega','buurman','dokter','leraar','vader','moeder','zoon','dochter','baby']);
+const COMPOUND={ziekenhuis:'het huis',badkamer:'de kamer',busstation:'het station',supermarkt:'de markt',telefoonnummer:'het nummer',rijbewijs:'het bewijs',buurman:'de man'};
+const MATERIAL=new Set(['hout','papier','goud','glas']);
+function why(a,n){
+  if(/(je)$/.test(n))return 'Diminutives ending in -je are always het.';
+  if(COMPOUND[n])return 'Compound: the last part decides ('+COMPOUND[n]+' → '+a+' '+n+').';
+  if(n==='kind')return 'An exception: people are usually de, but het kind.';
+  if(PEOPLE.has(n))return 'People are usually de.';
+  if(/(ing|heid|teit|tie|ij)$/.test(n))return 'Words ending in -'+n.match(/(ing|heid|teit|tie|ij)$/)[1]+' are always de.';
+  if(a==='het'&&/(um|ment|isme)$/.test(n))return 'Words ending in -'+n.match(/(um|ment|isme)$/)[1]+' are usually het.';
+  if(a==='het'&&(n==='eten'||n==='leven'))return 'An infinitive used as a noun is always het.';
+  if(a==='het'&&n==='Nederlands')return 'Languages are het.';
+  if(a==='het'&&n==='noorden')return 'Points of the compass are het.';
+  if(a==='het'&&MATERIAL.has(n))return 'Materials are usually het.';
+  if(a==='het'&&/^(ge|be|ver|ont)/.test(n))return 'Many nouns starting with ge-, be-, ver- or ont- are het.';
+  if(a==='de'&&/^(zomer|winter)$/.test(n))return 'Seasons are de.';
+  return a==='de'?'No special rule: most nouns are de. Learn it with its article.':'No special rule: one of the het-words to learn by heart.';
+}
+// concrete singular objects for generated sentences
+const OBJ=W.filter(w=>['huis','boek','glas','bed','raam','fiets','auto','tafel','stoel','jas','tas','kamer','station','hotel','restaurant','café','park','telefoon','computer','appartement','bord','mes','sleutel','schoen','paspoort','formulier','kantoor','gebouw'].includes(w[1]));
+const SMALL=W.filter(w=>['boek','glas','jas','tas','sleutel','telefoon','paspoort','formulier','bord','mes','brood','ei','geld','rijbewijs','krant','brief','foto'].includes(w[1]));
+const ADJ=[['groot','grote','big'],['klein','kleine','small'],['nieuw','nieuwe','new'],['oud','oude','old'],['mooi','mooie','beautiful'],['duur','dure','expensive'],['goedkoop','goedkope','cheap'],['wit','witte','white'],['rood','rode','red'],['leuk','leuke','nice']];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const DRILLS=[
+ {key:'dehet',label:'De or het?',make:()=>shuffle(W).slice(0,10).map(w=>({t:'mc',q:'___ '+w[1],opts:['de','het'],a:w[0]==='de'?0:1,hint:w[2],why:why(w[0],w[1]),whyAlways:true}))},
+ {key:'plural',label:'Singular or plural?',make:()=>shuffle(PL).slice(0,10).map(p=>({t:'mc',q:'___ '+p[0],opts:['de','het'],a:p[1]==='de'?0:1,hint:p[2],why:p[3],whyAlways:true}))},
+ {key:'dit',label:'Deze, die, dit or dat?',make:()=>shuffle(OBJ).slice(0,10).map(w=>{const near=Math.random()<.5;const ans=w[0]==='de'?(near?'deze':'die'):(near?'dit':'dat');const opts=['deze','die','dit','dat'];
+   return {t:'mc',q:'___ '+w[1],opts,a:opts.indexOf(ans),hint:(near?'this ':'that ')+w[2],why:(w[0]==='de'?'De-word ('+w[0]+' '+w[1]+'): deze = this, die = that.':'Het-word (het '+w[1]+'): dit = this, dat = that.'),whyAlways:true}})},
+ {key:'adj',label:'Adjective endings',make:()=>shuffle(OBJ).slice(0,10).map(w=>{const ad=pick(ADJ);const art=Math.random()<.55?'een':w[0];const bare=art==='een'&&w[0]==='het';const form=bare?ad[0]:ad[1];
+   return {t:'gap',parts:[art+' ',[form],' '+w[1]],hint:ad[0]+' · '+(art==='een'?'a':'the')+' '+ad[2]+' '+w[2],why:bare?'Het-word with een: no -e (een '+ad[0]+' '+w[1]+').':(w[0]==='het'?'Het-word with het: add -e.':'De-word: always add -e.')+' '+ad[0]+' → '+ad[1]+'.'}})},
+ {key:'pron',label:'Hij, het or ze?',make:()=>shuffle([...SMALL.map(w=>({t:'mc',q:'Waar is '+w[0]+' '+w[1]+'? ___ ligt op tafel.',opts:['Hij','Het','Ze'],a:w[0]==='de'?0:1,hint:'Where is the '+w[2]+'? It’s on the table.',why:w[0]==='de'?'De-word → hij, even for things.':'Het-word → het.',whyAlways:true})),...PRON])},
+ {key:'een',label:'Een, de, het or no article?',make:()=>EEN.map(q=>{const opts=['een','de','het','(no article)'];const fill=q[1]==='(no article)'?'':q[1];
+   return {t:'mc',q:q[0],opts,a:opts.indexOf(q[1]),show:cap(q[0].replace('___',fill).replace(/\s+/g,' ').trim()),hint:q[2],why:q[3],whyAlways:true}})}
+];
+// [noun as shown, article, english, why]
+const PL=[
+['boeken','de','the books','All plurals are de (het boek → de boeken).'],['boek','het','the book','Singular het-word.'],
+['kinderen','de','the children','All plurals are de (het kind → de kinderen).'],['kind','het','the child','het kind: an exception among people.'],
+['huizen','de','the houses','All plurals are de (het huis → de huizen).'],['huis','het','the house','Singular het-word.'],
+['meisjes','de','the girls','All plurals are de, even diminutives (het meisje → de meisjes).'],['meisje','het','the girl','Diminutives (-je) are het.'],
+['jaren','de','the years','All plurals are de (het jaar → de jaren).'],['jaar','het','the year','Singular het-word.'],
+['glazen','de','the glasses','All plurals are de (het glas → de glazen).'],['eieren','de','the eggs','All plurals are de (het ei → de eieren).'],
+['woorden','de','the words','All plurals are de (het woord → de woorden).'],['bedrijven','de','the companies','All plurals are de (het bedrijf → de bedrijven).'],
+['feest','het','the party','Singular het-word.'],['dieren','de','the animals','All plurals are de (het dier → de dieren).']
+];
+const PRON=[
+{t:'mc',q:'Ik heb nieuwe schoenen gekocht. ___ zijn heel mooi.',opts:['Hij','Het','Ze'],a:2,hint:'I bought new shoes. They are very nice.',why:'Plural → ze.',whyAlways:true},
+{t:'mc',q:'Waar zijn de sleutels? ___ liggen op tafel.',opts:['Hij','Het','Ze'],a:2,hint:'Where are the keys? They’re on the table.',why:'Plural → ze.',whyAlways:true},
+{t:'mc',q:'Het weer is mooi vandaag. ___ is warm.',opts:['Hij','Het','Ze'],a:1,hint:'The weather is nice today. It’s warm.',why:'Het-word → het.',whyAlways:true}
+];
+// [sentence with ___, answer, english, why]
+const EEN=[
+['Ik heb ___ fiets.','een','I have a bike.','One unspecified thing: een.'],
+['Ik drink graag ___ koffie.','(no article)','I like drinking coffee.','Uncountable in general: no article.'],
+['___ kinderen spelen buiten.','de','The children are playing outside.','Specific children, plural: de.'],
+['Hij is ___ leraar.','(no article)','He is a teacher.','Jobs after zijn: no article.'],
+['___ huis van mijn ouders is groot.','het','My parents’ house is big.','A specific house: het (het huis).'],
+['Er staat ___ auto voor de deur.','een','There’s a car in front of the door.','Er is / er staat introduces something new: een.'],
+['Ik spreek ___ Nederlands.','(no article)','I speak Dutch.','Languages after spreken: no article.'],
+['Waar is ___ station?','het','Where is the station?','A specific, known station: het (het station).'],
+['Mag ik ___ glas water?','een','May I have a glass of water?','One glass: een.'],
+['Ik heb ___ honger.','(no article)','I’m hungry.','Honger hebben: no article (ik heb honger).'],
+['___ zon schijnt.','de','The sun is shining.','There is only one sun: de (de zon).'],
+['Ze heeft ___ katten.','(no article)','She has cats.','Een has no plural: no article.'],
+['Ken je ___ man van Anna?','de','Do you know Anna’s husband?','A specific person: de (de man).'],
+['We wonen in ___ klein dorp.','een','We live in a small village.','One unspecified village: een.']
+];
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
+}
+
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+</body>
+</html>

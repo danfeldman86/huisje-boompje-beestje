@@ -1,6 +1,7 @@
 [
 {"id": "zeg-het-maar", "group": "Woordenschat", "title": "Zeg het maar", "sub": "Everyday phrases for errands, work, home and small talk", "file": "sections/zeg-het-maar.html"},
 {"id": "werkwoorden", "group": "Woordenschat", "title": "Werkwoorden", "sub": "Verb trainer with spaced repetition", "file": "sections/verb-trainer.html"},
+{"id": "lidwoorden", "group": "Grammatica", "title": "Lidwoorden", "sub": "De, het and een: which article to use", "file": "sections/lidwoorden.html"},
 {"id": "perfectum", "group": "Grammatica", "title": "Voltooid tegenwoordige tijd", "sub": "Default past tense in everyday Dutch", "file": "sections/perfectum.html"},
 {"id": "onvoltooid-verleden-tijd", "group": "Grammatica", "title": "Onvoltooid verleden tijd", "sub": "Simple past for stories and descriptions", "file": "sections/onvoltooid-verleden-tijd.html"},
 {"id": "ontkenning", "group": "Grammatica", "title": "Geen, niet & wel", "sub": "Negation", "file": "sections/negation.html"},
