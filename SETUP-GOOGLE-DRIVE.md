@@ -48,7 +48,7 @@ Commit and deploy. The **Sign in with Google** box now appears at the bottom of 
 
 ## Good to know
 
-- **Each visit:** Google only gives a website a sign-in pass for about an hour, and a new one needs a tap. On each visit, tap **Sync now** once (it doesn't ask for the password again). After that, new progress uploads automatically a few seconds after each round.
+- **Each visit:** Google only gives a website a sign-in pass for about an hour, and a new one needs a tap. So on each visit, the first tap or click anywhere on the site renews it and syncs (a Google window may flash open for a moment; it doesn't ask for the password again). After that, new progress uploads automatically a few seconds after each round. If you close that Google window, use **Sync now** instead.
 - **Conflicts:** if the same lesson changed on two devices, the most recent change wins for that lesson.
 - **Disconnect** stops syncing on that device. Progress stays in the browser and in Drive.
 - To remove all synced progress, open drive.google.com → Settings (gear) → **Manage apps** → Huisje, Boompje, Beestje → **Delete hidden app data**.
