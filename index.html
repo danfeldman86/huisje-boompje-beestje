@@ -54,6 +54,16 @@ nav a:focus-visible{outline:2px solid var(--selb);outline-offset:1px}
 main{position:relative;height:100dvh}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:24px;text-align:center}
+.sync{margin:6px 12px 14px;padding:12px;border-radius:12px;background:light-dark(#fff8f0,#2a1d14);border:1px solid var(--line);font-size:13px;line-height:1.4}
+.sync-st{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
+.sync-dot{flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:var(--mute)}
+.sync-dot.ok{background:#16a34a}.sync-dot.busy{background:#ff7a1a}.sync-dot.err{background:#dc2626}
+.sync-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.sync-btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;text-align:center;min-height:40px;padding:8px 12px;border-radius:10px;background:#ff7a1a;color:#1b1206;font:700 14px/1.2 Figtree,system-ui,sans-serif}
+.sync-btn:hover{filter:brightness(1.05)}.sync-btn[disabled]{opacity:.7;cursor:default}
+.sync-btn:focus-visible,.sync-link:focus-visible{outline:2px solid var(--selb);outline-offset:2px}
+.sync-link[hidden]{display:none}
+.sync-link{all:unset;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;padding:6px 2px}
 @media(prefers-reduced-motion:reduce){.gh svg{transition:none}}
 @media(max-width:760px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh}
@@ -61,6 +71,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
  .brand{padding:10px 16px 8px;flex-direction:row;gap:10px;text-align:start}.brand .logo,.foot,.home-logo{display:none}
  .brand .icon{display:block;width:40px;height:40px;flex:none}
  .brand h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font:700 19px/1.1 Literata,Georgia,serif}
+ .sync{margin:0 12px 10px;padding:8px 10px}.sync-row{margin-top:6px}
  .menu{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 14px;min-height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
  .menu:focus-visible{outline:2px solid var(--selb);outline-offset:1px}
  .menu .t{display:flex;flex-direction:column;line-height:1.2}
@@ -79,6 +90,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
  <div class="brand"><a class="home-logo" href="#start" aria-label="Start page"><img class="logo" src="logo.jpg" width="480" height="472" alt="Huisje, Boompje, Beestje"></a><img class="icon" src="icon-192.png" width="40" height="40" alt=""><h1>Huisje, Boompje, Beestje</h1></div>
  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="t"><small id="mgrp"></small><b id="mtitle">Lessen</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
  <nav id="nav" aria-label="Lessen"></nav>
+ <div class="sync" id="sync" aria-live="polite"></div>
  <div class="foot" id="count"></div>
 </aside>
 <main>
@@ -149,5 +161,7 @@ addEventListener('message',e=>{
 });
 }
 </script>
+<script src="sync-config.js"></script>
+<script src="drive-sync.js"></script>
 </body>
 </html>

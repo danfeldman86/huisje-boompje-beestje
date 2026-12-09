@@ -528,6 +528,7 @@ function pickSlot(i){
 }
 function next(){R.i++;if(R.i<R.items.length){show();return}
   const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  try{window.hbbScores&&window.hbbScores.save(R.mode,s,n)}catch(e){}
   $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
     +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
   $('again').addEventListener('click',()=>start(R.mode));
@@ -538,5 +539,6 @@ window.__lesson={get R(){return R}};
 
 }
 </script>
+<script src="scores.js"></script>
 </body>
 </html>
