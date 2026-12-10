@@ -244,11 +244,12 @@ function renderNav(){
 }
 
 /* speech */
-const synth=window.speechSynthesis;
+const TTSW=(()=>{try{if(parent!==window&&parent.speechSynthesis)return parent}catch(e){}return window})();
+const synth=TTSW.speechSynthesis;
 let nlVoice=null;
 function pickVoice(){try{const v=synth.getVoices();nlVoice=v.find(x=>/^nl[-_]NL/i.test(x.lang))||v.find(x=>/^nl/i.test(x.lang))||null}catch(e){}}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-function speak(text,rate){if(!synth)return false;synth.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\.\.\./g,"."));u.lang="nl-NL";if(nlVoice)u.voice=nlVoice;u.rate=rate;synth.speak(u);return true}
+function speak(text,rate){if(!synth)return false;if(synth.speaking||synth.pending)synth.cancel();synth.resume();const u=new TTSW.SpeechSynthesisUtterance(text.replace(/\.\.\./g,"."));u.lang="nl-NL";if(nlVoice)u.voice=nlVoice;u.rate=rate;synth.speak(u);return true}
 function stopSpeech(){try{synth&&synth.cancel()}catch(e){}}
 
 function render(){

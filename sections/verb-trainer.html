@@ -103,7 +103,8 @@ fieldset select{width:100%}
 .fc.go-l{animation:fcL .22s ease-out}.fc.go-r{animation:fcR .22s ease-out}
 @keyframes fcL{from{transform:translateX(40px);opacity:.3}}@keyframes fcR{from{transform:translateX(-40px);opacity:.3}}
 .fc-touch{display:none}
-@media(pointer:coarse){.fc-touch{display:inline}.fc-mouse,#fcPrev,#fcNext{display:none}.fcbar{justify-content:center;text-align:center}}
+.fcbar>.muted{flex:1 1 260px}.fcnav{display:flex;gap:10px}.fcnav .btn{width:9.5em}
+@media(pointer:coarse){.fc-touch{display:inline}.fc-mouse,.fcnav{display:none}.fcbar{justify-content:center;text-align:center}}
 .fcbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto}
 /* browse */
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
@@ -188,9 +189,8 @@ nav a{font-size:15px}
     </div>
     <div class="fc" id="fc" tabindex="0" aria-label="Flashcard, press space to flip"><div class="fci"><div class="face front" id="fcF"></div><div class="face back" id="fcB"></div></div></div>
     <div class="fcbar" style="margin-top:14px">
-      <button class="btn ghost" id="fcPrev">← Previous</button>
       <span class="muted"><span class="fc-touch">Tap the card to flip it, swipe left or right for the next card.</span><span class="fc-mouse">Tap the card or press space to flip it.</span> Flashcards don't change your review schedule.</span>
-      <button class="btn" id="fcNext">Next →</button>
+      <span class="fcnav"><button class="btn ghost" id="fcPrev">← Previous</button><button class="btn ghost" id="fcNext">Next →</button></span>
     </div>
   </section>
 
@@ -267,7 +267,11 @@ function grade(v,ok){const now=Date.now();const c=(S.cards[v.i]||[0,0,0,0]).slic
   if(ok){c[0]=Math.min(c[0]+1,6);c[1]=now+INT[c[0]]*DAY-36e5;c[2]++}else{c[0]=Math.max(1,c[0]-2);c[1]=now;c[3]++}
   S.cards[v.i]=c;const d=today();S.days[d]=(S.days[d]||0)+1;save()}
 function streak(){let n=0,d=new Date();if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';const vo=speechSynthesis.getVoices().find(x=>/^nl/i.test(x.lang));if(vo)u.voice=vo;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+// Speak through the top page when we can (more reliable on iPhone inside a frame); only cancel when something is playing,
+// because cancel() straight before speak() makes iPhone Safari drop the new sentence.
+const TTSW=(()=>{try{if(parent!==window&&parent.speechSynthesis)return parent}catch(e){}return window})();
+function speak(t){try{const S=TTSW.speechSynthesis;if(!S)return;const u=new TTSW.SpeechSynthesisUtterance(t);u.lang='nl-NL';const vo=S.getVoices().find(x=>/^nl[-_]NL/i.test(x.lang))||S.getVoices().find(x=>/^nl/i.test(x.lang));if(vo)u.voice=vo;u.rate=.9;if(S.speaking||S.pending)S.cancel();S.resume();S.speak(u)}catch(e){}}
+try{TTSW.speechSynthesis&&TTSW.speechSynthesis.getVoices()}catch(e){}
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
 function perfText(v,pi){if(v.pp==='—')return '(no perfect form)';const a=v.a==='hz'?AUX.h[pi]+'/'+AUX.z[pi]:AUX[v.a][pi];return a+' '+v.pp}
 function detail(v){const sp=v.s?' '+v.s:'',E=x=>`<em>${esc(x)}</em>`;
@@ -363,10 +367,19 @@ document.addEventListener('keydown',e=>{if(view!=='practice'||!ses)return;
 
 /* ---- flashcards ---- */
 let fcList=[],fcI=0;
-function fcBuild(sh){fcList=pool($('#fcPool').value);if(sh)fcList=shuffle(fcList);fcI=0;fcShow()}
+function fcBuild(sh){fcList=pool($('#fcPool').value);if(sh)fcList=shuffle(fcList);fcI=0;fcShow();fcFit(true)}
+const fcBack=v=>`<div class="row" style="justify-content:space-between"><div><p class="big" style="font-size:clamp(28px,4.4vw,42px)">${esc(v.i)}</p><p class="hint" style="margin:2px 0 0">${esc(v.e)}</p></div>${sayBtn(v.i)}</div>${detail(v)}`;
+// Keep every card the same height: measure the tallest back in the current set at the current width.
+let fcW=0;
+function fcFit(force){const fci=$('.fci'),w=fci.clientWidth;if(!w){fcW=0;return}if(!force&&w===fcW)return;fcW=w;
+  const m=$('#fcB').cloneNode(false);m.removeAttribute('id');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;transform:none;width:'+w+'px;height:auto';
+  document.body.appendChild(m);let h=0;const seen=new Set();
+  for(const v of fcList){if(seen.has(v.i))continue;seen.add(v.i);m.innerHTML=fcBack(v);h=Math.max(h,m.offsetHeight)}
+  m.remove();fci.style.minHeight=Math.max(h,320)+'px'}
+try{new ResizeObserver(()=>fcFit(false)).observe($('#fc'))}catch(e){addEventListener('resize',()=>fcFit(false))}
 function fcShow(){const v=fcList[fcI];if(!v)return;$('#fc').classList.remove('flip');const nl=$('#fcDir').value==='nl';
-  $('#fcF').innerHTML=nl?`<p class="big">${esc(v.i)}</p>${sayBtn(v.i)}<p class="muted">What does it mean? Do you know its past tense forms?</p>`:`<p class="big" style="font-size:clamp(28px,4.6vw,44px)">${esc(v.e)}</p><p class="muted">Name the Dutch verb and its forms.</p>`;
-  $('#fcB').innerHTML=`<div class="row" style="justify-content:space-between"><div><p class="big" style="font-size:clamp(28px,4.4vw,42px)">${esc(v.i)}</p><p class="hint" style="margin:2px 0 0">${esc(v.e)}</p></div>${sayBtn(v.i)}</div>${detail(v)}`;
+  $('#fcF').innerHTML=nl?`<p class="big">${esc(v.i)}</p>${sayBtn(v.i)}`:`<p class="big" style="font-size:clamp(28px,4.6vw,44px)">${esc(v.e)}</p>`;
+  $('#fcB').innerHTML=fcBack(v);
   $('#fcPos').textContent=(fcI+1)+' / '+fcList.length}
 $('#fcPool').innerHTML=POOLS.map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('');$('#fcPool').value='all';
 $('#fcPool').onchange=()=>fcBuild(false);$('#fcDir').onchange=fcShow;$('#fcShuf').onclick=()=>fcBuild(true);
