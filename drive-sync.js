@@ -30,19 +30,19 @@
   (function(){var m=meta(),s=snapshot();for(var k in s)if(!m[k])m[k]=1;saveMeta(m);lastSnap=s})();
 
   /* ---------- UI ---------- */
-  box.innerHTML='<div class="sync-st"><span class="sync-dot" id="syncDot"></span><span id="syncText"></span></div>'
-    +'<div class="sync-row"><button type="button" class="sync-btn" id="syncBtn"></button><button type="button" class="sync-link" id="syncOut" hidden>Disconnect</button></div>';
+  box.innerHTML='<span class="sync-dot" id="syncDot"></span><span class="sync-st"><span id="syncText"></span><button type="button" class="sync-link" id="syncOut" hidden>Disconnect</button></span>'
+    +'<button type="button" class="sync-btn" id="syncBtn"></button>';
   var $t=document.getElementById('syncText'),$b=document.getElementById('syncBtn'),$o=document.getElementById('syncOut'),$d=document.getElementById('syncDot');
   function ago(t){var s=Math.round((Date.now()-t)/1000);if(s<45)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);return h+(h===1?' hour ago':' hours ago')}
   function render(){
     var on=!!ls.get(ON),live=valid();
     $o.hidden=!on;
-    if(state==='busy'){$t.textContent='Syncing with Google Drive…';$b.textContent='Syncing…';$b.disabled=true;$d.className='sync-dot busy';return}
+    if(state==='busy'){$t.textContent='Syncing…';$b.textContent='Sync';$b.disabled=true;$d.className='sync-dot busy';return}
     $b.disabled=false;
-    if(state==='error'){$t.textContent='Sync didn’t work. Check your connection and try again.';$b.textContent='Try again';$d.className='sync-dot err';return}
-    if(!on){$t.textContent='Save your progress to Google Drive to use it on all your devices.';$b.textContent='Sign in with Google';$d.className='sync-dot';return}
-    if(live&&lastSync){$t.textContent='Synced with Google Drive · '+ago(lastSync);$b.textContent='Sync now';$d.className='sync-dot ok';return}
-    $t.textContent='Google Drive is connected. Tap to sync this device.';$b.textContent='Sync now';$d.className='sync-dot';
+    if(state==='error'){$t.textContent='Sync didn’t work';$b.textContent='Try again';$d.className='sync-dot err';return}
+    if(!on){$t.textContent='Save progress to Google Drive';$b.textContent='Sign in';$d.className='sync-dot';return}
+    if(live&&lastSync){$t.textContent='Synced · '+ago(lastSync);$b.textContent='Sync';$d.className='sync-dot ok';return}
+    $t.textContent='Google Drive connected';$b.textContent='Sync now';$d.className='sync-dot';
   }
   render();setInterval(render,30000);
 
