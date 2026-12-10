@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#173a8a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffe2c4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#33231a">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700;800&display=swap">
@@ -22,6 +23,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{background:var(--side)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden}
 aside{--line:light-dark(#f3c69a,#4a3423);--hov:light-dark(#ffd3a8,#45301f);--pill:light-dark(#ffcf9f,#4a3423);--mute:light-dark(#6b4f38,#c2ab95);--sel:light-dark(#fff3e6,#5a3418);--selb:light-dark(#f08a3e,#e8590c);--selt:light-dark(#c2410c,#ffb27a);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow-y:auto;position:relative;z-index:10}
 .brand{padding:18px 18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
@@ -67,7 +69,8 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 @media(prefers-reduced-motion:reduce){.gh svg{transition:none}}
 @media(max-width:760px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh}
- aside{height:auto;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ html,body{overscroll-behavior:none}
+ aside{position:sticky;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
  .brand{padding:10px 16px 8px;flex-direction:row;gap:10px;text-align:start}.brand .logo,.foot,.home-logo{display:none}
  .brand .icon{display:block;width:40px;height:40px;flex:none}
  .brand h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font:700 19px/1.1 Literata,Georgia,serif}
