@@ -129,7 +129,7 @@ tr.d td{background:var(--tint);padding:14px}
 .pg h3{margin:0 0 4px;font-size:18px}
 ol.mm{margin:8px 0 0;padding-left:22px}ol.mm li{padding:3px 0}
 .foot{color:#c9d6f5;font-size:13px;padding:0 0 30px}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr.r{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr.r td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack tr.r td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font:600 13px Figtree,sans-serif}.stack tr.d td{display:block}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr.r{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:6px;padding:12px 4px;border-bottom:1px solid var(--line)}.stack tr.r td{display:block;border:0;padding:0;text-align:start}.stack tr.r td.inf{flex:none}.stack tr.r td.eng{flex:1 1 55%;min-width:0;color:var(--soft)}.stack tr.r td.tn{flex:1 1 28%;min-width:0;font-size:13.5px;line-height:1.35}.stack tr.r td.tn::before{content:attr(data-l);display:block;color:var(--soft);font:600 11.5px Figtree,sans-serif;margin-bottom:1px}.stack tr.d td{display:block}}
 
 /* match the other lessons' type scale */
 h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif}
@@ -400,7 +400,7 @@ function renderBrowse(){const q=norm($('#q').value),f=$('#flt').value;
   const L=V.filter(v=>(!q||norm(v.i).includes(q)||norm(v.e).includes(q))&&(f==='all'||(f==='weak'&&v.r)||(f==='strong'&&!v.r)||(f==='sep'&&v.s)||(f==='z'&&v.a!=='h')||(f==='learn'&&stageOf(v)<=1)||(f==='mast'&&stageOf(v)===3)));
   $('#cnt').textContent=L.length+(L.length===1?' verb':' verbs')+'. Tap a row for the full conjugation and an example.';
   const sp=v=>v.s?' '+v.s:'';
-  $('#tb').innerHTML=L.map(v=>`<tr class="r" data-i="${v.n}" tabindex="0"><td class="inf" data-l="Infinitive"><span class="dot s${stageOf(v)}" title="${STG[stageOf(v)]}"></span>${esc(v.i)}</td><td data-l="English">${esc(v.e)}</td><td data-l="Present">${esc(v.p[0]+sp(v))} · ${esc(v.p[2]+sp(v))}</td><td data-l="Past">${esc(v.ps[0]+sp(v))} · ${esc(v.ps[1]+sp(v))}</td><td data-l="Perfect">${esc(perfText(v,2))}</td></tr>${open===v.n?`<tr class="d"><td colspan="5">${detail(v)}</td></tr>`:''}`).join('')||'<tr><td colspan="5">No verbs found.</td></tr>'}
+  $('#tb').innerHTML=L.map(v=>`<tr class="r" data-i="${v.n}" tabindex="0"><td class="inf" data-l="Infinitive"><span class="dot s${stageOf(v)}" title="${STG[stageOf(v)]}"></span>${esc(v.i)}</td><td class="eng" data-l="English">${esc(v.e)}</td><td class="tn" data-l="Present">${esc(v.p[0]+sp(v))} · ${esc(v.p[2]+sp(v))}</td><td class="tn" data-l="Past">${esc(v.ps[0]+sp(v))} · ${esc(v.ps[1]+sp(v))}</td><td class="tn" data-l="Perfect">${esc(perfText(v,2))}</td></tr>${open===v.n?`<tr class="d"><td colspan="5">${detail(v)}</td></tr>`:''}`).join('')||'<tr><td colspan="5">No verbs found.</td></tr>'}
 $('#q').oninput=renderBrowse;$('#flt').onchange=renderBrowse;
 $('#tb').addEventListener('click',e=>{const r=e.target.closest('tr.r');if(!r)return;const n=+r.dataset.i;open=open===n?null:n;renderBrowse()});
 $('#tb').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.r'))e.target.click()});
