@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffe2c4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#33231a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffd5a6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#5c2a0a">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700;800&display=swap">
@@ -19,13 +19,13 @@
    PICTURE: the open lesson itself fills the page
    COLOUR and TYPE: white / deep ink, Dutch orange accent; Literata titles, Figtree UI
    LAYOUT: sidebar of chapters left, lesson right; on phones a menu button opens the same chapters */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--side:light-dark(#ffe2c4,#33231a);--ink:light-dark(#15181c,#eceff2);--mute:light-dark(#5d6670,#9aa4ae);--line:light-dark(#e1e4e8,#2a3036);--hov:light-dark(#eaecef,#20252a);--acc:#e8590c;--accs:light-dark(#fff1e8,#3a2416)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--side:light-dark(#ffd5a6,#5c2a0a);--ink:light-dark(#15181c,#eceff2);--mute:light-dark(#5d6670,#9aa4ae);--line:light-dark(#e1e4e8,#2a3036);--hov:light-dark(#eaecef,#20252a);--acc:#e8590c;--accs:light-dark(#fff1e8,#3a2416)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{background:var(--side)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden}
-aside{--line:light-dark(#f3c69a,#4a3423);--hov:light-dark(#ffd3a8,#45301f);--pill:light-dark(#ffcf9f,#4a3423);--mute:light-dark(#6b4f38,#c2ab95);--sel:light-dark(#fff3e6,#5a3418);--selb:light-dark(#f08a3e,#e8590c);--selt:light-dark(#c2410c,#ffb27a);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow-y:auto;position:relative;z-index:10}
+aside{--line:light-dark(#f4b678,#7a3c14);--hov:light-dark(#ffc685,#6e3410);--pill:light-dark(#ffbf7a,#7a3c14);--mute:light-dark(#6b4a30,#dcb79a);--sel:light-dark(#fff3e6,#87410f);--selb:light-dark(#f08a3e,#e8590c);--selt:light-dark(#c2410c,#ffb27a);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow-y:auto;position:relative;z-index:10}
 .brand{padding:18px 18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .brand .logo{display:block;width:100%;max-width:220px;height:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .brand .icon{display:none}
@@ -56,7 +56,7 @@ nav a:focus-visible{outline:2px solid var(--selb);outline-offset:1px}
 main{position:relative;height:100dvh}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:24px;text-align:center}
-.sync{margin:6px 12px 14px;padding:12px;border-radius:12px;background:light-dark(#fff8f0,#2a1d14);border:1px solid var(--line);font-size:13px;line-height:1.4}
+.sync{margin:6px 0 10px;padding:12px;border-radius:12px;background:light-dark(#fff8f0,#4a2008);border:1px solid var(--line);font-size:13px;line-height:1.4}
 .sync-st{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
 .sync-dot{flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:var(--mute)}
 .sync-dot.ok{background:#16a34a}.sync-dot.busy{background:#ff7a1a}.sync-dot.err{background:#dc2626}
@@ -74,7 +74,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
  .brand{padding:10px 16px 8px;flex-direction:row;gap:10px;text-align:start}.brand .logo,.foot,.home-logo{display:none}
  .brand .icon{display:block;width:40px;height:40px;flex:none}
  .brand h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font:700 19px/1.1 Literata,Georgia,serif}
- .sync{margin:10px 4px 2px;padding:10px}.sync-row{margin-top:6px}
+ .sync-row{margin-top:6px}
  .menu{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 14px;min-height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
  .menu:focus-visible{outline:2px solid var(--selb);outline-offset:1px}
  .menu .t{display:flex;flex-direction:column;line-height:1.2}
@@ -123,7 +123,7 @@ function setGroup(btn,open){
   document.getElementById(btn.getAttribute('aria-controls')).hidden=!open;
 }
 function setMenu(open){menu.setAttribute('aria-expanded',open);nav.hidden=mq.matches&&!open}
-function placeSync(){const b=document.getElementById('sync');if(!b)return;if(mq.matches){if(b.parentNode!==nav)nav.appendChild(b)}else if(b.parentNode===nav)nav.after(b)}
+function placeSync(){const b=document.getElementById('sync'),a=nav.querySelector('a.start');if(b&&a&&a.nextElementSibling!==b)a.after(b)}
 function layout(){setMenu(false);placeSync()}
 mq.addEventListener('change',layout);
 menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));

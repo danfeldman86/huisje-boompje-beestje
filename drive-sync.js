@@ -42,7 +42,7 @@
     if(state==='error'){$t.textContent='Sync didn’t work. Check your connection and try again.';$b.textContent='Try again';$d.className='sync-dot err';return}
     if(!on){$t.textContent='Save your progress to Google Drive to use it on all your devices.';$b.textContent='Sign in with Google';$d.className='sync-dot';return}
     if(live&&lastSync){$t.textContent='Synced with Google Drive · '+ago(lastSync);$b.textContent='Sync now';$d.className='sync-dot ok';return}
-    $t.textContent='Google Drive is connected. Tap anywhere to sync.';$b.textContent='Sync now';$d.className='sync-dot';
+    $t.textContent='Google Drive is connected. Tap to sync this device.';$b.textContent='Sync now';$d.className='sync-dot';
   }
   render();setInterval(render,30000);
 
@@ -60,7 +60,7 @@
         if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)){state='error';render();return}
         token=r.access_token;exp=Date.now()+(Number(r.expires_in||3600)-60)*1000;ls.set(ON,'1');sync(true);
       },
-      error_callback:function(){declined=true;state=ls.get(ON)?'idle':'off';render()}});
+      error_callback:function(){state=ls.get(ON)?'idle':'off';render()}});
     return client;
   }
   loadGis().then(getClient).catch(function(){});
@@ -69,19 +69,8 @@
   }
   $b.addEventListener('click',function(){
     if(valid()){sync(true);return}
-    declined=false;signIn();
+    signIn();
   });
-  // Already connected on this device: the first tap anywhere renews Google's sign-in and syncs.
-  // (Google only renews it after a tap or click, so it can't happen silently on load.)
-  var declined=false,lastTry=0;
-  function autoTap(e){
-    if(valid()||declined||!ls.get(ON)||busy)return;
-    if(e&&e.target&&e.target.closest&&e.target.closest('#sync'))return;
-    if(!(window.google&&google.accounts&&google.accounts.oauth2)||Date.now()-lastTry<60000)return;
-    lastTry=Date.now();getClient().requestAccessToken({prompt:''});
-  }
-  document.addEventListener('click',autoTap,true);
-  function hookFrame(){try{var d=document.getElementById('frame').contentDocument;if(d&&!d.__hbbTap){d.__hbbTap=1;d.addEventListener('click',autoTap,true)}}catch(e){}}
   $o.addEventListener('click',function(){
     try{if(token&&google.accounts.oauth2.revoke)google.accounts.oauth2.revoke(token,function(){})}catch(e){}
     token=null;exp=0;fileId=null;lastSync=0;ls.del(ON);state='off';render();
@@ -145,7 +134,7 @@
   }
   function reloadLesson(){try{var f=document.getElementById('frame');if(f&&f.contentWindow)f.contentWindow.location.reload()}catch(e){}}
   function labelLesson(){try{var d=document.getElementById('frame').contentDocument,el=d&&d.getElementById('sync');if(el&&valid())el.textContent='Progress synced with Google Drive'}catch(e){}}
-  var fr=document.getElementById('frame');if(fr){fr.addEventListener('load',labelLesson);fr.addEventListener('load',hookFrame);hookFrame()}
+  var fr=document.getElementById('frame');if(fr)fr.addEventListener('load',labelLesson);
 
   // Watch for new progress and upload it a few seconds later while signed in.
   setInterval(function(){if(stamp()&&valid()){clearTimeout(timer);timer=setTimeout(function(){sync(false)},3000)}},3000);
