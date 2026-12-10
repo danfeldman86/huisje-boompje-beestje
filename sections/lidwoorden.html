@@ -257,7 +257,12 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
   <p class="muted">Learn each noun together with de or het. Search in Dutch or English, or show only de-words or het-words.</p>
   <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the word list">
   <div class="gcats" id="gcats"></div>
-  <div class="scroll"><table class="stack">
+  <style>
+  /* Word list: the de/het filter chips stay, the type column is hidden; on phones Dutch left, English right */
+  .wl th:nth-child(3),.wl td:nth-child(3){display:none}
+  @media(max-width:600px){.wl thead{display:none}.wl tr{display:table-row}.wl td{display:table-cell;padding:9px 8px 9px 0;border-bottom:1px solid var(--vline);vertical-align:top}.wl td:first-child{white-space:nowrap;padding-right:14px}}
+  </style>
+  <div class="scroll"><table class="stack wl">
     <thead><tr><th>Dutch</th><th>English</th><th>Type</th></tr></thead>
     <tbody id="gt"></tbody>
   </table></div>
