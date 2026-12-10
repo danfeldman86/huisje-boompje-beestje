@@ -93,12 +93,17 @@ fieldset select{width:100%}
 .miss{display:flex;flex-wrap:wrap;gap:6px}
 /* flashcards */
 .fc{perspective:1400px;cursor:pointer;max-width:720px;margin:10px auto 0}
-.fci{position:relative;min-height:400px;transition:transform .5s;transform-style:preserve-3d}
+.fci{position:relative;display:grid;min-height:400px;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fci{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background:var(--card);display:flex;flex-direction:column;gap:12px;overflow:auto}
+.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background:var(--card);display:flex;flex-direction:column;gap:12px}
 .front{justify-content:center;align-items:center;text-align:center;background:linear-gradient(180deg,var(--card) 70%,var(--tint))}
 .back{transform:rotateY(180deg)}
 @media(prefers-reduced-motion:reduce){.fci{transition:none}}
+.fc{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.fc.go-l{animation:fcL .22s ease-out}.fc.go-r{animation:fcR .22s ease-out}
+@keyframes fcL{from{transform:translateX(40px);opacity:.3}}@keyframes fcR{from{transform:translateX(-40px);opacity:.3}}
+.fc-touch{display:none}
+@media(pointer:coarse){.fc-touch{display:inline}.fc-mouse,#fcPrev,#fcNext{display:none}.fcbar{justify-content:center;text-align:center}}
 .fcbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto}
 /* browse */
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
@@ -184,7 +189,7 @@ nav a{font-size:15px}
     <div class="fc" id="fc" tabindex="0" aria-label="Flashcard, press space to flip"><div class="fci"><div class="face front" id="fcF"></div><div class="face back" id="fcB"></div></div></div>
     <div class="fcbar" style="margin-top:14px">
       <button class="btn ghost" id="fcPrev">← Previous</button>
-      <span class="muted">Tap the card or press space to flip it. Flashcards don't change your review schedule.</span>
+      <span class="muted"><span class="fc-touch">Tap the card to flip it, swipe left or right for the next card.</span><span class="fc-mouse">Tap the card or press space to flip it.</span> Flashcards don't change your review schedule.</span>
       <button class="btn" id="fcNext">Next →</button>
     </div>
   </section>
@@ -366,7 +371,12 @@ function fcShow(){const v=fcList[fcI];if(!v)return;$('#fc').classList.remove('fl
 $('#fcPool').innerHTML=POOLS.map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('');$('#fcPool').value='all';
 $('#fcPool').onchange=()=>fcBuild(false);$('#fcDir').onchange=fcShow;$('#fcShuf').onclick=()=>fcBuild(true);
 $('#fc').onclick=()=>$('#fc').classList.toggle('flip');
-const fcMove=d=>{fcI=(fcI+d+fcList.length)%fcList.length;fcShow()};
+const fcMove=d=>{fcI=(fcI+d+fcList.length)%fcList.length;fcShow();const c=$('#fc');c.classList.remove('go-l','go-r');void c.offsetWidth;c.classList.add(d>0?'go-l':'go-r')};
+(()=>{const c=$('#fc');let x0=null,y0=0,swiped=false;
+  c.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;swiped=false},{passive:true});
+  c.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;fcMove(dx<0?1:-1)}},{passive:true});
+  c.addEventListener('click',e=>{if(swiped){swiped=false;e.stopImmediatePropagation();e.preventDefault()}},true)})();
 $('#fcPrev').onclick=()=>fcMove(-1);$('#fcNext').onclick=()=>fcMove(1);
 document.addEventListener('keydown',e=>{if(view!=='cards'||/INPUT|SELECT/.test(document.activeElement.tagName))return;
   if(e.key===' '){e.preventDefault();$('#fc').classList.toggle('flip')}if(e.key==='ArrowRight')fcMove(1);if(e.key==='ArrowLeft')fcMove(-1)});
