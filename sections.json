@@ -1,13 +1,121 @@
 [
-{"id": "zeg-het-maar", "group": "Woordenschat", "title": "Zeg het maar", "sub": "Everyday phrases for errands, work, home and small talk", "file": "sections/zeg-het-maar.html"},
-{"id": "werkwoorden", "group": "Woordenschat", "title": "Werkwoorden", "sub": "Verb trainer with spaced repetition", "file": "sections/verb-trainer.html"},
-{"id": "lidwoorden", "group": "Grammatica", "title": "Lidwoorden", "sub": "De, het and een: which article to use", "file": "sections/lidwoorden.html"},
-{"id": "perfectum", "group": "Grammatica", "title": "Voltooid tegenwoordige tijd", "sub": "Default past tense in everyday Dutch", "file": "sections/perfectum.html"},
-{"id": "onvoltooid-verleden-tijd", "group": "Grammatica", "title": "Onvoltooid verleden tijd", "sub": "Simple past for stories and descriptions", "file": "sections/onvoltooid-verleden-tijd.html"},
-{"id": "ontkenning", "group": "Grammatica", "title": "Geen, niet & wel", "sub": "Negation", "file": "sections/negation.html"},
-{"id": "aan-het", "group": "Grammatica", "title": "Zijn + aan het", "sub": "Being in the middle of something", "file": "sections/aan-het.html"},
-{"id": "zitten-staan-liggen", "group": "Grammatica", "title": "Zitten, staan, liggen", "sub": "Where English just says “is”", "file": "sections/zitten-staan-liggen.html"},
-{"id": "scheidbare-werkwoorden", "group": "Grammatica", "title": "Scheidbare werkwoorden", "sub": "Verbs that split in two, like opbellen", "file": "sections/scheidbare-werkwoorden.html"},
-{"id": "imperatief", "group": "Grammatica", "title": "De imperatief", "sub": "Giving instructions and making requests", "file": "sections/imperatief.html"},
-{"id": "inburgering-a2", "group": "Examen", "title": "Inburgering A2", "sub": "Five exam-style practice modules", "file": "sections/inburgering-a2.html"}
+ {
+  "id": "zeg-het-maar",
+  "group": "Woordenschat",
+  "title": "Zeg het maar",
+  "sub": "Everyday phrases for errands, work, home and small talk",
+  "file": "sections/zeg-het-maar.html"
+ },
+ {
+  "id": "werkwoorden",
+  "group": "Woordenschat",
+  "title": "Werkwoorden",
+  "sub": "Verb trainer with spaced repetition",
+  "file": "sections/verb-trainer.html"
+ },
+ {
+  "id": "getallen",
+  "group": "Woordenschat",
+  "title": "Getallen",
+  "sub": "Numbers, ordinals, years and prices",
+  "file": "sections/getallen.html"
+ },
+ {
+  "id": "kleuren",
+  "group": "Woordenschat",
+  "title": "Kleuren",
+  "sub": "Colours and how they change before a noun",
+  "file": "sections/kleuren.html"
+ },
+ {
+  "id": "lichaam",
+  "group": "Woordenschat",
+  "title": "Het lichaam",
+  "sub": "Body parts and what to say at the doctor’s",
+  "file": "sections/lichaam.html"
+ },
+ {
+  "id": "in-huis",
+  "group": "Woordenschat",
+  "title": "In huis",
+  "sub": "Rooms, furniture and where things are",
+  "file": "sections/in-huis.html"
+ },
+ {
+  "id": "eten",
+  "group": "Woordenschat",
+  "title": "Eten",
+  "sub": "Fruit, vegetables, food and drinks",
+  "file": "sections/eten.html"
+ },
+ {
+  "id": "lidwoorden",
+  "group": "Grammatica",
+  "title": "Lidwoorden",
+  "sub": "De, het and een: which article to use",
+  "file": "sections/lidwoorden.html"
+ },
+ {
+  "id": "perfectum",
+  "group": "Grammatica",
+  "title": "Voltooid tegenwoordige tijd",
+  "sub": "Default past tense in everyday Dutch",
+  "file": "sections/perfectum.html"
+ },
+ {
+  "id": "onvoltooid-verleden-tijd",
+  "group": "Grammatica",
+  "title": "Onvoltooid verleden tijd",
+  "sub": "Simple past for stories and descriptions",
+  "file": "sections/onvoltooid-verleden-tijd.html"
+ },
+ {
+  "id": "ontkenning",
+  "group": "Grammatica",
+  "title": "Geen, niet & wel",
+  "sub": "Negation",
+  "file": "sections/negation.html"
+ },
+ {
+  "id": "nog",
+  "group": "Grammatica",
+  "title": "Nog",
+  "sub": "Still, not yet, another, even",
+  "file": "sections/nog.html"
+ },
+ {
+  "id": "aan-het",
+  "group": "Grammatica",
+  "title": "Zijn + aan het",
+  "sub": "Being in the middle of something",
+  "file": "sections/aan-het.html"
+ },
+ {
+  "id": "zitten-staan-liggen",
+  "group": "Grammatica",
+  "title": "Zitten, staan, liggen",
+  "sub": "Where English just says “is”",
+  "file": "sections/zitten-staan-liggen.html"
+ },
+ {
+  "id": "scheidbare-werkwoorden",
+  "group": "Grammatica",
+  "title": "Scheidbare werkwoorden",
+  "sub": "Verbs that split in two, like opbellen",
+  "file": "sections/scheidbare-werkwoorden.html"
+ },
+ {
+  "id": "imperatief",
+  "group": "Grammatica",
+  "title": "De imperatief",
+  "sub": "Giving instructions and making requests",
+  "file": "sections/imperatief.html"
+ },
+ {
+  "id": "inburgering-a2",
+  "group": "Examen",
+  "title": "Inburgering A2",
+  "sub": "Five exam-style practice modules",
+  "file": "sections/inburgering-a2.html"
+ }
 ]

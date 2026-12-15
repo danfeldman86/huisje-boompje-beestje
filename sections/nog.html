@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nog</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Nog</h1>
+  <p class="sub">One small word with many jobs: <span class="nl">nog</span> means “still”, “yet”, “another”, “more” or “even”, depending on the sentence. What it means, how it pairs with <span class="nl">al</span> and <span class="nl">niet meer</span>, where it goes in the sentence, everyday phrases, practice drills and a quick reference.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-al" aria-controls="al" aria-selected="false">2 · Al, nog &amp; niet meer</button>
+  <button role="tab" id="t-phr" aria-controls="phr" aria-selected="false">3 · Everyday phrases</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">4 · Practise</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">5 · Quick reference</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Nog: something continues, or there is more</h2>
+      <p>The basic idea of <b>nog</b> is that something is <b>not over yet</b>: a situation still continues, something hasn’t happened yet, or there is more to come.</p>
+      <p>English needs different words for this (still, yet, another, more, even), so the meaning depends on what <b>nog</b> is combined with.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Dutch</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">nog</td><td>still</td></tr>
+          <tr><td class="nl">nog niet · nog geen</td><td>not yet · no … yet</td></tr>
+          <tr><td class="nl">nog nooit</td><td>never (so far)</td></tr>
+          <tr><td class="nl">nog een · nog een keer</td><td>another, one more · again</td></tr>
+          <tr><td class="nl">nog meer · nog wat</td><td>more · some more</td></tr>
+          <tr><td class="nl">nog + comparative</td><td>even (nog beter = even better)</td></tr>
+          <tr><td class="nl">nog maar</td><td>only (just)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Still</h3><p>A situation hasn’t ended. Use <b>nog steeds</b> (or <i>nog altijd</i>) for extra emphasis, often when it has lasted longer than expected.</p>
+      <ul class="ex"><li><span class="nl">Ik woon <span class="pt">nog</span> in Utrecht.</span><small>I still live in Utrecht.</small></li><li><span class="nl">Is hij <span class="pt">nog</span> op kantoor?</span><small>Is he still at the office?</small></li><li><span class="nl">Het regent <span class="pt">nog steeds</span>.</span><small>It’s still raining.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Not yet, never</h3><p><b>nog niet</b> and <b>nog geen</b> mean “not yet” and “no … yet”. <b>nog nooit</b> means “never (up to now)”.</p>
+      <ul class="ex"><li><span class="nl">Ik ben <span class="pt">nog niet</span> klaar.</span><small>I’m not ready yet.</small></li><li><span class="nl">We hebben <span class="pt">nog geen</span> huis.</span><small>We don’t have a house yet.</small></li><li><span class="nl">Ik ben <span class="pt">nog nooit</span> in Groningen geweest.</span><small>I’ve never been to Groningen.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Another, more, again</h3><p><b>nog een</b> + noun is “another” or “one more”. <b>nog een keer</b> or <b>nog eens</b> is “again”. <b>nog meer</b> and <b>nog wat</b> are “more” and “some more”.</p>
+      <ul class="ex"><li><span class="nl"><span class="pt">Nog een</span> koffie, graag.</span><small>Another coffee, please.</small></li><li><span class="nl">Kunt u dat <span class="pt">nog een keer</span> zeggen?</span><small>Could you say that again?</small></li><li><span class="nl">Wil je <span class="pt">nog wat</span> soep?</span><small>Would you like some more soup?</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Even (with a comparative)</h3><p>Before a comparative, <b>nog</b> means “even”.</p>
+      <ul class="ex"><li><span class="nl">Morgen wordt het <span class="pt">nog</span> warmer.</span><small>Tomorrow it will be even warmer.</small></li><li><span class="nl">Zijn nieuwe baan is <span class="pt">nog</span> beter.</span><small>His new job is even better.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">5</span><div><h3>Still to come, left over</h3><p><b>nog</b> also says something is still to be done, or still left.</p>
+      <ul class="ex"><li><span class="nl">Ik moet <span class="pt">nog</span> boodschappen doen.</span><small>I still have to do the shopping.</small></li><li><span class="nl">Er is <span class="pt">nog</span> koffie.</span><small>There’s still some coffee (left).</small></li><li><span class="nl"><span class="pt">Nog</span> twee dagen tot de vakantie.</span><small>Two more days until the holiday.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">6</span><div><h3>Only: nog maar</h3><p><b>nog maar</b> means “only” or “just”: less (or earlier) than you might expect.</p>
+      <ul class="ex"><li><span class="nl">Ik woon hier <span class="pt">nog maar</span> drie maanden.</span><small>I’ve only lived here for three months.</small></li><li><span class="nl">Het is <span class="pt">nog maar</span> maandag.</span><small>It’s only Monday.</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="al">Next: al, nog &amp; niet meer →</button></div>
+</section>
+
+<section class="panel" id="al" role="tabpanel" aria-labelledby="t-al" hidden>
+  <h2>Al, nog and their opposites</h2>
+  <p class="muted"><b>al</b> (already) and <b>nog</b> (still) come in pairs with their negatives. The answer to a question usually flips to the other one.</p>
+  <div class="grid">
+    <div class="card rule"><span class="n">1</span><div><h3>Al → nog niet</h3><p>The negative of <b>al</b> (already) is <b>nog niet</b> or <b>nog geen</b> (not yet).</p>
+      <ul class="ex"><li><span class="nl">Ben je <span class="pt">al</span> klaar? – Nee, <span class="pt">nog niet</span>.</span><small>Are you ready yet? – No, not yet.</small></li><li><span class="nl">Heb je <span class="pt">al</span> een fiets? – Nee, ik heb <span class="pt">nog geen</span> fiets.</span><small>Do you have a bike yet? – No, I don’t have a bike yet.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>Nog → niet meer</h3><p>The negative of <b>nog</b> (still) is <b>niet meer</b> or <b>geen … meer</b> (no longer, not any more).</p>
+      <ul class="ex"><li><span class="nl">Woon je <span class="pt">nog</span> in Leiden? – Nee, <span class="pt">niet meer</span>.</span><small>Do you still live in Leiden? – No, not any more.</small></li><li><span class="nl">Is er <span class="pt">nog</span> melk? – Nee, er is <span class="pt">geen</span> melk <span class="pt">meer</span>.</span><small>Is there still milk? – No, there’s no milk left.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>Al vs nog maar with time</h3><p>With a period of time, <b>al</b> says “that’s long”, <b>nog maar</b> says “that’s short”.</p>
+      <ul class="ex"><li><span class="nl">Ik woon hier <span class="pt">al</span> tien jaar.</span><small>I’ve been living here for ten years (already).</small></li><li><span class="nl">Ik woon hier <span class="pt">nog maar</span> een maand.</span><small>I’ve only been living here for a month.</small></li></ul></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>Where nog goes</h3><p>In a main clause <b>nog</b> comes after the conjugated verb (and after the subject in a question). It goes after pronouns and most definite objects, and before <i>niet</i>, <i>geen</i>, <i>nooit</i> and <i>maar</i>.</p>
+      <ul class="ex"><li><span class="nl">Ik heb het boek <span class="pt">nog niet</span> gelezen.</span><small>I haven’t read the book yet.</small></li><li><span class="nl">Heb je <span class="pt">nog</span> tijd?</span><small>Do you still have time?</small></li><li><span class="nl">…omdat ik <span class="pt">nog niet</span> klaar ben.</span><small>…because I’m not ready yet. (verb at the end, nog stays before niet)</small></li></ul></div></div>
+  </div>
+  <div class="card">
+    <h3>Quick overview</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Positive</th><th>Negative</th></tr></thead>
+      <tbody>
+        <tr><td><span class="nl">al</span> already</td><td><span class="nl">nog niet · nog geen</span> not yet</td></tr>
+        <tr><td><span class="nl">nog</span> still</td><td><span class="nl">niet meer · geen … meer</span> no longer</td></tr>
+        <tr><td><span class="nl">al eens</span> ever, before</td><td><span class="nl">nog nooit</span> never (so far)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="ex"><li><span class="nl">Ben je <span class="pt">al eens</span> in Maastricht geweest? – Nee, <span class="pt">nog nooit</span>.</span><small>Have you ever been to Maastricht? – No, never.</small></li></ul>
+  </div>
+  <div class="row"><button class="btn" data-go="phr">Next: everyday phrases →</button></div>
+</section>
+
+<section class="panel" id="phr" role="tabpanel" aria-labelledby="t-phr" hidden>
+  <h2>Nog in everyday phrases</h2>
+  <p class="muted">You’ll hear these all the time in shops, at work and when saying goodbye.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Saying goodbye</h3>
+      <ul class="ex">
+        <li><span class="nl">Nog een fijne dag!</span><small>Have a nice rest of the day!</small></li>
+        <li><span class="nl">Nog een fijn weekend!</span><small>Have a nice (rest of the) weekend!</small></li>
+        <li><span class="nl">Nog veel plezier!</span><small>Enjoy the rest of it!</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>In a shop or café</h3>
+      <ul class="ex">
+        <li><span class="nl">Anders nog iets? · Verder nog iets?</span><small>Anything else?</small></li>
+        <li><span class="nl">Nee, dat was het.</span><small>No, that’s all.</small></li>
+        <li><span class="nl">Nog een biertje?</span><small>Another beer?</small></li>
+        <li><span class="nl">Mag ik nog wat water?</span><small>Could I have some more water?</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Asking and waiting</h3>
+      <ul class="ex">
+        <li><span class="nl">Ik heb nog een vraag.</span><small>I have one more question.</small></li>
+        <li><span class="nl">Kunt u dat nog een keer zeggen?</span><small>Could you say that again?</small></li>
+        <li><span class="nl">Wacht nog even.</span><small>Wait a moment (a bit longer).</small></li>
+        <li><span class="nl">Nog even geduld, alstublieft.</span><small>Just a little more patience, please.</small></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Time and plans</h3>
+      <ul class="ex">
+        <li><span class="nl">Het is nog vroeg.</span><small>It’s still early.</small></li>
+        <li><span class="nl">Wat moet je nog doen?</span><small>What do you still have to do?</small></li>
+        <li><span class="nl">Hij is nog steeds niet gekomen.</span><small>He still hasn’t come.</small></li>
+        <li><span class="nl">Nog vijf minuten!</span><small>Five more minutes!</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Quick reference</h2>
+  <p class="muted">Every combination with nog from the lesson. Search in Dutch or English, or filter by meaning.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the quick reference">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Meaning</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
+</section>
+</div>
+
+<script>
+{
+// What does nog mean here? [sentence, meaning index, english]
+const MEAN_OPTS=['still','not yet / never','another, more, again','even','only'];
+const MEAN_WHY=['nog on its own (or nog steeds): something still continues, or is still left or still to do.','nog niet / nog geen / nog nooit: it hasn’t happened (yet).','nog een, nog een keer, nog wat, nog meer: one more, again, some more.','nog + a comparative (-er form): even.','nog maar: only, just.'];
+const MEAN=[
+['Woon je nog in Amsterdam?',0,'Do you still live in Amsterdam?'],
+['Het regent nog steeds.',0,'It’s still raining.'],
+['Ze slaapt nog.',0,'She’s still asleep.'],
+['Ik moet nog werken.',0,'I still have to work.'],
+['Er is nog brood.',0,'There’s still some bread.'],
+['Ik ben nog niet klaar.',1,'I’m not ready yet.'],
+['We hebben nog geen kinderen.',1,'We don’t have children yet.'],
+['Ik heb nog nooit sushi gegeten.',1,'I’ve never eaten sushi.'],
+['Nog een thee, graag.',2,'Another tea, please.'],
+['Kun je dat nog een keer uitleggen?',2,'Can you explain that again?'],
+['Wil je nog wat taart?',2,'Would you like some more cake?'],
+['Mijn zus is nog langer dan ik.',3,'My sister is even taller than me.'],
+['Deze les is nog moeilijker.',3,'This lesson is even harder.'],
+['Hij is nog maar zestien.',4,'He’s only sixteen.'],
+['Het is nog maar tien uur.',4,'It’s only ten o’clock.']
+];
+// Al, nog or the negative? [question, options, answer index, english, why]
+const AL=[
+['Ben je al klaar? – Nee, ik ben ___ klaar.',['nog niet','niet meer','al'],0,'Are you ready yet? – No, I’m not ready yet.','The negative of al (already) is nog niet (not yet).'],
+['Woon je nog in Utrecht? – Nee, ik woon er ___.',['nog niet','niet meer','nog'],1,'Do you still live in Utrecht? – No, I don’t live there any more.','The negative of nog (still) is niet meer (not any more).'],
+['Heb je nog koffie? – Nee, ik heb geen koffie ___.',['meer','nog','al'],0,'Do you still have coffee? – No, I don’t have any coffee left.','geen … meer = no more, none left.'],
+['Heb je al een baan? – Nee, ik heb ___ baan.',['nog geen','geen meer','al geen'],0,'Do you have a job yet? – No, I don’t have a job yet.','With a noun, “not yet” is nog geen.'],
+['Werk je nog bij de bank? – Nee, ik werk daar ___.',['niet meer','nog niet','nog'],0,'Do you still work at the bank? – No, I don’t work there any more.','The negative of nog (still) is niet meer.'],
+['Is de trein al vertrokken? – Nee, ___.',['nog niet','niet meer','al'],0,'Has the train left yet? – No, not yet.','The negative of al (already) is nog niet.'],
+['Ik woon hier ___ tien jaar. Ik ken de stad heel goed.',['al','nog maar','nog niet'],0,'I’ve been living here for ten years. I know the city very well.','Ten years feels long: al.'],
+['Ik woon hier ___ twee weken. Alles is nieuw voor me.',['al','nog maar','niet meer'],1,'I’ve only been living here for two weeks. Everything is new to me.','A short time: nog maar = only.'],
+['Ben je ooit in Parijs geweest? – Nee, ___.',['nog nooit','niet meer','al'],0,'Have you ever been to Paris? – No, never.','Never (up to now): nog nooit.'],
+['Rook je nog? – Nee, ik rook ___.',['niet meer','nog niet','nog'],0,'Do you still smoke? – No, I don’t smoke any more.','The negative of nog (still) is niet meer.'],
+['Is het eten al klaar? – Ja, het is ___ klaar.',['al','nog','nog niet'],0,'Is the food ready yet? – Yes, it’s ready (already).','A yes-answer to an al-question keeps al.'],
+['Slaapt de baby al? – Nee, hij is ___ wakker.',['nog','al','niet meer'],0,'Is the baby asleep yet? – No, he’s still awake.','Still awake: nog.']
+];
+// Complete with nog … [parts, english]
+const FILL=[
+[['Wil je ',['nog een'],' kopje thee?'],'Would you like another cup of tea?'],
+[['Kunt u dat ',['nog een keer','nog eens'],' zeggen?'],'Could you say that again?'],
+[['Het regent ',['nog steeds','nog altijd'],'.'],'It’s still raining. (emphatic)'],
+[['Ik heb ',['nog nooit'],' sushi gegeten.'],'I have never eaten sushi.'],
+[['We hebben ',['nog geen'],' huis.'],'We don’t have a house yet.'],
+[['Ik ben ',['nog niet'],' klaar.'],'I’m not ready yet.'],
+[['Mag ik ',['nog wat','nog meer','nog een beetje'],' water?'],'Could I have some more water?'],
+[['Het is ',['nog maar'],' maandag.'],'It’s only Monday.'],
+[['Ik heb ',['nog een'],' vraag.'],'I have one more question.'],
+[['',['Nog'],' een fijne dag!'],'Have a nice rest of the day!'],
+[['Ik moet ',['nog'],' boodschappen doen.'],'I still have to do the shopping.'],
+[['Woon je ',['nog'],' in Rotterdam?'],'Do you still live in Rotterdam?']
+];
+// Even: nog + comparative [before, answer, after, base adjective, english]
+const EVEN=[
+['Dit huis is duur, maar dat huis is ','nog duurder','.','duur','This house is expensive, but that house is even more expensive.'],
+['Amsterdam is groot, maar Londen is ','nog groter','.','groot','Amsterdam is big, but London is even bigger.'],
+['Het eten was goed, maar het dessert was ','nog beter','.','goed','The food was good, but the dessert was even better.'],
+['Vandaag is het koud, maar morgen wordt het ','nog kouder','.','koud','It’s cold today, but tomorrow it will be even colder.'],
+['Les 3 was moeilijk, maar les 4 is ','nog moeilijker','.','moeilijk','Lesson 3 was hard, but lesson 4 is even harder.'],
+['Ik werk veel, maar mijn baas werkt ','nog meer','.','veel','I work a lot, but my boss works even more.'],
+['Ik was laat, maar Tim was ','nog later','.','laat','I was late, but Tim was even later.'],
+['Maandag is het druk, maar vrijdag is het ','nog drukker','.','druk','Monday is busy, but Friday is even busier.'],
+['De film was lang, maar het boek is ','nog langer','.','lang','The film was long, but the book is even longer.'],
+['De foto is mooi, maar het echte uitzicht is ','nog mooier','.','mooi','The photo is beautiful, but the real view is even more beautiful.']
+];
+// Word order [first word, rest, end, english]
+const ORDER=[
+['Ik','heb het boek nog niet gelezen','.','I haven’t read the book yet.'],
+['Woon','je nog in Den Haag','?','Do you still live in The Hague?'],
+['We','hebben nog geen kinderen','.','We don’t have children yet.'],
+['Hij','is nog nooit in Amsterdam geweest','.','He has never been to Amsterdam.'],
+['Het','is nog maar acht uur','.','It’s only eight o’clock.'],
+['Ze','moet nog boodschappen doen','.','She still has to do the shopping.'],
+['Ik','ben nog niet klaar','.','I’m not ready yet.'],
+['Kunt','u dat nog een keer zeggen','?','Could you say that again?'],
+['Morgen','wordt het nog warmer','.','Tomorrow it will be even warmer.'],
+['Er','is geen melk meer','.','There’s no milk left.']
+];
+const DRILLS=[
+ {key:'mean',label:'What does nog mean here?',make:()=>MEAN.map(m=>({t:'mc',q:m[0],opts:MEAN_OPTS,a:m[1],en:m[2],why:MEAN_WHY[m[1]],whyAlways:true,hint:'Choose the meaning of nog in this sentence.'}))},
+ {key:'al',label:'Al, nog or the negative?',make:()=>AL.map(q=>({t:'mc',q:q[0],opts:q[1],a:q[2],show:q[0].replace('___',q[1][q[2]]),en:q[3],why:q[4],whyAlways:true}))},
+ {key:'fill',label:'Complete with nog',make:()=>FILL.map(f=>({t:'gap',parts:f[0],hint:f[1]}))},
+ {key:'even',label:'Even: nog + comparative',make:()=>EVEN.map(e=>({t:'gap',parts:[e[0],[e[1]],e[2]],hint:'Use nog + the -er form of '+e[3]+'. '+e[4],why:e[3]+' → '+e[1]+' (even …).'}))},
+ {key:'order',label:'Word order',make:()=>ORDER.map(o=>({t:'order',pre:o[0],tokens:o[1].split(' '),end:o[2],hint:'Build the sentence: '+o[3]}))}
+];
+// quick reference: [dutch, english, meaning]
+const GLOSS=[
+['nog','still','still'],['nog steeds · nog altijd','still (emphatic)','still'],['Ik moet nog …','I still have to …','still'],['Er is nog …','there’s still some … (left)','still'],['Het is nog vroeg.','It’s still early.','still'],
+['nog niet','not yet','not yet'],['nog geen','no … yet','not yet'],['nog nooit','never (so far)','not yet'],['nog steeds niet','still not','not yet'],
+['nog een','another, one more','more & again'],['nog een keer · nog eens','again, once more','more & again'],['nog meer','(even) more','more & again'],['nog wat · nog een beetje','some more, a bit more','more & again'],['nog iets','something else','more & again'],['nog even','a moment (longer)','more & again'],
+['nog + comparative','even …','even'],['nog beter','even better','even'],['nog groter','even bigger','even'],['nog meer','even more','even'],
+['nog maar','only, just','only'],['Het is nog maar maandag.','It’s only Monday.','only'],
+['al','already','opposites'],['niet meer','not any more, no longer','opposites'],['geen … meer','no more …, none left','opposites'],['al eens','ever, before','opposites'],
+['Nog een fijne dag!','Have a nice rest of the day!','phrases'],['Nog een fijn weekend!','Have a nice weekend!','phrases'],['Nog veel plezier!','Enjoy the rest of it!','phrases'],['Anders nog iets? · Verder nog iets?','Anything else?','phrases'],['Ik heb nog een vraag.','I have one more question.','phrases'],['Kunt u dat nog een keer zeggen?','Could you say that again?','phrases'],['Wacht nog even.','Wait a moment.','phrases'],['Nog even geduld.','Just a little more patience.','phrases']
+];
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
+}
+
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  try{window.hbbScores&&window.hbbScores.save(R.mode,s,n)}catch(e){}
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+<script src="scores.js"></script>
+</body>
+</html>

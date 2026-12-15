@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kleuren</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Kleuren</h1>
+  <p class="sub">Colours (<span class="nl">de kleur</span> = the colour): the basic colours and shades, how colours change before a noun, practice drills and a word list. Tap 🔊 to hear a word.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-using" aria-controls="using" aria-selected="false">2 · Using colours</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">3 · Practise</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">4 · Word list</button>
+</nav>
+
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <h2>Colours</h2>
+  <p class="muted">The second form is the one you use before a noun (de rode auto).</p>
+  <div class="vgrid" id="vgrid"></div>
+  <div class="row"><button class="btn" data-go="using">Next: using colours →</button></div>
+</section>
+
+<section class="panel" id="using" role="tabpanel" aria-labelledby="t-using" hidden>
+  <h2>Using colours</h2>
+  <p class="muted">Colours are adjectives, so they follow the normal adjective rules (see Lidwoorden).</p>
+  <div class="grid">
+<div class="card rule"><span class="n">1</span><div><h3>Add -e before a noun</h3><p>Before a noun a colour usually gets <b>-e</b>. The exception: a <b>het-word</b> with <b>een</b> (or no article) in the singular.</p><ul class="ex"><li><span class="nl">de <span class="pt">rode</span> auto · het <span class="pt">rode</span> huis</span><small>the red car · the red house</small></li><li><span class="nl">een <span class="pt">rood</span> huis</span><small>a red house (het-word + een: no -e)</small></li><li><span class="nl"><span class="pt">rode</span> appels</span><small>red apples</small></li></ul></div></div><div class="card rule"><span class="n">2</span><div><h3>Spelling changes</h3><p>The usual spelling rules apply: a long vowel stays long, a final f/s become v/z, a short vowel doubles the consonant.</p><ul class="ex"><li><span class="nl">geel → gele · rood → rode</span><small>yellow · red</small></li><li><span class="nl">grijs → grijze</span><small>grey</small></li><li><span class="nl">wit → witte</span><small>white</small></li></ul></div></div><div class="card rule"><span class="n">3</span><div><h3>Colours that never change</h3><p><b>oranje</b>, <b>roze</b>, <b>beige</b>, <b>lila</b> and <b>turquoise</b> never get an extra -e.</p><ul class="ex"><li><span class="nl">een <span class="pt">oranje</span> fiets · de <span class="pt">roze</span> jas</span><small>an orange bike · the pink coat</small></li></ul></div></div><div class="card rule"><span class="n">4</span><div><h3>After the verb: no -e</h3><p>When the colour comes after zijn, worden etc., it stays as it is.</p><ul class="ex"><li><span class="nl">De auto is <span class="pt">rood</span>.</span><small>The car is red.</small></li><li><span class="nl">Het gras wordt <span class="pt">geel</span>.</span><small>The grass is turning yellow.</small></li></ul></div></div><div class="card rule"><span class="n">5</span><div><h3>Light, dark and -ish</h3><p><b>licht-</b> and <b>donker-</b> are written as one word with the colour. <b>-achtig</b> means “-ish”.</p><ul class="ex"><li><span class="nl">lichtblauw · donkergroen</span><small>light blue · dark green</small></li><li><span class="nl">groenachtig · grijsachtig</span><small>greenish · greyish</small></li></ul></div></div><div class="card rule"><span class="n">6</span><div><h3>Colours as nouns</h3><p>As a noun, a colour is a <b>het</b>-word.</p><ul class="ex"><li><span class="nl"><span class="pt">Het</span> rood van de tulpen.</span><small>The red of the tulips.</small></li><li><span class="nl">Wat is je lievelingskleur?</span><small>What’s your favourite colour?</small></li><li><span class="nl">Welke kleur heeft je auto?</span><small>What colour is your car?</small></li></ul></div></div><div class="card rule"><span class="n">7</span><div><h3>Expressions</h3><p>A few common ones.</p><ul class="ex"><li><span class="nl">Hij wordt rood.</span><small>He’s blushing.</small></li><li><span class="nl">Ik schrok me groen en geel.</span><small>I got a terrible fright.</small></li><li><span class="nl">een blauwe maandag</span><small>a very short time</small></li><li><span class="nl">zwartrijden</span><small>travelling without a ticket</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions. Accents and capital letters don’t matter.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Word list</h2>
+  <p class="muted">Search in Dutch or English, or filter by group.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the word list">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack wl">
+    <thead><tr><th>Dutch</th><th>English</th><th>Group</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
+  <style>
+  .wl th:nth-child(3),.wl td:nth-child(3){display:none}
+  @media(max-width:600px){.wl thead{display:none}.wl tr{display:table-row}.wl td{display:table-cell;padding:9px 8px 9px 0;border-bottom:1px solid var(--vline);vertical-align:top}.wl td:first-child{white-space:nowrap;padding-right:14px}}
+  </style>
+</section>
+</div>
+
+<script>
+{
+const W=[
+['','rood','red','Basic colours','rode'],['','oranje','orange','Basic colours','oranje'],['','geel','yellow','Basic colours','gele'],
+['','groen','green','Basic colours','groene'],['','blauw','blue','Basic colours','blauwe'],['','paars','purple','Basic colours','paarse'],
+['','roze','pink','Basic colours','roze'],['','bruin','brown','Basic colours','bruine'],['','zwart','black','Basic colours','zwarte'],
+['','wit','white','Basic colours','witte'],['','grijs','grey','Basic colours','grijze'],
+['','beige','beige','Shades & more','beige'],['','lila','lilac','Shades & more','lila'],['','turquoise','turquoise','Shades & more','turquoise'],
+['','lichtblauw','light blue','Shades & more','lichtblauwe'],['','donkerblauw','dark blue, navy','Shades & more','donkerblauwe'],
+['','lichtgroen','light green','Shades & more','lichtgroene'],['','donkergroen','dark green','Shades & more','donkergroene'],
+['','donkerrood','dark red','Shades & more','donkerrode'],['','goudkleurig','gold-coloured','Shades & more','goudkleurige'],
+['','zilverkleurig','silver-coloured','Shades & more','zilverkleurige'],['','kleurrijk','colourful','Shades & more','kleurrijke']
+];
+// ---- shared vocabulary helpers (included by the vocabulary lessons) ----
+// W rows: [article ('de' | 'het' | ''), word, english, category, plural or other form]
+const V=W.map(r=>({a:r[0],w:r[1],e:r[2],c:r[3],p:(r[4]||'').split('|')[0],pa:(r[4]||'').split('|').filter(Boolean),i:r[5]||''}));
+const HASPIC=V.some(v=>v.i);
+const full=v=>(v.a?v.a+' ':'')+v.w;
+const vEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vShuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const vPick=a=>a[Math.floor(Math.random()*a.length)];
+// read aloud (through the top page when possible: more reliable on iPhone inside a frame)
+const TTSW=(()=>{try{if(parent!==window&&parent.speechSynthesis)return parent}catch(e){}return window})();
+function speak(t){try{const S=TTSW.speechSynthesis;if(!S)return;const u=new TTSW.SpeechSynthesisUtterance(t);u.lang='nl-NL';const vs=S.getVoices();const vo=vs.find(x=>/^nl[-_]NL/i.test(x.lang))||vs.find(x=>/^nl/i.test(x.lang));if(vo)u.voice=vo;u.rate=.9;if(S.speaking||S.pending)S.cancel();S.resume();S.speak(u)}catch(e){}}
+try{TTSW.speechSynthesis&&TTSW.speechSynthesis.getVoices()}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();speak(b.dataset.say)}});
+const SAY_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtn=t=>'<button type="button" class="say" data-say="'+vEsc(t)+'" aria-label="Listen: '+vEsc(t)+'">'+SAY_SVG+'</button>';
+(()=>{const st=document.createElement('style');st.textContent=`
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.vlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.vlist li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--vline)}
+.vlist li:last-child{border-bottom:0}
+.vlist .w{flex:1;min-width:0}.vlist .w b{color:var(--vfam);font-weight:700}.vlist .w small{display:block;color:var(--vsoft);font-size:14px}
+.vlist .pl{color:var(--vsoft);font-size:13px;text-align:right;white-space:nowrap}
+.say{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--vaccd);background:var(--vaccs)}
+.say:hover{filter:brightness(.97)}.say:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.em svg{width:32px;height:32px;display:block}
+.em{flex:none;width:40px;height:40px;border-radius:10px;background:var(--vtint);display:grid;place-items:center;font-size:26px;line-height:1}
+.vlist .pl{display:none}
+.vlist .w b{overflow-wrap:break-word}
+.sw{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--vline)}
+`;document.head.appendChild(st)})();
+// learn grid: one card per category
+function vocabLearn(id,opts){const el=document.getElementById(id);if(!el)return;opts=opts||{};const cats=[...new Set(V.map(v=>v.c))];
+  el.innerHTML=cats.map(c=>'<div class="card"><h3>'+vEsc(c)+'</h3><ul class="vlist">'+V.filter(v=>v.c===c).map(v=>
+    '<li>'+(HASPIC?'<span class="em" aria-hidden="true">'+(v.i.startsWith('<svg')?v.i:vEsc(v.i))+'</span>':'')+(opts.swatch?'<span class="sw" style="background:'+vEsc(opts.swatch(v))+'"></span>':'')+'<span class="w"><b>'+vEsc(full(v))+'</b><small>'+vEsc(v.e)+(v.p&&opts.form!==false?'<span class="pl2"> · '+vEsc((opts.formLabel||'')+v.p)+'</span>':'')+'</small></span>'
+    +(v.p&&opts.form!==false?'<span class="pl">'+vEsc((opts.formLabel||'')+v.p)+'</span>':'')+sayBtn(full(v))+'</li>').join('')+'</ul></div>').join('')}
+// drill makers
+const vNl2En=(list)=>list.map(v=>{const o=vShuffle([v,...vShuffle(list.filter(x=>x.e!==v.e)).slice(0,3)]);return {t:'mc',q:full(v),opts:o.map(x=>x.e),a:o.indexOf(v),hint:'What does this mean?'}});
+const vEn2Nl=(list)=>list.map(v=>({t:'gap',p:v.e,parts:[v.a?[full(v),v.w]:[v.w]],wide:true,hint:v.a?'Type the Dutch word, with de or het.':'Type the Dutch word.',why:full(v)+' = '+v.e,whyAlways:false}));
+const vDeHet=(list)=>list.filter(v=>v.a).map(v=>({t:'mc',q:'___ '+v.w,opts:['de','het'],a:v.a==='de'?0:1,hint:v.e,why:full(v)+(v.p?' · plural: de '+v.p:''),whyAlways:true}));
+const vPlural=(list)=>list.filter(v=>v.a&&v.p).map(v=>({t:'gap',p:full(v)+' ('+v.e+')',parts:['de ',v.pa],hint:'Type the plural. All plurals take de.',why:full(v)+' → de '+v.p}));
+const GLOSS=V.map(v=>[(v.i&&!v.i.startsWith('<svg')?v.i+'  ':'')+full(v),v.e+(v.a&&v.p?' · plural: '+v.p:''),v.c]);
+const vPicPick=(list)=>{const P=list.filter(v=>v.i);return P.map(v=>{const o=vShuffle([v,...vShuffle(P.filter(x=>x.w!==v.w)).slice(0,3)]);return {t:'mc',pic:v.i,q:'Wat is dit?',opts:o.map(full),a:o.indexOf(v),hint:'What is this? Pick the Dutch word.',why:full(v)+' = '+v.e,whyAlways:true}})};
+const vPicType=(list)=>list.filter(v=>v.i).map(v=>({t:'gap',pic:v.i,parts:[v.a?[full(v),v.w]:[v.w]],wide:true,hint:'What is this? Type the Dutch word'+(v.a?', with de or het.':'.'),why:full(v)+' = '+v.e}));
+
+const SW={rood:'#d7261e',oranje:'#ff7a1a',geel:'#ffd23f',groen:'#2e9e44',blauw:'#2563eb',paars:'#7e3fb3',roze:'#f49ac1',bruin:'#8b5a2b',zwart:'#111',wit:'#fff',grijs:'#8a8f98',beige:'#e3d3b5',lila:'#c8a2c8',turquoise:'#30c5c0',lichtblauw:'#8ec5ff',donkerblauw:'#1e2f6b',lichtgroen:'#9be08f',donkergroen:'#1f5e2e',donkerrood:'#8b1a1a',goudkleurig:'linear-gradient(135deg,#f6d365,#c99a2e)',zilverkleurig:'linear-gradient(135deg,#eef0f3,#a7adb6)',kleurrijk:'conic-gradient(#d7261e,#ffd23f,#2e9e44,#2563eb,#7e3fb3,#d7261e)'};
+vocabLearn('vgrid',{swatch:v=>SW[v.w]||'transparent'});
+const BASIC=V.filter(v=>v.c==='Basic colours');
+const OBJ=[['de','auto','car'],['het','huis','house'],['de','fiets','bike'],['het','boek','book'],['de','jas','coat'],['het','shirt','shirt'],['de','tas','bag'],['het','kopje','cup'],['de','bloem','flower'],['het','hek','fence'],['de','deur','door'],['het','bord','plate'],['de','trui','jumper'],['het','potlood','pencil'],['de','muts','hat'],['het','kleed','rug']];
+const WHAT=[['Welke kleur heeft een banaan?','geel','What colour is a banana?'],['Welke kleur heeft gras?','groen','What colour is grass?'],['Welke kleur heeft sneeuw?','wit','What colour is snow?'],
+['Welke kleur heeft een tomaat?','rood','What colour is a tomato?'],['Welke kleur heeft koffie zonder melk?','zwart','What colour is coffee without milk?'],['Welke kleur heeft chocola?','bruin','What colour is chocolate?'],
+['Welke kleur heeft een sinaasappel?','oranje','What colour is an orange?'],['Welke kleur heeft een olifant?','grijs','What colour is an elephant?'],['Welke kleur heeft een aubergine?','paars','What colour is an aubergine?'],
+['Welke kleur heeft een flamingo?','roze','What colour is a flamingo?'],['Welke kleur heeft de lucht als het mooi weer is?','blauw','What colour is the sky when the weather is nice?']];
+const MIX=[['rood + geel','oranje'],['blauw + geel','groen'],['rood + blauw','paars'],['zwart + wit','grijs'],['rood + wit','roze'],['blauw + wit','lichtblauw']];
+const DRILLS=[
+ {key:'nl2en',label:'Dutch → English',make:()=>vNl2En(V)},
+ {key:'en2nl',label:'English → Dutch',make:()=>vEn2Nl(V)},
+ {key:'what',label:'What colour is it?',make:()=>WHAT.map(q=>{const opts=vShuffle([q[1],...vShuffle(BASIC.map(v=>v.w).filter(c=>c!==q[1])).slice(0,3)]);return {t:'mc',q:q[0],opts,a:opts.indexOf(q[1]),en:q[2]}})},
+ {key:'form',label:'Colour before a noun',make:()=>vShuffle(OBJ).map(o=>{const c=vPick(BASIC.concat(V.filter(v=>['beige','lila','lichtblauw','donkergroen'].includes(v.w))));const art=Math.random()<.5?'een':o[0];const bare=art==='een'&&o[0]==='het';const form=bare?c.w:c.p;
+   const inv=c.p===c.w;return {t:'gap',parts:[art+' ',[form],' '+o[1]],hint:c.w+' · '+(art==='een'?'a':'the')+' '+c.e+' '+o[2],why:inv?c.w+' never changes.':bare?'Het-word ('+o[0]+' '+o[1]+') with een: no -e.':(o[0]==='het'?'Het-word with het: add -e.':'De-word: always add -e.')+' '+c.w+' → '+c.p+'.'}})},
+ {key:'mixing',label:'Mixing colours',make:()=>MIX.map(m=>{const opts=vShuffle([m[1],...vShuffle(['oranje','groen','paars','grijs','roze','lichtblauw','bruin'].filter(c=>c!==m[1])).slice(0,3)]);return {t:'mc',q:m[0]+' = ___',opts,a:opts.indexOf(m[1]),show:m[0]+' = '+m[1]}})}
+];
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
+}
+
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  try{window.hbbScores&&window.hbbScores.save(R.mode,s,n)}catch(e){}
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+<script src="scores.js"></script>
+</body>
+</html>
