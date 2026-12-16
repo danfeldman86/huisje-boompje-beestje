@@ -7,28 +7,58 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="theme.css">
 <style>
-/* Start page in the Werkwoorden look: blue band, orange title, white panel of lesson cards */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
 h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
 .sub{color:var(--vhead);margin:8px 0 0;max-width:70ch}
 .panel{background:var(--vcard);color:var(--vink);border-radius:16px;padding:clamp(16px,3vw,32px);margin-top:24px;box-shadow:0 20px 50px rgba(5,15,45,.25)}
-.grp+.grp{margin-top:28px}
-.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.gh h2{font:700 22px/1.2 Literata,Georgia,serif;margin:0}
+h2{font:700 22px/1.2 Literata,Georgia,serif;margin:0}
+/* top: continue + stats */
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+
+.cont{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;background:var(--vaccs);border:1px solid var(--vacc);color:inherit;text-decoration:none}
+.cont .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vaccd)}
+.cont b{font:700 24px/1.2 Literata,Georgia,serif}
+.cont small{color:var(--vsoft)}
+.cont .prog{display:inline-flex;align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--voks);color:var(--vok)}.cont .prog.none{background:var(--vcard);color:var(--vsoft)}
+.cont .btn{align-self:flex-start;margin-top:8px;padding:10px 18px;border-radius:12px;background:#ff7a1a;color:#1b1206;font-weight:700}
+.cont:hover .btn{filter:brightness(1.05)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:14px 16px;border-radius:14px;background:var(--vtint)}
+.stat b{display:block;font:700 26px/1.1 Literata,Georgia,serif;color:var(--vfam)}
+.stat span{font-size:14px;color:var(--vsoft)}
+/* path */
+.path{margin-top:26px}
+.path p{margin:4px 0 12px;color:var(--vsoft);font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.steps a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border:1px solid var(--vline);border-radius:999px;color:inherit;text-decoration:none;font-weight:600;font-size:15px;background:var(--vcard)}
+.steps a:hover{border-color:var(--vacc);background:var(--vaccs)}
+.steps .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vtint);font-size:13px;font-weight:700}
+.steps .done .n{background:#16a34a;color:#fff}
+/* finder */
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 6px}
+.find input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--vline);background:var(--vtint);color:inherit}
+.find input:focus{outline:2px solid var(--vacc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chips button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600}
+.chips button[aria-pressed="true"]{background:#ff7a1a;border-color:#ff7a1a;color:#1b1206}
+.chips button:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.grp{margin-top:22px}
+.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .gh span{color:var(--vsoft);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--vline);border-radius:16px;color:inherit;text-decoration:none;background:var(--vcard);min-height:44px;transition:border-color .15s,background .15s}
-.card b{font:700 18px/1.25 Literata,Georgia,serif}
-.card small{color:var(--vsoft);font-size:15px;line-height:1.4}
-.card .prog{display:inline-flex;align-self:flex-start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--voks);color:var(--vok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid var(--vline);border-radius:14px;color:inherit;text-decoration:none;background:var(--vcard);transition:border-color .15s,background .15s}
+.card b{font:700 17px/1.25 Literata,Georgia,serif}
+.card small{color:var(--vsoft);font-size:14px;line-height:1.4}
+.card .prog{display:inline-flex;align-self:flex-start;margin-top:auto;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--voks);color:var(--vok)}
 .card .prog.none{background:var(--vtint);color:var(--vsoft);font-weight:600}
-.card i{font-style:normal;font-weight:700;font-size:14px;color:var(--vaccd);margin-top:auto;padding-top:8px}
+.card .sp{flex:1;min-height:6px}
 .card:hover{border-color:var(--vacc);background:var(--vaccs)}
-.card:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
-.tip{margin:28px 0 0;padding:14px 16px;border-radius:12px;background:var(--vtint);color:var(--vsoft);font-size:15px}
+.card:focus-visible,.cont:focus-visible,.steps a:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.empty{color:var(--vsoft);margin:18px 0 0}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stat{padding:10px 8px}.stat b{font-size:19px}.stat span{font-size:11.5px;line-height:1.25;display:block}}
 </style>
 </head>
 <body>
@@ -38,8 +68,11 @@ h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var
     <p class="sub">Practise everyday Dutch for life in the Netherlands: useful phrases, the most common verbs, key grammar and practice for the A2 integration exam. Pick a lesson to begin.</p>
   </header>
   <div class="panel">
+    <div class="top"><div id="cont"></div><div class="stats" id="stats"></div></div>
+    <section class="path"><h2>Suggested route</h2><p>New to Dutch? These lessons build on each other. Green means you’ve started it.</p><ol class="steps" id="path"></ol></section>
+    <div class="find"><input id="q" type="search" placeholder="Find a lesson… (e.g. past tense, colours, er)" aria-label="Find a lesson"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
     <div id="list">Loading lessons…</div>
-    <p class="tip">New to Dutch? Start with <b>Zeg het maar</b> for everyday phrases, then build up with <b>Werkwoorden</b>. Each lesson explains the rules in English and lets you practise the Dutch.</p>
   </div>
 </div>
 <script>
@@ -58,13 +91,30 @@ function prog(s){
   return t?'<span class="prog">'+esc(t)+'</span>':'<span class="prog none">Not started</span>';
 }
 function go(id){if(window.parent===window)return false;try{window.parent.postMessage({type:'hbb-open',id:id},'*');return true}catch(e){return false}}
+const PATH=['zeg-het-maar','getallen','tegenwoordige-tijd','lidwoorden','persoonlijk','werkwoorden','perfectum','ontkenning','voegwoorden','inburgering-a2'];
+const LAST=(()=>{try{return localStorage.getItem('hbb-last')}catch(e){return null}})();
+let all=[],groups=[],cat='all';
+const card=s=>'<a class="card" href="../#'+esc(s.id)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><small>'+esc(s.sub||'')+'</small><span class="sp"></span>'+prog(s)+'</a>';
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function render(){const q=norm(document.getElementById('q').value.trim());
+  const html=groups.filter(g=>cat==='all'||g.name===cat).map(g=>{const items=g.items.filter(s=>!q||norm(s.title+' '+(s.sub||'')+' '+g.name+' '+(EN[g.name]||'')).includes(q));
+    return items.length?'<section class="grp"><div class="gh"><h2>'+esc(g.name)+'</h2><span>'+esc(EN[g.name]||'')+' · '+items.length+(items.length===1?' lesson':' lessons')+'</span></div><div class="grid">'+items.map(card).join('')+'</div></section>':''}).join('');
+  list.innerHTML=html||'<p class="empty">No lessons found. Try another word.</p>'}
 fetch('../sections.json').then(r=>r.json()).then(d=>{
-  const groups=[];
-  for(const s of d){let g=groups.find(x=>x.name===s.group);if(!g)groups.push(g={name:s.group,items:[]});g.items.push(s)}
-  list.innerHTML=groups.map(g=>'<section class="grp"><div class="gh"><h2>'+esc(g.name)+'</h2><span>'+esc(EN[g.name]||'')+' · '+g.items.length+(g.items.length===1?' lesson':' lessons')+'</span></div><div class="grid">'
-    +g.items.map(s=>'<a class="card" href="../#'+esc(s.id)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><small>'+esc(s.sub||'')+'</small>'+prog(s)+'<i>Open lesson →</i></a>').join('')+'</div></section>').join('');
+  all=d;for(const s of d){let g=groups.find(x=>x.name===s.group);if(!g)groups.push(g={name:s.group,items:[]});g.items.push(s)}
+  const started=d.filter(s=>!/none/.test(prog(s)));
+  const sc=LS('hbb-scores')||{};const rounds=Object.values(sc).reduce((a,l)=>a+Object.values(l).reduce((b,x)=>b+(x.rounds||0),0),0);
+  const v=LS('dutchverbs.v1');const verbs=v&&v.cards?Object.keys(v.cards).length:0;const b=LS('zhm:boxes');const phr=b?Object.keys(b).length:0;
+  document.getElementById('stats').innerHTML=[[started.length+' / '+d.length,'lessons started'],[rounds,'practice rounds'],[verbs,'verbs in the trainer'],[phr,'phrases practised']].map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('');
+  const last=d.find(s=>s.id===LAST);const first=d.find(s=>s.id===PATH.find(id=>!started.some(x=>x.id===id)))||d[0];const c=last||first;
+  document.getElementById('cont').innerHTML='<a class="cont" href="../#'+esc(c.id)+'" data-id="'+esc(c.id)+'"><span class="k">'+(last?'Continue where you left off':'Start here')+'</span><b>'+esc(c.title)+'</b><small>'+esc(c.sub||'')+'</small>'+prog(c)+'<span class="btn">'+(last?'Continue →':'Start →')+'</span></a>';
+  document.getElementById('path').innerHTML=PATH.map((id,i)=>{const s=d.find(x=>x.id===id);if(!s)return'';const done=started.some(x=>x.id===id);return '<li><a class="'+(done?'done':'')+'" href="../#'+esc(id)+'" data-id="'+esc(id)+'"><span class="n">'+(done?'✓':i+1)+'</span>'+esc(s.title)+'</a></li>'}).join('');
+  document.getElementById('chips').innerHTML=['all',...groups.map(g=>g.name)].map(n=>'<button type="button" data-c="'+esc(n)+'" aria-pressed="'+(n===cat)+'">'+esc(n==='all'?'All':n)+'</button>').join('');
+  render();
 }).catch(()=>{list.textContent='The lesson list could not be loaded.'});
-list.addEventListener('click',e=>{const a=e.target.closest('a.card');if(a&&go(a.dataset.id))e.preventDefault()});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('chips').addEventListener('click',e=>{const bt=e.target.closest('[data-c]');if(!bt)return;cat=bt.dataset.c;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===bt));render()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&go(a.dataset.id))e.preventDefault()});
 }
 </script>
 </body>

@@ -141,6 +141,7 @@ function show(want){
   document.getElementById('mgrp').textContent=s.group||'Start';document.getElementById('mtitle').textContent=s.title;
   if(frame.dataset.src!==s.file){frame.dataset.src=s.file;msg.hidden=false;msg.textContent='Laden…';frame.src=s.file}
   document.title=s.title+' · Huisje, Boompje, Beestje';
+  if(s.id!=='start'){try{localStorage.setItem('hbb-last',s.id)}catch(e){}}
 }
 fetch('sections.json').then(r=>r.json()).then(d=>{
   list=d;const groups=[];
