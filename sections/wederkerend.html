@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wederkerende voornaamwoorden</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Wederkerende voornaamwoorden</h1>
+  <p class="sub">Reflexive pronouns (<span class="nl">me, je, zich, ons</span>) and the verbs that use them, like <span class="nl">zich haasten</span> and <span class="nl">zich vergissen</span>: the forms, where they go in the sentence, practice drills and a verb list.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-order" aria-controls="order" aria-selected="false">2 · Word order</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">3 · Practise</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">4 · Verb list</button>
+</nav>
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Me, je, zich, ons</h2>
+      <p>A <b>wederkerend voornaamwoord</b> (reflexive pronoun) refers back to the subject: the person does something to <b>themselves</b>. English often leaves it out (“I’m hurrying”), but Dutch needs it: <i>Ik haast <span class="pt">me</span>.</i></p>
+      <p>In the dictionary these verbs are listed with <b>zich</b>: <i>zich haasten</i>. When you use them, <b>zich</b> changes to match the subject.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Subject</th><th>Reflexive</th><th>Example: zich haasten</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">ik</td><td class="nl">me</td><td class="nl">ik haast <span class="pt">me</span></td></tr>
+          <tr><td class="nl">jij / je</td><td class="nl">je</td><td class="nl">jij haast <span class="pt">je</span></td></tr>
+          <tr><td class="nl">u</td><td class="nl">u / zich</td><td class="nl">u haast <span class="pt">u</span> / <span class="pt">zich</span></td></tr>
+          <tr><td class="nl">hij / zij / het</td><td class="nl">zich</td><td class="nl">hij haast <span class="pt">zich</span></td></tr>
+          <tr><td class="nl">wij</td><td class="nl">ons</td><td class="nl">wij haasten <span class="pt">ons</span></td></tr>
+          <tr><td class="nl">jullie</td><td class="nl">je</td><td class="nl">jullie haasten <span class="pt">je</span></td></tr>
+          <tr><td class="nl">zij</td><td class="nl">zich</td><td class="nl">zij haasten <span class="pt">zich</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+<div class="card rule"><span class="n">1</span><div><h3>Always with zich</h3><p>Some verbs only exist with a reflexive pronoun. In English there’s usually no “myself”.</p><ul class="ex"><li><span class="nl">Ik vergis <span class="pt">me</span>.</span><small>I’m mistaken.</small></li><li><span class="nl">Hij schaamt <span class="pt">zich</span>.</span><small>He’s ashamed.</small></li><li><span class="nl">We gedragen <span class="pt">ons</span>.</span><small>We behave.</small></li></ul></div></div><div class="card rule"><span class="n">2</span><div><h3>With or without zich</h3><p>Other verbs can also take a normal object. With zich, you do it to yourself.</p><ul class="ex"><li><span class="nl">Ik was <span class="pt">me</span>. · Ik was de auto.</span><small>I wash (myself). · I wash the car.</small></li><li><span class="nl">Hij kleedt <span class="pt">zich</span> aan. · Hij kleedt de baby aan.</span><small>He gets dressed. · He dresses the baby.</small></li></ul></div></div><div class="card rule"><span class="n">3</span><div><h3>Mezelf, jezelf, zichzelf</h3><p>Add <b>-zelf</b> for emphasis, or when it really is about yourself and not someone else.</p><ul class="ex"><li><span class="nl">Ik zie mezelf in de spiegel.</span><small>I see myself in the mirror.</small></li><li><span class="nl">Ze praat tegen zichzelf.</span><small>She’s talking to herself.</small></li></ul></div></div><div class="card rule"><span class="n">4</span><div><h3>Zich or elkaar</h3><p><b>zich</b> is about yourself; <b>elkaar</b> (each other) is about two or more people doing it to one another.</p><ul class="ex"><li><span class="nl">Ze wassen zich.</span><small>They wash (themselves).</small></li><li><span class="nl">Ze kussen elkaar.</span><small>They kiss (each other).</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="order">Next: word order →</button></div>
+</section>
+<section class="panel" id="order" role="tabpanel" aria-labelledby="t-order" hidden>
+  <h2>Where the reflexive pronoun goes</h2>
+  <div class="grid">
+<div class="card rule"><span class="n">1</span><div><h3>Right after the verb</h3><p>In a normal sentence the reflexive pronoun comes straight after the conjugated verb.</p><ul class="ex"><li><span class="nl">Ik voel <span class="pt">me</span> niet lekker.</span><small>I don’t feel well.</small></li><li><span class="nl">Ze herinnert <span class="pt">zich</span> alles.</span><small>She remembers everything.</small></li></ul></div></div><div class="card rule"><span class="n">2</span><div><h3>After the subject when inverted</h3><p>If the sentence starts with something else, the subject comes after the verb, and the pronoun after the subject.</p><ul class="ex"><li><span class="nl">Morgen schrijf ik <span class="pt">me</span> in.</span><small>Tomorrow I’ll sign up.</small></li><li><span class="nl">Voel je <span class="pt">je</span> beter?</span><small>Do you feel better?</small></li></ul></div></div><div class="card rule"><span class="n">3</span><div><h3>Perfect: with hebben</h3><p>Reflexive verbs make the perfect with <b>hebben</b>. The pronoun comes after the form of hebben.</p><ul class="ex"><li><span class="nl">Ik <span class="pt">heb</span> me vergist.</span><small>I made a mistake.</small></li><li><span class="nl">We <span class="pt">hebben</span> ons verslapen.</span><small>We overslept.</small></li></ul></div></div><div class="card rule"><span class="n">4</span><div><h3>Separable verbs</h3><p>The pronoun comes before the separated part at the end.</p><ul class="ex"><li><span class="nl">Ik kleed <span class="pt">me</span> <span class="pt">aan</span>.</span><small>I get dressed.</small></li><li><span class="nl">Hij stelt <span class="pt">zich</span> <span class="pt">voor</span>.</span><small>He introduces himself.</small></li></ul></div></div><div class="card rule"><span class="n">5</span><div><h3>With a modal verb</h3><p>In the dictionary form, zich changes to match the subject.</p><ul class="ex"><li><span class="nl">Ik moet <span class="pt">me</span> haasten.</span><small>I have to hurry.</small></li><li><span class="nl">Wil je <span class="pt">je</span> even voorstellen?</span><small>Would you introduce yourself?</small></li></ul></div></div><div class="card rule"><span class="n">6</span><div><h3>Imperative</h3><p>In a command, use <b>je</b> (or <b>u</b> to be polite).</p><ul class="ex"><li><span class="nl">Haast <span class="pt">je</span>!</span><small>Hurry up!</small></li><li><span class="nl">Kleed <span class="pt">je</span> warm aan.</span><small>Dress warmly.</small></li><li><span class="nl">Meldt u <span class="pt">zich</span> bij de receptie.</span><small>Please report to reception.</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Verb list</h2>
+  <p class="muted">Common reflexive verbs. Filter by whether they always need zich.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the verb list">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Kind</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
+</section>
+</div>
+
+<script>
+{
+// Fill in the reflexive pronoun [sentence with ___, answers, english]
+const FORM=[
+['Ik vergis ___.',['me','mij'],'I’m mistaken.'],['Hij schaamt ___.',['zich'],'He’s ashamed.'],['Wij haasten ___.',['ons'],'We’re hurrying.'],
+['Jullie vervelen ___.',['je'],'You’re bored.'],['Zij herinneren ___ niets meer.',['zich'],'They don’t remember anything any more.'],
+['Voel jij ___ goed?',['je'],'Do you feel well?'],['U vergist ___.',['zich','u'],'You are mistaken.'],['Ik kleed ___ aan.',['me','mij'],'I get dressed.'],
+['Ze verheugt ___ op de vakantie.',['zich'],'She’s looking forward to the holiday.'],['We hebben ___ verslapen.',['ons'],'We overslept.'],
+['Hij scheert ___ elke ochtend.',['zich'],'He shaves every morning.'],['Ik moet ___ haasten.',['me','mij'],'I have to hurry.'],
+['Haast ___!',['je'],'Hurry up!'],['Morgen schrijf ik ___ in.',['me','mij'],'Tomorrow I’ll sign up.'],['Maak ___ geen zorgen.',['je'],'Don’t worry.'],
+['De kinderen gedragen ___ goed.',['zich'],'The children are behaving well.']
+];
+// Word order [start, rest, end, english]
+const ORDER=[
+['Ik','voel me niet lekker','.','I don’t feel well.'],['Hij','heeft zich vergist','.','He made a mistake.'],['Morgen','schrijf ik me in','.','Tomorrow I’ll sign up.'],
+['Ik','kleed me snel aan','.','I get dressed quickly.'],['Voel','je je beter','?','Do you feel better?'],['We','moeten ons haasten','.','We have to hurry.'],
+['Ze','verheugt zich op het weekend','.','She’s looking forward to the weekend.'],['Ik','verveel me omdat het regent','.','I’m bored because it’s raining.'],
+['Mag','ik me even voorstellen','?','May I introduce myself?'],['Gisteren','hebben we ons verslapen','.','Yesterday we overslept.']
+];
+// Perfect [subject, aux, pronoun, rest, english]
+const PERF=[['Ik','heb','me','vergist.','I made a mistake.'],['Hij','heeft','zich','verslapen.','He overslept.'],['Wij','hebben','ons','vermaakt.','We had a good time.'],
+ ['Jij','hebt','je','gehaast.','You hurried.'],['Zij','heeft','zich','aangekleed.','She got dressed.'],['Jullie','hebben','je','verveeld.','You were bored.'],
+ ['Ik','heb','me','ingeschreven.','I signed up.'],['Ze','hebben','zich','voorgesteld.','They introduced themselves.']];
+// zich or elkaar [sentence, answer 0 zich-form 1 elkaar, opts, english]
+const ZE=[['Tom en Lisa kussen ___.',1,['zich','elkaar'],'Tom and Lisa kiss (each other).'],['Hij wast ___ elke ochtend.',0,['zich','elkaar'],'He washes every morning.'],
+ ['We zien ___ morgen!',1,['ons','elkaar'],'See you tomorrow! (We’ll see each other.)'],['De kinderen vervelen ___.',0,['zich','elkaar'],'The children are bored.'],
+ ['Ze helpen ___ altijd.',1,['zich','elkaar'],'They always help each other.'],['We haasten ___.',0,['ons','elkaar'],'We’re hurrying.'],
+ ['Kennen jullie ___?',1,['je','elkaar'],'Do you know each other?'],['Jullie vergissen ___.',0,['je','elkaar'],'You’re mistaken.']];
+const A='always with zich',O='also without zich';
+const GLOSS=[
+['zich vergissen','to be mistaken',A],['zich schamen','to be ashamed',A],['zich haasten','to hurry',A],['zich herinneren','to remember',O],['zich verslapen','to oversleep',A],
+['zich vervelen','to be bored',O],['zich gedragen','to behave',A],['zich bemoeien met','to interfere with',A],['zich verheugen op','to look forward to',A],['zich zorgen maken','to worry',A],
+['zich afvragen','to wonder',A],['zich bedenken','to change your mind',O],['zich verbazen over','to be amazed at',O],['zich vermaken','to have a good time',O],['zich realiseren','to realise',O],
+['zich wassen','to wash (yourself)',O],['zich aankleden','to get dressed',O],['zich uitkleden','to get undressed',O],['zich omkleden','to change (clothes)',O],['zich scheren','to shave',O],
+['zich voelen','to feel',O],['zich voorstellen','to introduce yourself; to imagine',O],['zich inschrijven','to sign up, to register',O],['zich voorbereiden op','to prepare for',O],
+['zich concentreren','to concentrate',O],['zich interesseren voor','to be interested in',O],['zich ergeren aan','to be annoyed by',O],['zich amuseren','to enjoy yourself',O],['zich melden','to report (somewhere)',O],
+['zich bewegen','to move',O],['zich verstoppen','to hide',O],['zich ontspannen','to relax',O]
+];
+const pickN=(a,n)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const DRILLS=[
+ {key:'form',label:'Me, je, zich or ons?',make:()=>FORM.map(f=>{const i=f[0].indexOf('___');return {t:'gap',parts:[f[0].slice(0,i),f[1],f[0].slice(i+3)],hint:f[2],why:f[0].replace('___',f[1][0])}})},
+ {key:'mean',label:'What does it mean?',make:()=>pickN(GLOSS,12).map(g=>{const o=pickN([g,...pickN(GLOSS.filter(x=>x!==g),3)],4);return {t:'mc',q:g[0],opts:o.map(x=>x[1]),a:o.indexOf(g)}})},
+ {key:'perf',label:'In the perfect',make:()=>PERF.map(p=>({t:'gap',parts:[p[0]+' ',[p[1]],' ',[p[2]],' '+p[3]],hint:p[4]+' (hebben + reflexive pronoun)'}))},
+ {key:'order',label:'Word order',make:()=>ORDER.map(o=>({t:'order',pre:o[0],tokens:o[1].split(' '),end:o[2],hint:'Build the sentence: '+o[3]}))},
+ {key:'elkaar',label:'Zich or elkaar?',make:()=>ZE.map(q=>({t:'mc',q:q[0],opts:q[2],a:q[1],show:q[0].replace('___',q[2][q[1]]),en:q[3],why:q[1]?'Each other: elkaar.':'Yourself: reflexive pronoun.',whyAlways:true}))}
+];
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
+}
+
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  try{window.hbbScores&&window.hbbScores.save(R.mode,s,n)}catch(e){}
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+<script src="scores.js"></script>
+</body>
+</html>

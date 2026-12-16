@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voegwoorden</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Werkwoorden look: blue band, orange title, tabs joined to a white panel */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px) 64px}
+h1{font:700 clamp(28px,4.5vw,40px)/1.1 Literata,Georgia,serif;margin:0;color:var(--vacc)}
+.sub{color:var(--vhead);margin:8px 0 0;max-width:72ch}
+.sub .nl{color:#fff;font-weight:600}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font:600 15px/1.2 Figtree,system-ui,sans-serif;color:#fff}
+nav.tabs button:hover{background:rgba(255,255,255,.1)}
+nav.tabs button:focus-visible{outline:2px solid var(--vacc);outline-offset:-2px}
+nav.tabs button[aria-selected=true]{background:var(--vcard);color:var(--vink)}
+.panel{background:var(--vcard);color:var(--vink);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 50px rgba(5,15,45,.25)}
+.panel[hidden]{display:none}
+h2{font:700 clamp(21px,2.4vw,26px)/1.2 Literata,Georgia,serif;margin:0 0 10px}
+h3{font:700 19px/1.25 Literata,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:75ch}
+.muted{color:var(--vsoft);font-size:15px}
+.nl{font-weight:600;color:var(--vfam)}
+.pt{color:var(--vaccd);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--vline);border-radius:16px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.split{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--vtint);font:700 clamp(22px,3vw,30px)/1.2 Literata,Georgia,serif}
+.split .chip{padding:6px 14px;border-radius:12px;background:var(--vcard);border:1px solid var(--vline)}
+.split .chip.p{color:var(--vaccd);border-color:var(--vacc)}
+.split .op{color:var(--vsoft);font-weight:500}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ex li{padding:8px 12px;border-radius:10px;background:var(--vtint)}
+.ex li small{display:block;color:var(--vsoft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--vline);vertical-align:top}
+th{font-size:13px;color:var(--vsoft);font-weight:700}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rule .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vacc);color:#1b1206;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:4px 10px;border-radius:999px;background:var(--vaccs);color:var(--vaccd);font-weight:700;font-size:14px}
+.tag.b{background:var(--vfams);color:var(--vfam)}
+/* practice */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.modes label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--vline);border-radius:12px;cursor:pointer;min-height:44px}
+.modes label:has(input:checked){border-color:var(--vacc);background:var(--vaccs)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 20px;border-radius:12px;font:700 16px/1.2 Figtree,system-ui,sans-serif;background:var(--vacc);color:#1b1206}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--vink);border:1px solid var(--vline)}
+.q{border:1px solid var(--vline);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--vsoft);font-size:14px;font-weight:600;margin-bottom:10px}
+.prompt{font:500 clamp(20px,2.6vw,26px)/1.35 Literata,Georgia,serif;margin:0 0 6px}
+.prompt input{font:600 18px/1.2 Figtree,system-ui,sans-serif;width:8.5em;max-width:40vw;padding:6px 10px;margin:2px 4px;border:2px solid var(--vline);border-radius:10px;background:var(--vtint);color:var(--vink);text-align:center}
+.prompt input:focus{outline:none;border-color:var(--vacc)}
+.prompt input.ok{border-color:var(--vok);background:var(--voks)}
+.prompt input.bad{border-color:var(--vbad);background:var(--vbads)}
+.hint{color:var(--vsoft);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin:10px 0 14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--vline);border-radius:12px;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--vacc)}
+.opt:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.opt.ok{border-color:var(--vok);background:var(--voks)}
+.opt.bad{border-color:var(--vbad);background:var(--vbads)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--voks)}.fb.bad{background:var(--vbads)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font:700 clamp(24px,3vw,30px)/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.mist{margin:12px 0 0;padding-left:18px}
+.mist li{margin:4px 0}
+.search{width:100%;max-width:360px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:var(--vtint);color:var(--vink);margin:0 0 12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}nav.tabs button{padding:10px 12px;font-size:14px}.panel{border-radius:0 0 16px 16px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--vline)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* engine extras */
+.big{font:700 clamp(28px,4vw,40px)/1.1 Literata,Georgia,serif;margin:4px 0 10px;color:var(--vink)}
+.prompt input.gap.wide{width:100%;max-width:none;text-align:left;margin:4px 0}
+.blank{color:var(--vaccd);font-weight:700}
+.opts.inline{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.built{min-height:54px;padding:12px 14px;border:2px dashed var(--vline);border-radius:12px;margin:6px 0 12px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built .pre{color:var(--vsoft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--vline);background:var(--vtint);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tok:hover{border-color:var(--vacc)}.tok:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.tok.on{cursor:default;background:var(--vaccs);border-color:var(--vacc);min-height:0;padding:4px 10px}
+.tok[disabled]{opacity:.5;cursor:default}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:2px dashed var(--vline);display:inline-grid;place-items:center;font:700 15px Figtree,system-ui,sans-serif;color:var(--vsoft)}
+.slot:hover{border-color:var(--vacc);color:var(--vaccd)}.slot:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.slot.ok{border-style:solid;border-color:var(--vok);background:var(--voks);color:var(--vok)}
+.slot.bad{border-style:solid;border-color:var(--vbad);background:var(--vbads);color:var(--vbad)}
+.slot[disabled]{cursor:default}
+.chipbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--vline);font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chipbtn[aria-pressed=true]{background:var(--vacc);border-color:var(--vacc);color:#1b1206}
+.chipbtn:focus-visible{outline:2px solid var(--vacc);outline-offset:2px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px;border-radius:14px;background:var(--vtint);font-weight:600;margin:6px 0 12px}
+.formula .chip{padding:6px 12px;border-radius:10px;background:var(--vcard);border:1px solid var(--vline)}
+.formula .chip.p{border-color:var(--vacc);color:var(--vaccd)}
+.formula .op{color:var(--vsoft)}
+.tip{padding:12px 14px;border-radius:12px;background:var(--vaccs);margin:12px 0 0;font-size:15px}
+.tip.b{background:var(--vfams)}
+.no{color:var(--vbad);text-decoration:line-through;text-decoration-thickness:1px}
+.neg{color:var(--vaccd);font-weight:700}
+ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
+.card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
+.verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Voegwoorden</h1>
+  <p class="sub">Linking words like <span class="nl">dat, als, toen, omdat, want, dan</span> and <span class="nl">daarna</span>: what they mean, the three word orders that come after them, tricky pairs, practice drills and a quick reference.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Lesson parts">
+  <button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">1 · Learn</button>
+  <button role="tab" id="t-pairs" aria-controls="pairs" aria-selected="false">2 · Tricky pairs</button>
+  <button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">3 · Practise</button>
+  <button role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">4 · Quick reference</button>
+</nav>
+<section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="hero">
+    <div>
+      <h2>Three groups, three word orders</h2>
+      <p>Words like <b>dat</b>, <b>als</b>, <b>omdat</b> and <b>want</b> are <b>voegwoorden</b> (conjunctions): they join two parts of a sentence. Words like <b>dan</b>, <b>daarna</b> and <b>daarom</b> are linking words (bijwoorden) that connect a sentence to the one before.</p>
+      <p>The meaning is often easy. The hard part is <b>where the verb goes</b> afterwards, and that depends on the group.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Group</th><th>Verb</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="nl">en, maar, of, want, dus</td><td>stays in place</td><td class="nl">…want ik <span class="pt">ben</span> moe.</td></tr>
+          <tr><td class="nl">dat, als, omdat, toen…</td><td>goes to the end</td><td class="nl">…omdat ik moe <span class="pt">ben</span>.</td></tr>
+          <tr><td class="nl">dan, daarna, daarom…</td><td>comes right after</td><td class="nl">Daarom <span class="pt">ga</span> ik naar bed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+<div class="card rule"><span class="n">1</span><div><h3>Group 1: the verb stays</h3><p><b>en</b> (and), <b>maar</b> (but), <b>of</b> (or), <b>want</b> (because) and <b>dus</b> (so) just glue two normal sentences together. Nothing moves.</p><ul class="ex"><li><span class="nl">Ik ben moe, <span class="pt">want</span> ik heb slecht geslapen.</span><small>I’m tired, because I slept badly.</small></li><li><span class="nl">Het is duur, <span class="pt">maar</span> het is lekker.</span><small>It’s expensive, but it’s tasty.</small></li><li><span class="nl">Het regent, <span class="pt">dus</span> ik neem de bus.</span><small>It’s raining, so I’m taking the bus.</small></li></ul></div></div><div class="card rule"><span class="n">2</span><div><h3>Group 2: the verb goes to the end</h3><p>After <b>dat</b>, <b>als</b>, <b>omdat</b>, <b>toen</b>, <b>terwijl</b>, <b>voordat</b>, <b>nadat</b>, <b>hoewel</b>, <b>zodat</b> and <b>of</b> (whether), all verbs of that part go to the end.</p><ul class="ex"><li><span class="nl">Ik denk <span class="pt">dat</span> hij morgen <span class="pt">komt</span>.</span><small>I think (that) he’s coming tomorrow.</small></li><li><span class="nl">Ik blijf thuis <span class="pt">omdat</span> ik ziek <span class="pt">ben</span>.</span><small>I’m staying home because I’m ill.</small></li><li><span class="nl">…omdat ik het niet <span class="pt">heb gezien</span>.</span><small>…because I haven’t seen it.</small></li></ul></div></div><div class="card rule"><span class="n">3</span><div><h3>Starting with group 2</h3><p>If the sentence starts with a group 2 part, the other part starts with its verb: verb, comma, verb.</p><ul class="ex"><li><span class="nl"><span class="pt">Als</span> het regent, <span class="pt">blijf</span> ik thuis.</span><small>If it rains, I stay at home.</small></li><li><span class="nl"><span class="pt">Toen</span> ik thuiskwam, <span class="pt">was</span> het eten klaar.</span><small>When I got home, dinner was ready.</small></li></ul></div></div><div class="card rule"><span class="n">4</span><div><h3>Group 3: the verb comes right after</h3><p>Linking words like <b>dan</b>, <b>daarna</b>, <b>toen</b> (then), <b>daarom</b>, <b>eerst</b>, <b>toch</b> and <b>bovendien</b> take the first place in the sentence, so the verb comes straight after them and the subject moves behind it.</p><ul class="ex"><li><span class="nl"><span class="pt">Daarna</span> <span class="pt">gaan</span> we naar huis.</span><small>After that we go home.</small></li><li><span class="nl">Ik was moe. <span class="pt">Daarom</span> <span class="pt">ging</span> ik vroeg naar bed.</span><small>I was tired. That’s why I went to bed early.</small></li></ul></div></div><div class="card rule"><span class="n">5</span><div><h3>En toen, en dan</h3><p><b>en</b> doesn’t count as a place in the sentence, so after <b>en toen</b> and <b>en dan</b> the verb still comes right after.</p><ul class="ex"><li><span class="nl">We aten pizza <span class="pt">en toen</span> <span class="pt">gingen</span> we naar huis.</span><small>We had pizza and then we went home.</small></li><li><span class="nl">Eerst werk ik, <span class="pt">en dan</span> <span class="pt">ga</span> ik sporten.</span><small>First I work, and then I go to the gym.</small></li></ul></div></div><div class="card rule"><span class="n">6</span><div><h3>Dus: both are fine</h3><p><b>dus</b> can work like group 1 or group 3. Both are correct and common.</p><ul class="ex"><li><span class="nl">Het regent, dus ik neem de bus.</span><small>It’s raining, so I’m taking the bus.</small></li><li><span class="nl">Het regent, dus neem ik de bus.</span><small>(same meaning)</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="pairs">Next: tricky pairs →</button></div>
+</section>
+<section class="panel" id="pairs" role="tabpanel" aria-labelledby="t-pairs" hidden>
+  <h2>Tricky pairs</h2>
+  <p class="muted">These words look alike or translate the same, but they don’t work the same way.</p>
+  <div class="grid">
+<div class="card rule"><span class="n">1</span><div><h3>Omdat or want</h3><p>Both mean “because”. <b>want</b> is group 1 (verb stays), <b>omdat</b> is group 2 (verb to the end). <b>want</b> can’t start a sentence; <b>omdat</b> can.</p><ul class="ex"><li><span class="nl">Ik blijf thuis, <span class="pt">want</span> ik <span class="pt">ben</span> ziek.</span><small>I’m staying home, because I’m ill.</small></li><li><span class="nl">Ik blijf thuis <span class="pt">omdat</span> ik ziek <span class="pt">ben</span>.</span><small>(same meaning)</small></li><li><span class="nl"><span class="pt">Omdat</span> ik ziek ben, blijf ik thuis.</span><small>Because I’m ill, I’m staying home.</small></li></ul></div></div><div class="card rule"><span class="n">2</span><div><h3>Als or toen</h3><p>English uses “when” for both. <b>toen</b> is for one moment or period in the past. <b>als</b> is for now, the future, and things that happen again and again (also in the past).</p><ul class="ex"><li><span class="nl"><span class="pt">Toen</span> ik in Spanje woonde, sprak ik Spaans.</span><small>When I lived in Spain, I spoke Spanish.</small></li><li><span class="nl"><span class="pt">Als</span> ik in Spanje ben, spreek ik Spaans.</span><small>When I’m in Spain, I speak Spanish.</small></li><li><span class="nl"><span class="pt">Als</span> ik bij oma was, kreeg ik altijd een koekje.</span><small>Whenever I was at grandma’s, I always got a biscuit.</small></li></ul></div></div><div class="card rule"><span class="n">3</span><div><h3>Als: if and when</h3><p><b>als</b> means both “if” and “when”. <b>wanneer</b> also means “when” (a bit more formal) and is the question word.</p><ul class="ex"><li><span class="nl">Als je wilt, kun je blijven.</span><small>If you like, you can stay.</small></li><li><span class="nl">Wanneer kom je?</span><small>When are you coming?</small></li></ul></div></div><div class="card rule"><span class="n">4</span><div><h3>Dan, toen and daarna</h3><p>All three can mean “then”. <b>toen</b> is for the past, <b>dan</b> for now and the future (and after als). <b>daarna</b> (after that) works for any time.</p><ul class="ex"><li><span class="nl">Eerst eten we, dan gaan we.</span><small>First we eat, then we go.</small></li><li><span class="nl">Eerst aten we, toen gingen we.</span><small>First we ate, then we went.</small></li><li><span class="nl">Als je klaar bent, dan gaan we.</span><small>When you’re ready, (then) we’ll go.</small></li></ul></div></div><div class="card rule"><span class="n">5</span><div><h3>Toen: when or then</h3><p><b>toen</b> at the start of a part can mean “when” (verb to the end) or “then” (verb right after). The word order tells you which one.</p><ul class="ex"><li><span class="nl">Toen ik <span class="pt">belde</span>, was hij er niet.</span><small>When I called, he wasn’t there.</small></li><li><span class="nl">Ik belde. Toen <span class="pt">hoorde</span> ik het nieuws.</span><small>I called. Then I heard the news.</small></li></ul></div></div><div class="card rule"><span class="n">6</span><div><h3>Of: or and whether</h3><p><b>of</b> means “or” (group 1) and “whether / if” (group 2).</p><ul class="ex"><li><span class="nl">Wil je thee of koffie?</span><small>Would you like tea or coffee?</small></li><li><span class="nl">Ik weet niet <span class="pt">of</span> hij komt.</span><small>I don’t know whether he’s coming.</small></li></ul></div></div><div class="card rule"><span class="n">7</span><div><h3>Dus or daarom</h3><p>Both mean “so / that’s why”. <b>daarom</b> is always group 3; <b>dus</b> can be either.</p><ul class="ex"><li><span class="nl">Ik had honger, daarom heb ik gegeten.</span><small>I was hungry, so I ate.</small></li><li><span class="nl">Ik had honger, dus ik heb gegeten.</span><small>(same meaning)</small></li></ul></div></div>
+  </div>
+  <div class="row"><button class="btn" data-go="practice">Start practising →</button></div>
+</section>
+
+<section class="panel" id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <div id="setup">
+    <h2>Practise</h2>
+    <p class="muted">Pick a drill. Each round has 10 questions.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Drill"></div>
+    <button class="btn" id="startBtn">Start round</button>
+  </div>
+  <div id="quiz" hidden></div>
+</section>
+
+<section class="panel" id="gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+  <h2>Quick reference</h2>
+  <p class="muted">All the linking words from the lesson. Filter by what happens to the verb.</p>
+  <input class="search" id="gq" type="search" placeholder="Search…" aria-label="Search the quick reference">
+  <div class="gcats" id="gcats"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dutch</th><th>English</th><th>Verb</th></tr></thead>
+    <tbody id="gt"></tbody>
+  </table></div>
+  <p class="muted" id="gcount"></p>
+</section>
+</div>
+
+<script>
+{
+// Which word fits? [sentence, options, answer, english, why]
+const WHICH=[
+['Ik denk ___ het morgen regent.',['dat','als','want'],0,'I think (that) it will rain tomorrow.','dat introduces what you think, say or know. The verb goes to the end.'],
+['___ ik tijd heb, kom ik langs.',['Als','Toen','Want'],0,'If I have time, I’ll drop by.','als = if / when (now or future).'],
+['___ ik klein was, woonde ik in Spanje.',['Toen','Als','Dan'],0,'When I was little, I lived in Spain.','toen = when, for one period or moment in the past.'],
+['Ik neem een jas mee, ___ het is koud.',['want','omdat','dat'],0,'I’m taking a coat, because it’s cold.','The verb stays in place (het is), so: want.'],
+['Ik neem een jas mee ___ het koud is.',['omdat','want','dan'],0,'I’m taking a coat because it’s cold.','The verb is at the end (koud is), so: omdat.'],
+['Eerst eten we, ___ gaan we wandelen.',['daarna','omdat','dat'],0,'First we eat, after that we go for a walk.','daarna (after that): the verb comes right after.'],
+['Ik was moe, ___ ging ik vroeg naar bed.',['daarom','want','omdat'],0,'I was tired, that’s why I went to bed early.','daarom (that’s why): the verb comes right after.'],
+['Hij belde ___ ik onder de douche stond.',['terwijl','want','dan'],0,'He called while I was in the shower.','terwijl = while. The verb goes to the end.'],
+['Ik weet niet ___ hij komt.',['of','als','want'],0,'I don’t know whether he’s coming.','whether = of. The verb goes to the end.'],
+['Was je handen ___ je gaat eten.',['voordat','nadat','want'],0,'Wash your hands before you eat.','voordat = before.'],
+['Ik bleef thuis ___ ik me niet lekker voelde.',['omdat','want','dus'],0,'I stayed home because I didn’t feel well.','The verb is at the end (voelde), so: omdat.'],
+['Kom je mee, ___ blijf je thuis?',['of','maar','want'],0,'Are you coming along, or are you staying home?','of = or.'],
+['Het is duur, ___ het is heel lekker.',['maar','want','dat'],0,'It’s expensive, but it’s very tasty.','maar = but.'],
+['Eerst ging ik naar de bakker en ___ naar de slager.',['toen','als','omdat'],0,'First I went to the baker’s and then to the butcher’s.','and then, in the past: en toen.'],
+['Ik spreek een beetje Nederlands, ___ ik versta bijna alles.',['maar','omdat','dat'],0,'I speak a little Dutch, but I understand almost everything.','maar = but. The verb stays in place.']
+];
+// Als or toen? [sentence, answer index 0 als 1 toen, english, why]
+const ALTOEN=[
+['___ ik jong was, speelde ik veel buiten.',1,'When I was young, I played outside a lot.','One period in the past: toen.'],
+['___ het mooi weer is, fiets ik naar mijn werk.',0,'When the weather is nice, I cycle to work.','Something that happens again and again: als.'],
+['___ we in Parijs waren, regende het elke dag.',1,'When we were in Paris, it rained every day.','One period in the past: toen.'],
+['___ je hulp nodig hebt, bel me dan.',0,'If you need help, call me.','If / when, now or later: als.'],
+['___ ik gisteren thuiskwam, was de deur open.',1,'When I came home yesterday, the door was open.','One moment in the past: toen.'],
+['___ ik morgen klaar ben, kom ik langs.',0,'When I’m done tomorrow, I’ll drop by.','Future: als.'],
+['Ik schrok ___ de telefoon ging.',1,'I got a fright when the phone rang.','One moment in the past: toen.'],
+['Ik word altijd blij ___ de zon schijnt.',0,'I always get happy when the sun shines.','Something that happens again and again: als.'],
+['___ hij vijf jaar was, kreeg hij een fiets.',1,'When he was five, he got a bike.','One moment in the past: toen.'],
+['Wat doe je ___ je de loterij wint?',0,'What will you do if you win the lottery?','If: als.'],
+['Ik was verbaasd ___ ik het nieuws hoorde.',1,'I was surprised when I heard the news.','One moment in the past: toen.'],
+['___ ik bij oma was, kreeg ik altijd een koekje.',0,'Whenever I was at grandma’s, I always got a biscuit.','Repeated in the past (always): als.']
+];
+// Dan or toen? [sentence, answer 0 dan 1 toen, english, why]
+const DANTOEN=[
+['Eerst gaan we eten en ___ naar de bioscoop.',0,'First we’ll eat and then go to the cinema.','Now or future: dan.'],
+['Eerst gingen we eten en ___ naar de bioscoop.',1,'First we went to eat and then to the cinema.','Past: toen.'],
+['Als je klaar bent, ___ kunnen we gaan.',0,'When you’re ready, (then) we can go.','After als: dan.'],
+['We stonden op en ___ hoorden we een harde knal.',1,'We got up and then we heard a loud bang.','Past: toen.'],
+['Morgen werk ik tot vijf uur, ___ kom ik naar huis.',0,'Tomorrow I work until five, then I’ll come home.','Future: dan.'],
+['Gisteren werkte ik tot vijf uur, ___ ging ik naar huis.',1,'Yesterday I worked until five, then I went home.','Past: toen.'],
+['Als het regent, ___ neem ik de bus.',0,'If it rains, (then) I take the bus.','After als: dan.'],
+['Ik pakte mijn tas en ___ vertrok ik.',1,'I grabbed my bag and then I left.','Past: toen.'],
+['Doe eerst je huiswerk, ___ mag je spelen.',0,'Do your homework first, then you can play.','Now or future: dan.'],
+['Hij las de brief en ___ begon hij te huilen.',1,'He read the letter and then he started to cry.','Past: toen.']
+];
+// Word order [start, rest, end, english]
+const ORDER=[
+['Ik','blijf thuis omdat ik ziek ben','.','I’m staying home because I’m ill.'],
+['Ik','blijf thuis, want ik ben ziek','.','I’m staying home, because I’m ill.'],
+['Als','het regent, blijf ik thuis','.','If it rains, I stay at home.'],
+['Toen','ik thuiskwam, was het eten klaar','.','When I got home, dinner was ready.'],
+['Daarna','gaan we naar de film','.','After that we’re going to the cinema.'],
+['Ik','denk dat hij morgen komt','.','I think he’s coming tomorrow.'],
+['Weet','jij of de winkel open is','?','Do you know whether the shop is open?'],
+['Eerst drinken we koffie, en dan','gaan we werken','.','First we have coffee, and then we start work.'],
+['Ik','bleef binnen omdat het hard regende','.','I stayed inside because it was raining hard.'],
+['Hij','zegt dat hij geen tijd heeft','.','He says he doesn’t have time.'],
+['Terwijl','ik kook, leest hij de krant','.','While I cook, he reads the paper.'],
+['Ik was moe.','Daarom ging ik vroeg naar bed','.','I was tired. That’s why I went to bed early.']
+];
+// Omdat or want, with the word order given [sentence, answer 0 omdat 1 want, english]
+const OW=[
+['Ik ga naar bed, ___ ik ben moe.',1,'I’m going to bed, because I’m tired.'],
+['Ik ga naar bed ___ ik moe ben.',0,'I’m going to bed because I’m tired.'],
+['We nemen de auto ___ het regent.',0,'We’re taking the car because it’s raining.'],
+['We nemen de auto, ___ het regent.',1,'We’re taking the car, because it’s raining.'],
+['___ de trein te laat was, kwam ik te laat.',0,'Because the train was late, I was late.'],
+['Ik leer Nederlands, ___ ik woon in Nederland.',1,'I’m learning Dutch, because I live in the Netherlands.'],
+['Ik leer Nederlands ___ ik in Nederland woon.',0,'I’m learning Dutch because I live in the Netherlands.'],
+['Hij is blij, ___ hij heeft een nieuwe baan.',1,'He’s happy, because he has a new job.'],
+['Hij is blij ___ hij een nieuwe baan heeft.',0,'He’s happy because he has a new job.'],
+['___ het zo warm is, gaan we naar het strand.',0,'Because it’s so warm, we’re going to the beach.']
+];
+const DRILLS=[
+ {key:'which',label:'Which word fits?',make:()=>WHICH.map(q=>({t:'mc',q:q[0],opts:q[1],a:q[2],show:q[0].replace('___',q[1][q[2]]),en:q[3],why:q[4],whyAlways:true}))},
+ {key:'ow',label:'Omdat or want?',make:()=>OW.map(q=>{const w=q[1]===0?'omdat':'want';const f=q[0].startsWith('___');return {t:'mc',q:q[0],opts:f?['Omdat','Want']:['omdat','want'],a:q[1],show:q[0].replace('___',f?w[0].toUpperCase()+w.slice(1):w),en:q[2],
+   why:f?'Want can’t start a sentence; omdat can.':q[1]===0?'The verb is at the end of that part, so: omdat.':'The verb stays in its normal place, so: want.',whyAlways:true}})},
+ {key:'altoen',label:'Als or toen?',make:()=>ALTOEN.map(q=>{const f=q[0].startsWith('___');const o=f?['Als','Toen']:['als','toen'];return {t:'mc',q:q[0],opts:o,a:q[1],show:q[0].replace('___',o[q[1]]),en:q[2],why:q[3],whyAlways:true}})},
+ {key:'dantoen',label:'Dan or toen?',make:()=>DANTOEN.map(q=>({t:'mc',q:q[0],opts:['dan','toen'],a:q[1],show:q[0].replace('___',['dan','toen'][q[1]]),en:q[2],why:q[3],whyAlways:true}))},
+ {key:'order',label:'Word order',make:()=>ORDER.map(o=>({t:'order',pre:o[0],tokens:o[1].split(' '),end:o[2],hint:'Build the sentence: '+o[3]}))}
+];
+const V1='verb stays',V2='verb to the end',V3='verb comes next';
+const GLOSS=[
+['en','and',V1],['maar','but',V1],['of','or',V1],['want','because',V1],['dus','so (also: verb comes next)',V1],
+['dat','that',V2],['als','if, when (now, future, repeated)',V2],['toen','when (one time in the past)',V2],['omdat','because',V2],['wanneer','when',V2],['terwijl','while',V2],
+['voordat','before',V2],['nadat','after',V2],['zodat','so that',V2],['hoewel','although',V2],['of (whether)','whether, if',V2],['totdat','until',V2],['sinds','since',V2],['zodra','as soon as',V2],
+['dan','then (now, future)',V3],['toen (then)','then (past)',V3],['daarna','after that',V3],['daarom','that’s why, so',V3],['eerst','first',V3],['toch','still, anyway',V3],['bovendien','besides, moreover',V3],['ten slotte','finally',V3],['uiteindelijk','in the end',V3]
+];
+
+
+// ===== shared lesson engine (tabs, drills, glossary) =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[!.?,;:"“”¿¡…]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function openTab(id){for(const b of tabs){const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}scrollTo({top:0})}
+for(const b of tabs)b.addEventListener('click',()=>openTab(b.getAttribute('aria-controls')));
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click()}});
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>openTab(b.dataset.go));
+
+// glossary: GLOSS = [[nl, en, category], ...]
+function initGlossary(){
+  if(typeof GLOSS==='undefined'||!$('gq'))return;
+  const cats=['all',...new Set(GLOSS.map(g=>g[2]))];let cat='all';
+  $('gcats').innerHTML=cats.map(c=>'<button type="button" class="chipbtn" data-c="'+esc(c)+'">'+esc(c==='all'?'All':c)+'</button>').join('');
+  const render=()=>{const q=norm($('gq').value);
+    for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+    const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
+    $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
+    $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
+  $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('gq').addEventListener('input',render);render();
+}
+
+// drills: DRILLS = [{key,label,make:()=>[items]}]
+// item types:
+//  gap:   {t:'gap', q?, parts:[text | [answers]], hint?, en?, why?, wide?}
+//  mc:    {t:'mc', q, opts:[...], a:index, hint?, show?, en?, why?}
+//  order: {t:'order', pre?, tokens:[...], end:'.'|'?', hint?, en?, why?}
+//  slot:  {t:'slot', words:[...], at:index, word:'niet', hint?, why?}
+let R=null;
+function initDrills(){
+  if(typeof DRILLS==='undefined'||!$('modes'))return;
+  $('modes').innerHTML=DRILLS.map((d,i)=>'<label><input type="radio" name="mode" value="'+d.key+'"'+(i?'':' checked')+'> '+esc(d.label)+'</label>').join('')
+    +'<label><input type="radio" name="mode" value="mix"> Everything mixed</label>';
+  $('startBtn').addEventListener('click',()=>start(document.querySelector('input[name=mode]:checked').value));
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx')&&document.activeElement!==$('nx')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'&&!document.activeElement.disabled)){e.preventDefault();$('nx').click()}});
+}
+function build(mode){
+  const tag=(d,items)=>items.map(x=>Object.assign({label:d.label},x));
+  if(mode==='mix'){const per=Math.ceil(10/DRILLS.length)+1;return shuffle(DRILLS.flatMap(d=>shuffle(tag(d,d.make())).slice(0,per))).slice(0,10)}
+  const d=DRILLS.find(x=>x.key===mode);return shuffle(tag(d,d.make())).slice(0,10);
+}
+function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').hidden=true;$('quiz').hidden=false;show()}
+function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
+function show(){
+  const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
+  if(it.t==='gap'){
+    let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
+    if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
+    if(it.p)h+='<p class="prompt" style="margin-bottom:2px">'+esc(it.p)+'</p>';
+    h+='<p class="prompt">'+line+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='mc'){
+    h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
+      +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='order'){
+    R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
+    if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
+    h+='<div class="built" id="built" aria-live="polite"></div><div class="pool" id="pool"></div>'
+      +'<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="showme">Show me</button></div>';
+  }else if(it.t==='slot'){
+    h+='<p class="hint">'+esc(it.hint||('Tap where '+it.word+' belongs.'))+'</p><p class="prompt slots">'
+      +it.words.map((w,i)=>'<button class="slot" data-i="'+i+'" aria-label="Put '+esc(it.word)+' before '+esc(w)+'">+</button><span>'+esc(w)+'</span>').join('')
+      +'<button class="slot" data-i="'+it.words.length+'" aria-label="Put '+esc(it.word)+' at the end">+</button></p>';
+  }
+  h+='<div id="fb"></div></div>';$('quiz').innerHTML=h;
+  if(it.t==='gap'){const ins=[...document.querySelectorAll('#quiz input.gap')];ins[0].focus({preventScroll:true});
+    ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const nx=ins.slice(k+1).find(y=>!y.value);if(nx)nx.focus();else checkGap(false)}));
+    $('chk').addEventListener('click',()=>checkGap(false));$('showme').addEventListener('click',()=>checkGap(true));}
+  else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
+  else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
+  else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
+}
+function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
+  const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
+function extra(it,ok){return (it.en?'<br><span class="muted">'+esc(it.en)+'</span>':'')+(it.why&&(!ok||it.whyAlways)?'<br>'+esc(it.why):'')}
+function record(ok,txt){if(ok)R.score++;else R.miss.push(txt)}
+function checkGap(gaveUp){
+  const it=R.items[R.i],ins=[...document.querySelectorAll('#quiz input.gap')];if(ins[0].disabled)return;
+  let k=0,all=true;
+  for(const p of it.parts)if(Array.isArray(p)){const el=ins[k++];const ok=!gaveUp&&p.some(a=>norm(el.value)===norm(a));el.classList.add(ok?'ok':'bad');el.disabled=true;if(!ok)all=false}
+  $('chk').disabled=$('showme').disabled=true;
+  const joined=it.parts.map(p=>Array.isArray(p)?p[0]:p).join('');const sentence=it.parts.some(p=>!Array.isArray(p))||it.wide?cap(joined):joined;
+  record(all,sentence);fb(all,'<span class="nl">'+esc(sentence)+'</span>'+extra(it,all));
+}
+function pickMc(i){
+  const it=R.items[R.i],btns=[...document.querySelectorAll('#quiz .opt')];if(btns[0].disabled)return;btns.forEach(b=>b.disabled=true);
+  const ok=i===it.a;btns[it.a].classList.add('ok');if(!ok)btns[i].classList.add('bad');
+  const s=it.show||(it.q.includes('___')?it.q.replace('___',it.opts[it.a]):it.opts[it.a]);
+  record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function drawOrder(){const it=R.items[R.i];
+  $('built').innerHTML=(it.pre?'<span class="pre">'+esc(it.pre)+'</span> ':'')+(R.pick.length?R.pick.map(t=>'<span class="tok on">'+esc(t.w)+'</span>').join(' '):'<span class="muted">Tap the words in the right order</span>');
+  $('pool').innerHTML=R.pool.map((t,k)=>'<button class="tok" data-k="'+k+'">'+esc(t.w)+'</button>').join('');
+  for(const b of document.querySelectorAll('#pool .tok'))b.addEventListener('click',()=>{R.pick.push(R.pool.splice(+b.dataset.k,1)[0]);drawOrder()});}
+function checkOrder(gaveUp){
+  const it=R.items[R.i];if($('chk').disabled)return;if(!gaveUp&&R.pool.length)return;
+  const ok=!gaveUp&&norm(R.pick.map(t=>t.w).join(' '))===norm(it.tokens.join(' '));
+  $('chk').disabled=$('showme').disabled=$('undo').disabled=true;document.querySelectorAll('#pool .tok').forEach(b=>b.disabled=true);
+  const s=(it.pre?it.pre+' ':'')+it.tokens.join(' ')+(it.end||'.');record(ok,s);fb(ok,'<span class="nl">'+esc(s)+'</span>'+extra(it,ok));
+}
+function pickSlot(i){
+  const it=R.items[R.i],b=[...document.querySelectorAll('#quiz .slot')];if(b[0].disabled)return;b.forEach(x=>x.disabled=true);
+  const ok=i===it.at;b[it.at].classList.add('ok');b[it.at].textContent=it.word;if(!ok){b[i].classList.add('bad');b[i].textContent='✗'}
+  const w=it.words.slice();w.splice(it.at,0,it.word);let s=w.join(' ');if(!/[.?!]$/.test(s))s+='.';
+  record(ok,s);fb(ok,'<span class="nl">'+esc(cap(s))+'</span>'+(it.why?'<br>'+esc(it.why):''));
+}
+function next(){R.i++;if(R.i<R.items.length){show();return}
+  const n=R.items.length,s=R.score,msg=s===n?'Perfect! Excellent work.':s>=8?'Very good! Just a few slips.':s>=5?'Good going. Have another look at your mistakes.':'Keep practising, and read the lesson once more.';
+  try{window.hbbScores&&window.hbbScores.save(R.mode,s,n)}catch(e){}
+  $('quiz').innerHTML='<div class="q"><p class="score">'+s+' of '+n+' correct</p><p>'+msg+'</p>'+(R.miss.length?'<p class="muted" style="margin:10px 0 0">Worth another look:</p><ul class="mist">'+R.miss.map(m=>'<li class="nl">'+esc(m)+'</li>').join('')+'</ul>':'')
+    +'<div class="row"><button class="btn" id="again">New round</button><button class="btn ghost" id="back">Choose another drill</button></div></div>';
+  $('again').addEventListener('click',()=>start(R.mode));
+  $('back').addEventListener('click',()=>{$('quiz').hidden=true;$('setup').hidden=false});
+}
+initGlossary();initDrills();
+window.__lesson={get R(){return R}};
+
+}
+</script>
+<script src="scores.js"></script>
+</body>
+</html>

@@ -21,6 +21,13 @@
   "file": "sections/getallen.html"
  },
  {
+  "id": "hoe-laat",
+  "group": "Woordenschat",
+  "title": "Hoe laat is het?",
+  "sub": "Telling the time: half vier = 3:30",
+  "file": "sections/hoe-laat.html"
+ },
+ {
   "id": "kleuren",
   "group": "Woordenschat",
   "title": "Kleuren",
@@ -49,67 +56,165 @@
   "file": "sections/eten.html"
  },
  {
-  "id": "lidwoorden",
-  "group": "Grammatica",
-  "title": "Lidwoorden",
-  "sub": "De, het and een: which article to use",
-  "file": "sections/lidwoorden.html"
+  "id": "tegenwoordige-tijd",
+  "group": "Werkwoordstijden",
+  "title": "Tegenwoordige tijd",
+  "sub": "Present tense: stem + t, irregular verbs",
+  "file": "sections/tegenwoordige-tijd.html"
  },
  {
   "id": "perfectum",
-  "group": "Grammatica",
+  "group": "Werkwoordstijden",
   "title": "Voltooid tegenwoordige tijd",
   "sub": "Default past tense in everyday Dutch",
   "file": "sections/perfectum.html"
  },
  {
   "id": "onvoltooid-verleden-tijd",
-  "group": "Grammatica",
+  "group": "Werkwoordstijden",
   "title": "Onvoltooid verleden tijd",
   "sub": "Simple past for stories and descriptions",
   "file": "sections/onvoltooid-verleden-tijd.html"
  },
  {
-  "id": "ontkenning",
-  "group": "Grammatica",
-  "title": "Geen, niet & wel",
-  "sub": "Negation",
-  "file": "sections/negation.html"
+  "id": "toekomende-tijd",
+  "group": "Werkwoordstijden",
+  "title": "Toekomende tijd",
+  "sub": "Future: present, gaan and zullen",
+  "file": "sections/toekomende-tijd.html"
  },
  {
-  "id": "nog",
-  "group": "Grammatica",
-  "title": "Nog",
-  "sub": "Still, not yet, another, even",
-  "file": "sections/nog.html"
- },
- {
-  "id": "aan-het",
-  "group": "Grammatica",
-  "title": "Zijn + aan het",
-  "sub": "Being in the middle of something",
-  "file": "sections/aan-het.html"
- },
- {
-  "id": "zitten-staan-liggen",
-  "group": "Grammatica",
-  "title": "Zitten, staan, liggen",
-  "sub": "Where English just says “is”",
-  "file": "sections/zitten-staan-liggen.html"
+  "id": "hulpwerkwoorden",
+  "group": "Werkwoorden",
+  "title": "Hulpwerkwoorden",
+  "sub": "Auxiliary verbs: kunnen, moeten, willen, mogen",
+  "file": "sections/hulpwerkwoorden.html"
  },
  {
   "id": "scheidbare-werkwoorden",
-  "group": "Grammatica",
+  "group": "Werkwoorden",
   "title": "Scheidbare werkwoorden",
   "sub": "Verbs that split in two, like opbellen",
   "file": "sections/scheidbare-werkwoorden.html"
  },
  {
   "id": "imperatief",
-  "group": "Grammatica",
+  "group": "Werkwoorden",
   "title": "De imperatief",
   "sub": "Giving instructions and making requests",
   "file": "sections/imperatief.html"
+ },
+ {
+  "id": "aan-het",
+  "group": "Werkwoorden",
+  "title": "Zijn + aan het",
+  "sub": "Being in the middle of something",
+  "file": "sections/aan-het.html"
+ },
+ {
+  "id": "zitten-staan-liggen",
+  "group": "Werkwoorden",
+  "title": "Zitten, staan, liggen",
+  "sub": "Where English just says “is”",
+  "file": "sections/zitten-staan-liggen.html"
+ },
+ {
+  "id": "wederkerend",
+  "group": "Werkwoorden",
+  "title": "Wederkerende voornaamwoorden",
+  "sub": "Reflexive pronouns: me, je, zich, ons",
+  "file": "sections/wederkerend.html"
+ },
+ {
+  "id": "lidwoorden",
+  "group": "Lidwoorden & voornaamwoorden",
+  "title": "Lidwoorden",
+  "sub": "De, het and een: which article to use",
+  "file": "sections/lidwoorden.html"
+ },
+ {
+  "id": "persoonlijk",
+  "group": "Lidwoorden & voornaamwoorden",
+  "title": "Persoonlijke voornaamwoorden",
+  "sub": "Personal pronouns: ik/mij, hij/hem; objects",
+  "file": "sections/persoonlijk.html"
+ },
+ {
+  "id": "bezittelijk",
+  "group": "Lidwoorden & voornaamwoorden",
+  "title": "Bezittelijke voornaamwoorden",
+  "sub": "Possessives: mijn, jouw, ons/onze, van wie?",
+  "file": "sections/bezittelijk.html"
+ },
+ {
+  "id": "meervoud",
+  "group": "Naamwoorden",
+  "title": "Meervoud",
+  "sub": "Plurals: -en or -s, spelling, irregulars",
+  "file": "sections/meervoud.html"
+ },
+ {
+  "id": "bijvoeglijk",
+  "group": "Naamwoorden",
+  "title": "Bijvoeglijke naamwoorden",
+  "sub": "Adjectives: the -e ending, spelling and comparing",
+  "file": "sections/bijvoeglijk.html"
+ },
+ {
+  "id": "hoeveelheden",
+  "group": "Naamwoorden",
+  "title": "Hoeveelheden",
+  "sub": "Quantity: veel, een paar, een beetje, alle",
+  "file": "sections/hoeveelheden.html"
+ },
+ {
+  "id": "voegwoorden",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Voegwoorden",
+  "sub": "Linking words: dat, als, toen, omdat, want, dan",
+  "file": "sections/voegwoorden.html"
+ },
+ {
+  "id": "voorzetsels",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Voorzetsels",
+  "sub": "Prepositions: place, time and wachten op",
+  "file": "sections/voorzetsels.html"
+ },
+ {
+  "id": "bijwoorden",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Bijwoorden",
+  "sub": "Adverbs: when, where, how, graag and heel",
+  "file": "sections/bijwoorden.html"
+ },
+ {
+  "id": "ontkenning",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Geen, niet & wel",
+  "sub": "Negation",
+  "file": "sections/negation.html"
+ },
+ {
+  "id": "nog",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Nog",
+  "sub": "Still, not yet, another, even",
+  "file": "sections/nog.html"
+ },
+ {
+  "id": "er",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Er",
+  "sub": "The five jobs of er",
+  "file": "sections/er.html"
+ },
+ {
+  "id": "kleine-woordjes",
+  "group": "Zinsbouw & kleine woorden",
+  "title": "Kleine woordjes",
+  "sub": "Softening words: even, maar, toch, hoor",
+  "file": "sections/kleine-woordjes.html"
  },
  {
   "id": "inburgering-a2",
