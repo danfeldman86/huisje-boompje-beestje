@@ -113,6 +113,7 @@ th{font-size:13px;color:var(--vsoft);font-weight:700}
 .neg{color:var(--vaccd);font-weight:700}
 ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
 .card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
 .verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
@@ -130,10 +131,18 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
 </nav>
 
 <section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
-  <h2>Ask: what does it look like?</h2>
-  <p>Tall and upright → <b>staan</b>. Flat → <b>liggen</b>. Inside or stuck on → <b>zitten</b>. Hanging from a hook, wall or ceiling → <b>hangen</b>.</p>
+  <div class="hero">
+    <div>
+      <h2>Ask: what does it look like?</h2>
+        <p>Tall and upright → <b>staan</b>. Flat → <b>liggen</b>. Inside or stuck on → <b>zitten</b>. Hanging from a hook, wall or ceiling → <b>hangen</b>.</p>
+    </div>
+    <div>
+      <table><thead><tr><th>Shape</th><th>Verb</th><th>Example</th></tr></thead><tbody><tr><td>upright</td><td class="nl">staan</td><td class="nl">De fles <span class="pt">staat</span> op tafel.</td></tr><tr><td>flat, lying</td><td class="nl">liggen</td><td class="nl">Het boek <span class="pt">ligt</span> op tafel.</td></tr><tr><td>inside, stuck on</td><td class="nl">zitten</td><td class="nl">De sleutels <span class="pt">zitten</span> in mijn tas.</td></tr><tr><td>hanging</td><td class="nl">hangen</td><td class="nl">De lamp <span class="pt">hangt</span> boven de tafel.</td></tr></tbody></table>
+    </div>
+  </div>
+  <style>#learn .card.rule>div{min-width:0}#learn .grid{grid-auto-flow:dense}@media(min-width:900px){#learn .card.rule.wide{grid-column:span 2}}</style>
   <div class="grid">
-    <div class="card verbcard">
+    <div class="card rule verbcard"><span class="n">1</span><div>
       <svg viewBox="0 0 80 64" aria-hidden="true"><rect x="32" y="8" width="16" height="50" rx="5" fill="#3b6fe0"/><rect x="36" y="2" width="8" height="10" rx="2" fill="#3b6fe0"/><line x1="10" y1="60" x2="70" y2="60" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/></svg>
       <h3>staan</h3>
       <p class="muted">Upright, on its base or feet.</p>
@@ -143,8 +152,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li><span class="nl">De auto <span class="pt">staat</span> buiten.</span><small>Vehicles: the car is outside.</small></li>
         <li><span class="nl">Het <span class="pt">staat</span> in de krant.</span><small>Written text: it’s in the paper.</small></li>
       </ul>
-    </div>
-    <div class="card verbcard">
+    </div></div>
+    <div class="card rule verbcard"><span class="n">2</span><div>
       <svg viewBox="0 0 80 64" aria-hidden="true"><rect x="12" y="42" width="50" height="16" rx="5" fill="#16a34a"/><rect x="58" y="46" width="12" height="8" rx="2" fill="#16a34a"/><line x1="6" y1="60" x2="74" y2="60" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/></svg>
       <h3>liggen</h3>
       <p class="muted">Flat, horizontal, lying down.</p>
@@ -154,8 +163,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li><span class="nl">Utrecht <span class="pt">ligt</span> in het midden.</span><small>Places: Utrecht is in the middle.</small></li>
         <li><span class="nl">Er <span class="pt">ligt</span> sneeuw.</span><small>There’s snow (on the ground).</small></li>
       </ul>
-    </div>
-    <div class="card verbcard">
+    </div></div>
+    <div class="card rule verbcard"><span class="n">3</span><div>
       <svg viewBox="0 0 80 64" aria-hidden="true"><path d="M14 22 L14 60 L66 60 L66 22" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/><rect x="30" y="30" width="20" height="26" rx="5" fill="#ff7a1a"/></svg>
       <h3>zitten</h3>
       <p class="muted">Inside something, or attached to it.</p>
@@ -165,8 +174,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li><span class="nl">Er <span class="pt">zit</span> een vlieg op de muur.</span><small>Small animals: there’s a fly on the wall.</small></li>
         <li><span class="nl">Die jas <span class="pt">zit</span> goed.</span><small>Clothes: that coat fits well.</small></li>
       </ul>
-    </div>
-    <div class="card verbcard">
+    </div></div>
+    <div class="card rule verbcard"><span class="n">4</span><div>
       <svg viewBox="0 0 80 64" aria-hidden="true"><line x1="10" y1="4" x2="70" y2="4" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/><line x1="40" y1="4" x2="40" y2="18" stroke="#8b5cf6" stroke-width="3"/><rect x="24" y="18" width="32" height="40" rx="5" fill="#8b5cf6"/></svg>
       <h3>hangen</h3>
       <p class="muted">Held up from above or fixed to a wall.</p>
@@ -176,7 +185,7 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li><span class="nl">De lamp <span class="pt">hangt</span> boven de tafel.</span><small>The lamp is above the table.</small></li>
         <li><span class="nl">But a framed photo on a shelf <span class="pt">staat</span>.</span></li>
       </ul>
-    </div>
+    </div></div>
   </div>
   <div class="row"><button class="btn" data-go="more">Next: habits &amp; more uses →</button></div>
 </section>
@@ -343,7 +352,7 @@ function initGlossary(){
   const render=()=>{const q=norm($('gq').value);
     for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
     const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
-      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
     $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
     $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
   $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
@@ -373,6 +382,8 @@ function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').h
 function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
 function show(){
   const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
   if(it.t==='gap'){
     let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
     if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
@@ -382,6 +393,9 @@ function show(){
   }else if(it.t==='mc'){
     h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
       +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
   }else if(it.t==='order'){
     R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
     if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
@@ -399,6 +413,14 @@ function show(){
   else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
   else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
   else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
 }
 function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
   const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}

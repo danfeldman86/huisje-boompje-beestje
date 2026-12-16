@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Geen, niet &amp; wel</title>
+<title>Geen, niet & wel</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="theme.css">
 <style>
@@ -113,6 +113,7 @@ th{font-size:13px;color:var(--vsoft);font-weight:700}
 .neg{color:var(--vaccd);font-weight:700}
 ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
 .card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
 .verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
@@ -140,15 +141,12 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
       <p>So ask: <i>is there an indefinite noun I’m negating?</i> Yes → <b>geen</b>. No → <b>niet</b>.</p>
     </div>
     <div>
-      <ul class="ex">
-        <li><span class="nl">Ik heb <span class="pt">geen</span> boek.</span><small>I don’t have a book.</small></li>
-        <li><span class="nl">Ik heb het boek <span class="pt">niet</span>.</span><small>I don’t have the book.</small></li>
-        <li><span class="nl">Ik heb geen auto, maar <span class="pt">wel</span> een fiets.</span><small>I don’t have a car, but I do have a bike.</small></li>
-      </ul>
+      <table><thead><tr><th>Negates</th><th>Use</th><th>Example</th></tr></thead><tbody><tr><td>een + noun</td><td>geen</td><td class="nl">Ik heb <span class="pt">geen</span> auto.</td></tr><tr><td>noun without article</td><td>geen</td><td class="nl">Ik drink <span class="pt">geen</span> koffie.</td></tr><tr><td>verb</td><td>niet</td><td class="nl">Ik werk <span class="pt">niet</span>.</td></tr><tr><td>adjective, adverb</td><td>niet</td><td class="nl">Het is <span class="pt">niet</span> koud.</td></tr><tr><td>de/het-noun, name, pronoun</td><td>niet</td><td class="nl">Ik zie hem <span class="pt">niet</span>.</td></tr><tr><td>contrast with a negative</td><td>wel</td><td class="nl">… maar <span class="pt">wel</span> een fiets.</td></tr></tbody></table>
     </div>
   </div>
+  <style>#learn .card.rule>div{min-width:0}#learn .grid{grid-auto-flow:dense}@media(min-width:900px){#learn .card.rule.wide{grid-column:span 2}}</style>
   <div class="grid">
-    <div class="card">
+    <div class="card rule"><span class="n">1</span><div>
       <h3>When to use geen</h3>
       <div class="scroll"><table class="stack">
         <thead><tr><th>Situation</th><th>Positive</th><th>Negative</th></tr></thead>
@@ -162,8 +160,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
       </table></div>
       <p class="tip"><b>geen</b> never changes form (<span class="nl">geen boek, geen boeken, geen melk</span>) and sits exactly where <i>een</i> would be.</p>
       <p class="muted" style="margin-top:10px">Fixed expressions: <span class="nl">geen tijd · geen zin (in) · geen honger · geen dorst · geen idee · geen probleem · geen geld</span></p>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">2</span><div>
       <h3>When to use niet</h3>
       <ul class="ex">
         <li><span class="nl">Ik werk <span class="neg">niet</span>. · Ik heb <span class="neg">niet</span> geslapen.</span><small>Verbs</small></li>
@@ -172,7 +170,7 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li><span class="nl">Ik ken Anna <span class="neg">niet</span>. · Ik begrijp het <span class="neg">niet</span>.</span><small>Names and pronouns</small></li>
       </ul>
       <p class="muted" style="margin-top:10px">Contrast exception: <span class="nl">Ik wil niet een appel, maar een peer</span>. With <i>niet … maar</i> you stress the contrast, so <i>niet een</i> is possible. As a default, use <i>geen</i>.</p>
-    </div>
+    </div></div>
   </div>
   <div class="row"><button class="btn" data-go="order">Next: where niet goes →</button></div>
 </section>
@@ -435,7 +433,7 @@ function initGlossary(){
   const render=()=>{const q=norm($('gq').value);
     for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
     const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
-      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
     $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
     $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
   $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
@@ -465,6 +463,8 @@ function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').h
 function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
 function show(){
   const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
   if(it.t==='gap'){
     let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
     if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
@@ -474,6 +474,9 @@ function show(){
   }else if(it.t==='mc'){
     h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
       +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
   }else if(it.t==='order'){
     R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
     if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
@@ -491,6 +494,14 @@ function show(){
   else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
   else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
   else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
 }
 function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
   const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}

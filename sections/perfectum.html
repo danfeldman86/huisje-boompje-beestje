@@ -113,6 +113,7 @@ th{font-size:13px;color:var(--vsoft);font-weight:700}
 .neg{color:var(--vaccd);font-weight:700}
 ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
 .card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
 .verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
@@ -139,16 +140,13 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
       <p class="muted">The helper verb is conjugated and comes second; the past participle (<i>voltooid deelwoord</i>) goes to the end.</p>
     </div>
     <div>
-      <ul class="ex">
-        <li><span class="nl">Ik <span class="pt">heb</span> gisteren hard <span class="pt">gewerkt</span>.</span><small>I worked hard yesterday.</small></li>
-        <li><span class="nl">We <span class="pt">zijn</span> naar Utrecht <span class="pt">gegaan</span>.</span><small>We went to Utrecht.</small></li>
-        <li><span class="nl"><span class="pt">Heb</span> je al <span class="pt">gegeten</span>?</span><small>Have you eaten yet?</small></li>
-      </ul>
+      <table><thead><tr><th>Helper</th><th>Example</th><th>English</th></tr></thead><tbody><tr><td>hebben</td><td class="nl">Ik <span class="pt">heb</span> gewerkt.</td><td>I worked / have worked.</td></tr><tr><td>hebben</td><td class="nl">Ze <span class="pt">heeft</span> gegeten.</td><td>She ate / has eaten.</td></tr><tr><td>zijn</td><td class="nl">We <span class="pt">zijn</span> gegaan.</td><td>We went / have gone.</td></tr><tr><td>zijn</td><td class="nl">Hij <span class="pt">is</span> gebleven.</td><td>He stayed.</td></tr></tbody></table>
     </div>
   </div>
 
+  <style>#learn .card.rule>div{min-width:0}#learn .grid{grid-auto-flow:dense}@media(min-width:900px){#learn .card.rule.wide{grid-column:span 2}}</style>
   <div class="grid">
-    <div class="card">
+    <div class="card rule"><span class="n">1</span><div>
       <h3>Conjugating the helper verbs</h3>
       <table>
         <thead><tr><th></th><th>hebben</th><th>zijn</th></tr></thead>
@@ -160,8 +158,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         </tbody>
       </table>
       <p class="tip">Inversion drops the -t: <span class="nl">heb jij</span> → <span class="nl">Heb je gegeten?</span></p>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">2</span><div>
       <h3>Regular verbs: ge- + stem + t or d</h3>
       <ol class="steps">
         <li>Find the stem: infinitive minus <b>-en</b>, fixing the spelling (<span class="nl">maken → maak</span>, <span class="nl">zetten → zet</span>, <span class="nl">reizen → reis</span>, <span class="nl">leven → leef</span>).</li>
@@ -169,8 +167,8 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
         <li>Add <b>-t</b> if the last letter (before any v→f or z→s change) is in <b>’t kofschip</b> (t, k, f, s, ch, p); otherwise <b>-d</b>.</li>
         <li>Stem already ends in t or d? Add nothing.</li>
       </ol>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule wide"><span class="n">3</span><div>
       <h3>Examples</h3>
       <div class="scroll"><table class="stack">
         <thead><tr><th>Infinitive</th><th>Stem</th><th>Participle</th><th>Why</th></tr></thead>
@@ -185,27 +183,27 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
           <tr><td class="nl">antwoorden</td><td>antwoord</td><td class="nl">geantwoord</td><td>ends in d: nothing added</td></tr>
         </tbody>
       </table></div>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">4</span><div>
       <h3>No ge- after be-, ge-, her-, ver-, ont-, er-</h3>
       <p>These prefixes are never stressed, so there is no extra ge-:</p>
       <ul class="ex">
         <li><span class="nl">betalen → betaald · vertellen → verteld</span></li>
         <li><span class="nl">herhalen → herhaald · ontmoeten → ontmoet · gebeuren → gebeurd</span></li>
       </ul>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">5</span><div>
       <h3>Separable verbs: ge- in the middle</h3>
       <ul class="ex">
         <li><span class="nl">opbellen → op<span class="pt">ge</span>beld</span></li>
         <li><span class="nl">meenemen → mee<span class="pt">ge</span>nomen</span></li>
         <li><span class="nl">afmaken → af<span class="pt">ge</span>maakt · opstaan → op<span class="pt">ge</span>staan</span></li>
       </ul>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">6</span><div>
       <h3>Irregular verbs</h3>
       <p>Strong verbs end in <b>-en</b> and often change their vowel: <span class="nl">schrijven → geschreven</span>, <span class="nl">drinken → gedronken</span>, <span class="nl">kopen → gekocht</span>. They come in patterns; see the <b>Verb list</b> tab.</p>
-    </div>
+    </div></div>
   </div>
   <div class="row"><button class="btn" data-go="hz">Next: hebben or zijn →</button></div>
 </section>
@@ -399,7 +397,7 @@ function initGlossary(){
   const render=()=>{const q=norm($('gq').value);
     for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
     const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
-      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
     $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
     $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
   $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
@@ -429,6 +427,8 @@ function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').h
 function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
 function show(){
   const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
   if(it.t==='gap'){
     let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
     if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
@@ -438,6 +438,9 @@ function show(){
   }else if(it.t==='mc'){
     h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
       +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
   }else if(it.t==='order'){
     R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
     if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
@@ -455,6 +458,14 @@ function show(){
   else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
   else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
   else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
 }
 function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
   const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}

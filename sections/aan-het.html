@@ -113,6 +113,7 @@ th{font-size:13px;color:var(--vsoft);font-weight:700}
 .neg{color:var(--vaccd);font-weight:700}
 ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
 .card h3+table,.card p+table{margin-top:6px}
+.q .pic{font-size:76px;line-height:1.1;margin:6px 0 10px}.q .pic svg{width:92px;height:92px;display:block}
 .verbcard svg{width:64px;height:52px;display:block;margin-bottom:6px}
 </style>
 </head>
@@ -138,15 +139,12 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
       <div class="formula"><span class="chip">zijn (conjugated)</span><span class="op">+</span><span class="chip p">aan het</span><span class="op">+</span><span class="chip">infinitive (at the end)</span></div>
     </div>
     <div>
-      <ul class="ex">
-        <li><span class="nl">Ik <span class="pt">ben aan het</span> koken.</span><small>I’m cooking (right now).</small></li>
-        <li><span class="nl">Het <span class="pt">is aan het</span> regenen.</span><small>It’s raining.</small></li>
-        <li><span class="nl">Ik <span class="pt">was aan het</span> fietsen toen het begon te regenen.</span><small>I was cycling when it started to rain.</small></li>
-      </ul>
+      <table><thead><tr><th></th><th>Present</th><th>Past</th></tr></thead><tbody><tr><td>ik</td><td class="nl">ben aan het koken</td><td class="nl">was aan het koken</td></tr><tr><td>jij / u</td><td class="nl">bent aan het koken</td><td class="nl">was aan het koken</td></tr><tr><td>hij / zij / het</td><td class="nl">is aan het koken</td><td class="nl">was aan het koken</td></tr><tr><td>wij / jullie / zij</td><td class="nl">zijn aan het koken</td><td class="nl">waren aan het koken</td></tr></tbody></table>
     </div>
   </div>
+  <style>#learn .card.rule>div{min-width:0}#learn .grid{grid-auto-flow:dense}@media(min-width:900px){#learn .card.rule.wide{grid-column:span 2}}</style>
   <div class="grid">
-    <div class="card">
+    <div class="card rule"><span class="n">1</span><div>
       <h3>Step 1: conjugate zijn</h3>
       <table>
         <thead><tr><th>Subject</th><th>Present</th><th>Past</th></tr></thead>
@@ -158,19 +156,19 @@ ol.steps{margin:0 0 12px;padding-left:20px}ol.steps li{margin:6px 0}
           <tr><td>wij / jullie / zij</td><td class="nl">zijn</td><td class="nl">waren</td></tr>
         </tbody>
       </table>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">2</span><div>
       <h3>Step 2: aan het + infinitive</h3>
       <p><span class="nl">aan het</span> never changes, and the verb goes to the end as an <b>infinitive</b> (the dictionary form).</p>
       <ul class="ex">
         <li><span class="nl">Wij <span class="pt">zijn</span> aan het <span class="pt">eten</span>.</span><small>We’re eating.</small></li>
         <li><span class="nl">Jullie <span class="pt">waren</span> aan het <span class="pt">spelen</span>.</span><small>You were playing.</small></li>
       </ul>
-    </div>
-    <div class="card">
+    </div></div>
+    <div class="card rule"><span class="n">3</span><div>
       <h3>Do I need it?</h3>
       <p>The plain present tense can also mean “I’m cooking”: <span class="nl">Ik kook</span> is fine. <i>Aan het</i> makes the “in progress” idea explicit. Use it when you want to stress that something is happening <b>at this moment</b>.</p>
-    </div>
+    </div></div>
   </div>
   <div class="row"><button class="btn" data-go="order">Next: word order →</button></div>
 </section>
@@ -332,7 +330,7 @@ function initGlossary(){
   const render=()=>{const q=norm($('gq').value);
     for(const b of $('gcats').children)b.setAttribute('aria-pressed',b.dataset.c===cat);
     const rows=GLOSS.filter(g=>(cat==='all'||g[2]===cat)&&(!q||norm(g[0]+' '+g[1]).includes(q)))
-      .sort((a,b)=>a[0].replace(/^(de|het) /,'').localeCompare(b[0].replace(/^(de|het) /,'')));
+      .sort((a,b)=>{const k=x=>x[0].replace(/^[^a-z]+/i,'').replace(/^(de|het) /,'');return k(a).localeCompare(k(b))});
     $('gt').innerHTML=rows.map(g=>'<tr><td class="nl">'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td class="muted">'+esc(g[2])+'</td></tr>').join('')||'<tr><td colspan="3">No words found.</td></tr>';
     $('gcount').textContent=rows.length+(rows.length===1?' word':' words');};
   $('gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
@@ -362,6 +360,8 @@ function start(mode){R={items:build(mode),i:0,score:0,miss:[],mode};$('setup').h
 function head(){const it=R.items[R.i];return '<div class="qhead"><span>'+esc(it.label)+' · '+(R.i+1)+' of '+R.items.length+'</span><span>Correct: '+R.score+'</span></div>'}
 function show(){
   const it=R.items[R.i];let h='<div class="q">'+head();
+  if(it.pic)h+='<p class="pic" role="img" aria-label="picture">'+(it.pic.startsWith('<svg')?it.pic:esc(it.pic))+'</p>';
+  if(it.html&&it.t!=='tap')h+='<div class="scene">'+it.html+'</div>';
   if(it.t==='gap'){
     let n=0;const line=it.parts.map(p=>Array.isArray(p)?'<input class="gap'+(it.wide?' wide':'')+'" id="g'+(n++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'">':esc(p)).join('');
     if(it.q)h+='<p class="big">'+esc(it.q)+'</p>';
@@ -371,6 +371,9 @@ function show(){
   }else if(it.t==='mc'){
     h+='<p class="prompt">'+esc(it.q).replace('___','<span class="blank">___</span>')+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')
       +'<div class="opts'+(it.opts.length>2&&it.opts.every(o=>o.length<14)?' inline':'')+'">'+it.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='tap'){
+    h+='<p class="prompt">'+esc(it.q)+'</p>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<div class="scene tapq">'+it.html+'</div>'
+      +'<div class="row"><button class="btn ghost" id="showme">Show me</button></div>';
   }else if(it.t==='order'){
     R.pick=[];R.pool=shuffle(it.tokens.map((w,i)=>({w,i})));
     if(it.hint)h+='<p class="hint">'+esc(it.hint)+'</p>';
@@ -388,6 +391,14 @@ function show(){
   else if(it.t==='mc')for(const b of document.querySelectorAll('#quiz .opt'))b.addEventListener('click',()=>pickMc(+b.dataset.i));
   else if(it.t==='order'){drawOrder();$('chk').addEventListener('click',()=>checkOrder(false));$('showme').addEventListener('click',()=>checkOrder(true));$('undo').addEventListener('click',()=>{if(R.pick.length){R.pool.push(R.pick.pop());drawOrder()}})}
   else if(it.t==='slot')for(const b of document.querySelectorAll('#quiz .slot'))b.addEventListener('click',()=>pickSlot(+b.dataset.i));
+  else if(it.t==='tap'){for(const g of document.querySelectorAll('#quiz .scene [data-k]'))g.addEventListener('click',()=>pickTap(g.dataset.k));$('showme').addEventListener('click',()=>pickTap(null))}
+}
+function pickTap(k){
+  const it=R.items[R.i];if(R.tapped===R.i)return;R.tapped=R.i;$('showme').disabled=true;
+  const ok=k===it.target;const sc=document.querySelector('#quiz .scene');sc.classList.add('done');
+  const t=sc.querySelector('[data-k="'+it.target+'"]');if(t)t.classList.add('ok');
+  if(k&&!ok){const b=sc.querySelector('[data-k="'+k+'"]');if(b)b.classList.add('bad')}
+  record(ok,it.show);fb(ok,'<span class="nl">'+esc(it.show)+'</span>'+extra(it,ok)+(k&&!ok&&it.names&&it.names[k]?'<br>You tapped: '+esc(it.names[k]):''));
 }
 function fb(ok,html){$('fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Well done!':'Not quite.')+'</b>'+html+'</div><div class="row"><button class="btn" id="nx">'+(R.i+1<R.items.length?'Next →':'See result →')+'</button><span class="muted">or press Enter</span></div>';
   const nx=$('nx');nx.focus({preventScroll:true});nx.addEventListener('click',next);}
